@@ -1,4 +1,4 @@
-// 앱 정보: 개인정보처리방침 주소, 테스트 모드를 열 수 있는 빌드인지.
+// 앱 정보: 개인정보처리방침 주소, 의견 보내기 메일, 테스트 모드를 열 수 있는 빌드인지.
 import { SHARE_URL } from './challenge';
 
 // 웹 저장소 public/app/privacy.html. 앱은 개인정보를 모으지 않는다는 안내(Play Console에도 이 주소를 적는다).
@@ -7,4 +7,23 @@ export const PRIVACY_URL = `${SHARE_URL}/app/privacy.html`;
 // 테스트 모드(정답 보기)는 개발 실행과 preview 빌드(eas.json의 EXPO_PUBLIC_TEST_MODE=1)에서만 연다. Play 빌드에서는 열리지 않는다.
 export function testModeAllowed(isDev: boolean, flag: string | undefined): boolean {
   return isDev || flag === '1';
+}
+
+// 설정의 '의견 보내기'. 앱은 서버에 쓰지 않으므로(1차) 메일 앱을 열고 버전 정보를 미리 채운다.
+// 앱 전용 공개 주소(Play 연락처·개인정보처리방침 문의처와 같다).
+export const FEEDBACK_EMAIL = 'woorimal3488@gmail.com';
+
+export function feedbackMailto(info: { appVersion: string; packVersion: string; os: string }): string {
+  const subject = `[우리말 곳간 ${info.appVersion}] 의견`;
+  const body = [
+    '불편했던 점이나 바라는 점을 적어 주세요.',
+    '(화면이 이상했다면 어느 화면에서 무엇을 하다가였는지 알려 주시면 도움이 돼요)',
+    '',
+    '',
+    '',
+    '---',
+    `앱 ${info.appVersion} · 묶음 ${info.packVersion} · ${info.os}`
+  ].join('\n');
+  // URLSearchParams는 공백을 +로 적는데, 메일 앱 일부는 +를 그대로 보인다. encodeURIComponent로 %20을 쓴다.
+  return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

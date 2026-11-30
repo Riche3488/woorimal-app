@@ -1,5 +1,6 @@
 // 오늘의 낱말 카드·곳간 낱말·학습 알림 설정 화면.
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert, Linking } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import CardScreen from '../../app/card';
 import Collection from '../../app/collection';
@@ -203,5 +204,26 @@ describe('학습 알림 설정', () => {
     expect(updateSettings).toHaveBeenCalledWith({
       reminderHour: 8
     });
+  });
+});
+describe('의견 보내기', () => {
+  test('누르면 버전 정보를 채운 메일을 연다', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await show(<Settings />, game({}));
+    await fireEvent.press(screen.getByText('의견 보내기'));
+    expect(open).toHaveBeenCalledTimes(1);
+    const url = open.mock.calls[0][0];
+    expect(url.startsWith('mailto:woorimal3488@gmail.com?')).toBe(true);
+    expect(decodeURIComponent(url)).toContain('묶음 ');
+    open.mockRestore();
+  });
+  test('메일 앱이 없으면 주소를 알려 준다', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no app'));
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    await show(<Settings />, game({}));
+    await fireEvent.press(screen.getByText('의견 보내기'));
+    expect(alert).toHaveBeenCalledWith('메일 앱을 열 수 없어요', expect.stringContaining('woorimal3488@gmail.com'));
+    open.mockRestore();
+    alert.mockRestore();
   });
 });

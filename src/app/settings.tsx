@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { PRIVACY_URL } from '../core/app-info';
+import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL } from '../core/app-info';
 import { creditLines } from '../core/labels';
 import { REMINDER_HOURS } from '../core/reminder';
 import { APP_VERSION, TEST_MODE_OK } from '../data/build';
@@ -34,6 +34,12 @@ export default function Settings() {
       reminder: on
     });
   };
+  // 테스터·사용자 의견: 메일 앱을 연다(서버에 쓰지 않음). Android는 Platform.Version이 API 수준이다.
+  const sendFeedback = () => Linking.openURL(feedbackMailto({
+    appVersion: APP_VERSION,
+    packVersion: pack.version,
+    os: Platform.OS === 'android' ? `Android API ${Platform.Version}` : `${Platform.OS} ${Platform.Version}`
+  })).catch(() => Alert.alert('메일 앱을 열 수 없어요', `${FEEDBACK_EMAIL}로 보내 주세요.`));
   const openPrivacy = () => Linking.openURL(PRIVACY_URL).catch(() => Alert.alert('개인정보처리방침을 열 수 없어요', '인터넷 연결을 확인해 주세요.'));
   const confirmReset = () => Alert.alert('기록 초기화', '낱알·레벨·문제 기록을 모두 지웁니다.', [{
     text: '취소',
@@ -146,6 +152,12 @@ export default function Settings() {
           }]}>기록 초기화</Text>
               </Pressable> : null}
           </> : null}
+        <Pressable style={s.row} onPress={sendFeedback} accessibilityRole="link" accessibilityHint="메일 앱으로 의견을 보냅니다">
+          <View style={{
+          flex: 1
+        }}><Text style={s.label}>의견 보내기</Text><Text style={s.desc}>불편한 점·바라는 점을 메일로 알려 주세요</Text></View>
+          <Text style={s.chevron}>›</Text>
+        </Pressable>
         <Pressable style={s.row} onPress={openPrivacy} accessibilityRole="link">
           <Text style={s.label}>개인정보처리방침</Text>
           <Text style={s.chevron}>›</Text>
