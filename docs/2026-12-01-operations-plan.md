@@ -95,7 +95,7 @@ Play 요건 채우기를 넘어 약점 2를 메우는 기간으로 쓴다.
 
 | 할 일 | 결과 |
 | --- | --- |
-| 문의처 이메일 통일 | 웹 `public/about.html`·`public/privacy.html`·`scripts/build-release.mjs`(소개·개인정보·제보)의 문의처를 `woorimal3488@gmail.com`으로. 관리자 로그인 이메일(`admin.mjs`·Firestore 규칙)은 그대로. 웹 커밋 `2dfed2c` push. 같은 날 origin/master 새 클론에서 hosting만 배포(작업 폴더·파이프라인 클론의 미커밋 `episodes.json`이 섞이지 않게), 사이트 `about.html`·`privacy.html`·`app/privacy.html`에 새 주소 확인, 앱 묶음 `0ee1f7576d54` 그대로 |
+| 문의처 이메일 통일 | 웹 `public/about.html`·`public/privacy.html`·`scripts/build-release.mjs`(소개·개인정보·제보)의 문의처를 `woorimal3488@gmail.com`으로. 관리자 로그인 이메일(`admin.mjs`·Firestore 규칙)은 그대로. 웹 커밋 `2dfed2c` push. 같은 날 origin/master 새 클론에서 hosting만 배포(작업 폴더·파이프라인 클론의 미커밋 `episodes.json`이 섞이지 않게), 사이트 `about.html`·`privacy.html`·`app/privacy.html`에 새 주소 확인, 앱 묶음 `0ee1f7576d54` 그대로. 주간 파이프라인은 두 클론을 origin에 맞춘(`reset --hard`) 뒤 빌드하므로 이 수정과 내장 묶음이 유지된다. 되돌림 방지로 웹 `tests/lib/contact-email.test.mjs`(웹 `e1d6b8f`)를 더해, 공개 문의처가 바뀌면 파이프라인의 배포 전 `npm test`에서 멈춘다 |
 | 내장 묶음 갱신 | `npm.cmd run sync-pack` → `0ee1f7576d54`(6,227문제). 다음 AAB(1.0.0(8))에 들어간다 |
 | 띄어쓰기 해설 20문항 | `docs/content/spacing-review-pilot.json`에 초안 작성, `status: draft-needs-language-review`, 모두 `reviewed: false`. 검수 전에는 웹 원본에 넣지 않는다 |
 | 테스터 안내 | [출시 점검](2026-11-20-play-store-release.md) 모집 계획·모집 글에 진단 기록(선택)·7일째 설문을 넣음 |
