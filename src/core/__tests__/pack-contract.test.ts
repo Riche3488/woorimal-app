@@ -11,7 +11,7 @@ import { acceptedAnswers, getChosung, grade, gradeItem, gradeSpacing, gradeTyped
 import type { AppQuestion } from '../types';
 
 const ROOT = path.resolve(__dirname, '../../..');
-const packFiles = (process.env.PACK_CONTRACT_FILES ?? 'assets/pack.json').split(',').map(f => path.resolve(ROOT, f.trim())).filter(Boolean);
+const packFiles: string[] = String(process.env.PACK_CONTRACT_FILES ?? 'assets/pack.json').split(',').map((f: string) => path.resolve(ROOT, f.trim()));
 const WEB_LIB = path.resolve(ROOT, process.env.WEB_LIB_DIR ?? '../woorimal_contest/public/scripts/lib');
 const hasWebLib = existsSync(path.join(WEB_LIB, 'grading.mjs')) && existsSync(path.join(WEB_LIB, 'mock.mjs'));
 
@@ -20,7 +20,7 @@ const readPack = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 // 정답을 그대로 넣었을 때의 입력: 띄어쓰기는 정답 문장의 띄운 자리, 나머지는 정답 글자.
 const correctInput = (q: AppQuestion) => (q.kind === 'spacing' ? spacingGaps(q.answer).gaps : q.answer);
 
-describe.each(packFiles)('묶음 계약: %s', file => {
+describe.each(packFiles)('묶음 계약: %s', (file: string) => {
   const raw = readPack(file);
 
   test('앱이 묶음을 받는다(parsePack)', () => {
@@ -87,7 +87,7 @@ function casesFor(questions: AppQuestion[]): Case[] {
 }
 
 (hasWebLib ? describe : describe.skip)(`채점 일치: 앱 grading.ts = 웹 ${WEB_LIB}`, () => {
-  test.each(packFiles)('%s의 문제로 두 채점 결과가 같다', file => {
+  test.each(packFiles)('%s의 문제로 두 채점 결과가 같다', (file: string) => {
     const cases = casesFor(readPack(file).questions);
     const web = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', WEB_RUNNER, WEB_LIB], { input: JSON.stringify(cases), maxBuffer: 256 * 1024 * 1024 }).toString('utf8'));
     const app = cases.map(([fn, args]) => JSON.parse(JSON.stringify(APP[fn](...args))));
