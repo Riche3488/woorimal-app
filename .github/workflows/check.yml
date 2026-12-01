@@ -1,0 +1,42 @@
+name: Check
+
+# 앱 테스트 + 두 저장소 사이 약속 확인(src/core/__tests__/pack-contract.test.ts).
+# 사이트에 배포된 묶음(app/pack.json)과 웹 채점 모듈(grading.mjs·mock.mjs)을 받아,
+# 앱이 그 묶음을 받아 풀 수 있는지와 앱 채점이 웹과 같은지 본다.
+# 웹은 앱 코드와 따로 배포되므로 매일 한 번(오전 9시, 한국 시간)도 돈다.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download live pack and web grading
+        run: |
+          mkdir -p "$RUNNER_TEMP/web"
+          curl -fsSL https://woorimal-contest.co.kr/app/pack.json -o "$RUNNER_TEMP/web/pack.json"
+          curl -fsSL https://woorimal-contest.co.kr/scripts/lib/grading.mjs -o "$RUNNER_TEMP/web/grading.mjs"
+          curl -fsSL https://woorimal-contest.co.kr/scripts/lib/mock.mjs -o "$RUNNER_TEMP/web/mock.mjs"
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npm test -- --ci
+        env:
+          PACK_CONTRACT_FILES: assets/pack.json,${{ runner.temp }}/web/pack.json
+          WEB_LIB_DIR: ${{ runner.temp }}/web
