@@ -8,7 +8,7 @@ test('daily_mission_displays_units_and_finishes_without_required_review', async 
     complete: false
   }} due={0} tomorrow={2} onStart={start} />);
   expect(screen.getByText('오늘 3/5개 · 목표 2/3단계')).toBeTruthy();
-  await fireEvent.press(screen.getByText('가볍게 5문제'));
+  await fireEvent.press(screen.getByText('한 판 시작'));
   expect(start).toHaveBeenCalledTimes(1);
   await view.rerender(<DailyMission progress={{
     learned: 5,

@@ -45,15 +45,15 @@ function LoopVideo({ source, poster, loop, onEnd, style }: {
   }, [player, onEnd]);
   return (
     <View style={style}>
-      <Image source={poster} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
-      <VideoView player={player} style={[s.fill, { opacity: ready ? 1 : 0 }]} contentFit="cover"
+      <Image source={poster} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} />
+      <VideoView player={player} style={[s.fill, { opacity: ready ? 1 : 0 }]} contentFit="contain"
         nativeControls={false} allowsPictureInPicture={false} onFirstFrameRender={() => setReady(true)} />
     </View>
   );
 }
 
 function Still({ source, style }: { source: number; style?: StyleProp<ViewStyle> }) {
-  return <View style={style}><Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} /></View>;
+  return <View style={style}><Image source={source} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} /></View>;
 }
 
 // 홈 디오라마: 곳간 단계마다 다른 영상(처음과 끝이 같은 장면이라 끊김 없이 돈다).
