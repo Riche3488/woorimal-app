@@ -6,7 +6,8 @@ import { checkpointSession, commitSession, discardSession } from '../core/sessio
 import { createSession, policyFor, type SessionSnapshot } from '../core/session';
 import { recordExperienceEvent } from '../data/experience-events';
 import { finishCrosswordEntry } from '../data/save';
-import { syncDecorations, equipDecoration, unequipDecoration, unequipAll, markDecorationsSeen, type DecorationId } from '../core/decorations';
+import { syncDecorations, unequipDecoration, unequipAll, markDecorationsSeen, type DecorationId } from '../core/decorations';
+import { applyBarnLayout, equipPlaced, type BarnLayout } from '../core/barn-layout';
 import { seedDiscoveries } from '../core/collection';
 import { pickQuickRound } from '../core/quick-play';
 import { useToday } from './useToday';
@@ -37,6 +38,7 @@ export type Game = {
   unequipDecoration?(id: DecorationId): void;
   unequipDecorations?(): void;
   markDecorationsSeen?(): void;
+  saveBarnLayout?(layout: BarnLayout): Promise<void>;
   today?: string;
   pack: AppPack;
   save: SaveData;
@@ -102,8 +104,13 @@ export function GameProvider({
     reduce: (latest: SaveData) => SaveData;
     key?: string;
     saved?: SaveData;
+    discardOnFailure?: boolean;
+    error?: unknown; // 큐에서 버린 실패. 다른 실행 안에서 실패해도 요청한 쪽이 알 수 있다
+    cancelled?: boolean; // 화면이 취소한 요청. 큐에 남아 있어도 쓰지 않는다
   }[]>([]);
   const writeTail = useRef<Promise<unknown>>(Promise.resolve());
+  const activeDrains = useRef(0);
+  const hasPendingWrites = () => pendingWrites.current.some(p => !p.cancelled);
   const [reminderError, setReminderError] = useState(false),
     [reminderAttempt, setReminderAttempt] = useState(0);
   const applyWrite = useCallback(async (reduce: (latest: SaveData) => SaveData): Promise<SaveData> => {
@@ -144,10 +151,15 @@ export function GameProvider({
     return next;
   }, []);
   const drainWrites = useCallback(() => {
+    activeDrains.current++;
     const run = writeTail.current.then(async () => {
       try {
         while (pendingWrites.current.length) {
           const operation = pendingWrites.current[0];
+          if (operation.cancelled) {
+            pendingWrites.current.shift();
+            continue;
+          }
           let invalidOperation = false;
           try {
             operation.saved = await applyWrite(latest => {
@@ -160,30 +172,52 @@ export function GameProvider({
             });
           } catch (error) {
             // A rejected game action is not a disk operation to replay forever.
-            if (invalidOperation) pendingWrites.current.shift();
+            // 배치 편집은 화면에서 다시 저장한다. 실패한 임시 배치를 나중에 재생하면 취소가 깨진다.
+            if (invalidOperation || operation.discardOnFailure) {
+              operation.error = error;
+              pendingWrites.current.shift();
+            }
             throw error;
           }
           pendingWrites.current.shift();
         }
         setWriteError(false);
       } catch (error) {
-        setWriteError(pendingWrites.current.length > 0);
+        setWriteError(hasPendingWrites());
         throw error;
+      } finally {
+        activeDrains.current--;
       }
     });
     writeTail.current = run.catch(() => {});
     return run;
   }, [applyWrite]);
-  const persist = useCallback(async (reduce: (latest: SaveData) => SaveData, key?: string): Promise<SaveData> => {
-    const operation = key === undefined ? undefined : pendingWrites.current.find(p => p.key === key);
+  const persist = useCallback(async (reduce: (latest: SaveData) => SaveData, key?: string, discardOnFailure = false): Promise<SaveData> => {
+    const operation = key === undefined ? undefined : pendingWrites.current.find(p => p.key === key && !p.cancelled);
     const requested = operation ?? {
       reduce,
       key,
+      discardOnFailure,
       saved: undefined as SaveData | undefined
     };
     if (!operation) pendingWrites.current.push(requested);
-    await drainWrites();
-    return requested.saved ?? store.current!.current();
+    try {
+      await drainWrites();
+    } catch (error) {
+      if (requested.saved) return requested.saved;
+      // 앞선 쓰기가 먼저 실패해 아직 실행하지 못한 편집 요청도 취소 가능해야 한다.
+      // 큐에서 빼지 않고 표시만 한다: 실행 중인 다른 drain과 큐를 다투지 않는다.
+      if (discardOnFailure) {
+        requested.cancelled = true;
+        // 안내 표시는 drain이 정한다. 돌고 있는 drain이 없을 때만 남은 큐로 다시 맞춘다.
+        if (activeDrains.current === 0) setWriteError(hasPendingWrites());
+      }
+      throw requested.error ?? error;
+    }
+    if (requested.saved) return requested.saved;
+    // 앞선 drain 안에서 이 요청의 쓰기가 실패해 버려졌으면, 뒤 drain이 성공해도 실패로 알린다.
+    if (requested.error !== undefined) throw requested.error;
+    return store.current!.current();
   }, [drainWrites]);
   useEffect(() => {
     let alive = true;
@@ -479,7 +513,8 @@ export function GameProvider({
     save,
     sessions,
     today,
-    equipDecoration: id => persist(d => equipDecoration(d, id)).then(next => next.decorations.equipped.includes(id), () => true),
+    equipDecoration: id => persist(d => equipPlaced(d, id)).then(next => next.decorations.equipped.includes(id), () => true),
+    saveBarnLayout: layout => persist(d => applyBarnLayout(d, layout), undefined, true).then(() => {}),
     unequipDecoration: id => {
       void persist(d => unequipDecoration(d, id)).catch(() => {});
     },

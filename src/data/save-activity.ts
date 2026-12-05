@@ -2,6 +2,7 @@ import { addDays, localDay } from '../core/growth';
 import type { SaveData } from './save';
 import { DECORATIONS, SLOTS, emptySlots, type DecorationId } from '../core/decorations';
 import type { RewardEntry } from '../core/rewards';
+import { readDecorationPositions } from '../core/barn-layout';
 export function readLearningState(raw: any, now: Date): Pick<SaveData, 'activity' | 'rewardLedger' | 'discoveries' | 'activityVersion' | 'decorations'> {
   const today = localDay(now),
     cutoff = addDays(today, -29);
@@ -49,6 +50,7 @@ export function readLearningState(raw: any, now: Date): Pick<SaveData, 'activity
     if (unlocked.includes(id as DecorationId) && !equipped.includes(id as DecorationId)) equipped[i] = id as DecorationId;
   });
   const seen: DecorationId[] = Array.isArray(raw.decorations?.seen) ? unlocked.filter(id => raw.decorations.seen.includes(id)) : [...unlocked];
+  const positions = readDecorationPositions(raw.decorations?.positions, unlocked);
   return {
     activity,
     rewardLedger,
@@ -57,7 +59,8 @@ export function readLearningState(raw: any, now: Date): Pick<SaveData, 'activity
     decorations: {
       unlocked,
       equipped,
-      seen
+      seen,
+      ...(Object.keys(positions).length ? { positions } : {})
     }
   };
 }

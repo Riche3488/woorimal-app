@@ -7,6 +7,7 @@ import { ART } from '../../assets/art';
 import { DECORATION_IDS, DECORATIONS, RARITY_LABEL, SLOTS, decorationProgress, newDecorations, type Rarity } from '../core/decorations';
 import { useGame } from '../state/GameProvider';
 import { C, paperCard, R, T } from '../ui/theme';
+import { BarnEditor } from './BarnEditor';
 const FULL_HINT = '자리가 꽉 찼어요. 곳간에 있는 장식을 눌러 하나를 빼 주세요.';
 const RARITY_COLOR: Record<Rarity, string> = { common: C.sub, rare: C.good, epic: C.accent };
 export function DecorationAlbum() {
@@ -14,6 +15,7 @@ export function DecorationAlbum() {
   const { save } = game;
   const [fresh] = useState(() => newDecorations(save));
   const [hint, setHint] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
   useEffect(() => {
     if (fresh.length) game.markDecorationsSeen?.();
     // 처음 열 때 한 번만
@@ -28,6 +30,7 @@ export function DecorationAlbum() {
       </View>
       <View style={s.track}><View style={[s.fill, { width: `${unlocked.length / DECORATION_IDS.length * 100}%` }]} /></View>
       <Text style={s.help}>얻은 장식을 누르면 곳간에 놓여요. 한 번에 {SLOTS}개까지 · 지금 {used}/{SLOTS}</Text>
+      <Pressable accessibilityRole="button" onPress={() => setEditing(true)} style={s.clear}><Text style={s.clearText}>배치 바꾸기</Text></Pressable>
       {hint ? <Text style={s.hint} accessibilityLiveRegion="polite">{hint}</Text> : null}
       <View style={s.grid}>
         {DECORATION_IDS.map(id => {
@@ -61,6 +64,7 @@ export function DecorationAlbum() {
       })}
       </View>
       {used > 0 && <Pressable accessibilityRole="button" onPress={() => { setHint(null); game.unequipDecorations?.(); }} style={s.clear}><Text style={s.clearText}>모두 빼기</Text></Pressable>}
+      {editing && <BarnEditor onClose={() => setEditing(false)} />}
     </View>;
 }
 const s = StyleSheet.create({

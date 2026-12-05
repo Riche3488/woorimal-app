@@ -5,6 +5,7 @@ import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'rea
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BarnDecorations } from '../components/BarnDecorations';
+import { BarnEditor } from '../components/BarnEditor';
 import { DailyMission } from '../components/DailyMission';
 import { HeroScene, PressableScale } from '../components/art';
 import { AcornIcon } from '../components/bits';
@@ -20,6 +21,7 @@ export default function Home() {
   const game = useGame();
   const { save, counts } = game;
   const [showGrowth, setShowGrowth] = useState(false);
+  const [editingBarn, setEditingBarn] = useState(false);
   const lv = levelFor(save.totalGrains);
   const newDecos = newDecorations(save).length;
   const today = game.today ?? localDay(new Date());
@@ -47,14 +49,21 @@ export default function Home() {
       </View>
 
       {/* 정사각형 원본 비율을 유지한다. 폴더블에서도 화면 너비 때문에 장면 아래가 잘리지 않는다. */}
-      <Animated.View entering={enterUp(0)} style={s.diorama}>
-        <HeroScene stage={barnStage(lv.level)} style={StyleSheet.absoluteFill} />
-        <BarnDecorations slots={save.decorations.equipped} />
-        <View style={s.badge} accessible accessibilityLabel={`다람쥐 ${lv.level}레벨 · ${barnFor(lv.level).name}`}>
-          <Text style={s.badgeLv}>Lv.{lv.level}</Text>
-          <Text style={s.badgeBarn}>{barnFor(lv.level).name}</Text>
-        </View>
-      </Animated.View>
+      <View style={s.dioramaFrame}>
+        <Animated.View entering={enterUp(0)} style={s.diorama}>
+          <HeroScene stage={barnStage(lv.level)} interactive haptic={haptic} style={StyleSheet.absoluteFill}>
+            <BarnDecorations slots={save.decorations.equipped} positions={save.decorations.positions} />
+          </HeroScene>
+          <View style={s.badge} accessible accessibilityLabel={`다람쥐 ${lv.level}레벨 · ${barnFor(lv.level).name}`}>
+            <Text style={s.badgeLv}>Lv.{lv.level}</Text>
+            <Text style={s.badgeBarn}>{barnFor(lv.level).name}</Text>
+          </View>
+        </Animated.View>
+      </View>
+
+      <Pressable accessibilityRole="button" onPress={() => setEditingBarn(true)} style={s.editBarn}>
+        <Text style={s.linkText}>배치 바꾸기</Text>
+      </Pressable>
 
       <Animated.View entering={enterUp(1)} style={s.mainActions}>
         <PressableScale onPress={startGame} haptic={haptic} style={s.primary} accessibilityRole="button"
@@ -127,6 +136,7 @@ export default function Home() {
         <Text style={s.rowSub}>최근 결과 보기</Text>
       </Pressable>}
     </ScrollView>
+    {editingBarn && <BarnEditor onClose={() => setEditingBarn(false)} />}
   </SafeAreaView>;
 }
 
@@ -149,10 +159,12 @@ const s = StyleSheet.create({
   links: { flexDirection: 'row', gap: 8 },
   link: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line },
   linkText: { fontSize: 14, color: C.sub, fontWeight: '700' },
-  diorama: { width: '100%', maxWidth: 280, aspectRatio: 1, alignSelf: 'center', borderRadius: 28, overflow: 'hidden', backgroundColor: C.grainSoft, borderWidth: 1, borderColor: C.line, ...elevation(2) },
+  dioramaFrame: { width: '100%', maxWidth: 280, alignSelf: 'center' },
+  diorama: { width: '100%', aspectRatio: 1, borderRadius: 28, overflow: 'hidden', backgroundColor: C.grainSoft, borderWidth: 1, borderColor: C.line, ...elevation(2) },
   badge: { position: 'absolute', left: 12, top: 12, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6, maxWidth: '90%', paddingVertical: 6, paddingHorizontal: 10, borderRadius: R.pill, backgroundColor: 'rgba(255,253,248,0.9)' },
   badgeLv: { ...T.num, fontSize: 18, color: C.accent },
   badgeBarn: { fontSize: 12, color: C.sub, fontWeight: '700' },
+  editBarn: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
   mainActions: { gap: 10, paddingTop: 16, paddingBottom: 16 },
   primary: { backgroundColor: C.ink, borderRadius: R.card, paddingVertical: 16, paddingHorizontal: 16, alignItems: 'center', borderBottomWidth: 4, borderBottomColor: '#120D09', ...elevation(2) },
   primaryText: { fontFamily: T.num.fontFamily, color: C.grainLight, fontSize: 23, textAlign: 'center' },

@@ -5,6 +5,7 @@ import { GameProvider, useGame, type Game } from '../GameProvider';
 import { reduceSession } from '../../core/session';
 import type { AppPack } from '../../core/types';
 import type { RoundResult } from '../../core/round';
+import { defaultSave, loadSave, SAVE_KEY } from '../../data/save';
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 jest.mock('../../data/pack-store', () => ({
   loadPack: jest.fn(async () => ({
@@ -48,6 +49,79 @@ function Probe() {
   game = useGame();
   return <Text>결과 {game.lastRound?.results.length ?? 0}</Text>;
 }
+
+test('barn_layout_is_written_with_other_records_and_survives_reload', async () => {
+  await AsyncStorage.clear();
+  const seed = defaultSave();
+  seed.decorations.unlocked = ['kite'];
+  await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(seed));
+  await render(<GameProvider><Probe /></GameProvider>);
+  await act(async () => {
+    game.toggleStar('spelling:1');
+    await game.saveBarnLayout!({ equipped: ['kite', null, null], positions: { kite: { x: 0.35, y: 0.65 } } });
+  });
+  const loaded = await loadSave();
+  expect(loaded.decorations.equipped).toEqual(['kite', null, null]);
+  expect(loaded.decorations.positions?.kite).toEqual({ x: 0.35, y: 0.65 });
+  expect(loaded.progress.stats['spelling:1'].starred).toBe(true);
+});
+
+test('failed_barn_save_does_not_replay_a_cancelled_draft_on_an_unrelated_write', async () => {
+  await AsyncStorage.clear();
+  const seed = defaultSave();
+  seed.decorations = { unlocked: ['kite'], equipped: ['kite', null, null], seen: [] };
+  await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(seed));
+  await render(<GameProvider><Probe /></GameProvider>);
+  (AsyncStorage.multiSet as jest.Mock).mockRejectedValueOnce(new Error('disk'));
+  await act(async () => {
+    await expect(game.saveBarnLayout!({ equipped: ['kite', null, null], positions: { kite: { x: 0.8, y: 0.2 } } })).rejects.toThrow('disk');
+  });
+  expect(game.save.decorations.positions).toBeUndefined();
+  // 편집 화면에서 취소한 뒤 다른 행동이 저장돼도 실패한 임시 배치는 다시 쓰지 않는다.
+  await act(async () => { game.toggleStar('spelling:1'); });
+  expect((await loadSave()).decorations.positions).toBeUndefined();
+});
+test('barn_draft_is_also_discarded_when_an_earlier_pending_write_causes_its_save_to_reject', async () => {
+  await AsyncStorage.clear();
+  const seed = defaultSave();
+  seed.decorations.unlocked = ['kite'];
+  await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(seed));
+  await render(<GameProvider><Probe /></GameProvider>);
+  (AsyncStorage.multiSet as jest.Mock).mockRejectedValueOnce(new Error('disk')).mockRejectedValueOnce(new Error('disk'));
+  await act(async () => {
+    game.toggleStar('spelling:1');
+    await expect(game.saveBarnLayout!({ equipped: ['kite', null, null], positions: { kite: { x: 0.6, y: 0.3 } } })).rejects.toThrow('disk');
+  });
+  await act(async () => { game.toggleStar('spelling:2'); });
+  const loaded = await loadSave();
+  expect(loaded.decorations.positions).toBeUndefined();
+  expect(loaded.decorations.equipped).toEqual([null, null, null]);
+  expect(loaded.progress.stats['spelling:1'].starred).toBe(true);
+  expect(loaded.progress.stats['spelling:2'].starred).toBe(true);
+});
+
+test('barn_save_rejects_when_its_write_fails_inside_an_earlier_drain', async () => {
+  await AsyncStorage.clear();
+  const seed = defaultSave();
+  seed.decorations.unlocked = ['kite'];
+  await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(seed));
+  await render(<GameProvider><Probe /></GameProvider>);
+  const multiSet = AsyncStorage.multiSet as jest.Mock;
+  const real = multiSet.getMockImplementation()!;
+  // 앞선 별표 쓰기는 성공하고, 같은 실행에서 이어 쓰는 배치만 실패한다.
+  multiSet.mockImplementationOnce(real).mockRejectedValueOnce(new Error('disk'));
+  let result: Promise<void> | undefined;
+  await act(async () => {
+    game.toggleStar('spelling:1');
+    result = game.saveBarnLayout!({ equipped: ['kite', null, null], positions: { kite: { x: 0.6, y: 0.3 } } });
+    await expect(result).rejects.toThrow('disk');
+  });
+  const loaded = await loadSave();
+  expect(loaded.progress.stats['spelling:1'].starred).toBe(true);
+  expect(loaded.decorations.equipped).toEqual([null, null, null]);
+  expect(screen.queryByText('저장하지 못했어요')).toBeNull();
+});
+
 test('one_retry_preserves_two_failed_star_actions_in_order', async () => {
   await AsyncStorage.clear();
   await render(<GameProvider><Probe /></GameProvider>);

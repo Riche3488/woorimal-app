@@ -3,6 +3,7 @@
 import { dailyProgress } from './activity';
 import { currentStreak, levelFor, localDay } from './growth';
 import type { SaveData } from '../data/save';
+import type { DecorationPositions } from './barn-layout';
 
 export type Rarity = 'common' | 'rare' | 'epic';
 export const RARITY_LABEL: Record<Rarity, string> = { common: '흔함', rare: '귀함', epic: '아주 귀함' };
@@ -39,6 +40,7 @@ export type DecorationState = {
   unlocked: DecorationId[];
   equipped: Slots; // 길이 SLOTS. 디오라마 왼쪽·가운데·오른쪽
   seen: DecorationId[]; // 도감에서 확인한 장식. 나머지 해금 장식은 '새로 얻음'
+  positions?: DecorationPositions; // 없는 예전 저장은 원래 세 자리로 표시한다
 };
 export const emptySlots = (): Slots => Array.from({ length: SLOTS }, () => null);
 
@@ -65,10 +67,12 @@ export function equipDecoration(save: SaveData, id: DecorationId): SaveData {
 export function unequipDecoration(save: SaveData, id: DecorationId): SaveData {
   const slots = save.decorations.equipped;
   if (!slots.includes(id)) return save;
-  return { ...save, decorations: { ...save.decorations, equipped: slots.map(v => v === id ? null : v) } };
+  // 옮겨 둔 위치도 함께 지운다. 다시 놓으면 빈 기본 자리부터 쓴다.
+  const { [id]: _removed, ...positions } = save.decorations.positions ?? {};
+  return { ...save, decorations: { ...save.decorations, equipped: slots.map(v => v === id ? null : v), positions } };
 }
 export function unequipAll(save: SaveData): SaveData {
-  return { ...save, decorations: { ...save.decorations, equipped: emptySlots() } };
+  return { ...save, decorations: { ...save.decorations, equipped: emptySlots(), positions: {} } };
 }
 export function newDecorations(save: SaveData): DecorationId[] {
   return save.decorations.unlocked.filter(id => !save.decorations.seen.includes(id));

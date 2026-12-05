@@ -50,9 +50,8 @@ jest.mock('react-native-reanimated', () => {
     FadeInDown: builder(),
     FadeIn: builder(),
     FadeOut: builder(),
-    useSharedValue: v => ({
-      value: v
-    }),
+    // 실제 훅처럼 다시 그려도 동일한 객체를 유지한다(효과 정리/타이머가 재시작되지 않도록).
+    useSharedValue: v => require('react').useRef({ value: v }).current,
     useAnimatedStyle: fn => fn(),
     useReducedMotion: () => false,
     withTiming: (to, _c, cb) => now(to, cb),

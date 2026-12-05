@@ -100,3 +100,12 @@ test('old_save_with_single_equipped_migrates_to_slots_and_counts_as_seen', () =>
   const next = readLearningState({ decorations: { unlocked: ['kite', 'magpie'], equipped: ['magpie', 'nope', 'kite', 'kite'], seen: ['kite'] } }, new Date('2026-11-25T09:00:00'));
   expect(next.decorations).toEqual({ unlocked: ['kite', 'magpie'], equipped: ['magpie', null, 'kite'], seen: ['kite'] });
 });
+
+test('unequipping_forgets_custom_positions_so_a_later_equip_uses_a_fresh_spot', () => {
+  let save = defaultSave();
+  save.decorations.unlocked = ['kite', 'magpie'];
+  save.decorations.equipped = ['kite', 'magpie', null];
+  save.decorations.positions = { kite: { x: 0.3, y: 0.3 }, magpie: { x: 0.6, y: 0.4 } };
+  expect(unequipDecoration(save, 'kite').decorations.positions).toEqual({ magpie: { x: 0.6, y: 0.4 } });
+  expect(unequipAll(save).decorations.positions).toEqual({});
+});

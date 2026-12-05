@@ -1,4 +1,4 @@
-// 장면·연출 조각: 눌림 깊이가 있는 버튼, 홈 디오라마 영상, 레벨업 영상, 낱알 터짐, 흔들림.
+// 장면·연출 조각: 눌림 깊이가 있는 버튼, 홈 디오라마, 레벨업 영상, 낱알 터짐, 흔들림.
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
@@ -56,13 +56,7 @@ function Still({ source, style }: { source: number; style?: StyleProp<ViewStyle>
   return <View style={style}><Image source={source} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} /></View>;
 }
 
-// 홈 디오라마: 곳간 단계마다 다른 영상(처음과 끝이 같은 장면이라 끊김 없이 돈다).
-export function HeroScene({ stage, style }: { stage: number; style?: StyleProp<ViewStyle> }) {
-  const reduce = useReducedMotion();
-  const poster = ART.hero[stage];
-  if (reduce) return <Still source={poster} style={style} />;
-  return <LoopVideo key={stage} source={VIDEO.hero[stage]} poster={poster} loop style={style} />;
-}
+export { HeroScene } from './HeroScene';
 
 // 레벨업 영상: 한 번 재생하고 끝나면 마지막 장면(시작과 같은 그림)에 머문다.
 export function LevelUpScene({ style }: { style?: StyleProp<ViewStyle> }) {
