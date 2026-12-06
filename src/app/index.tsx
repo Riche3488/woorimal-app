@@ -1,42 +1,53 @@
-// 홈: 기본 게임과 가로세로 퍼즐을 먼저, 성장 상세는 접어서 보여 준다.
+// 홈: 디오라마 → 상태 한 줄(연속·오늘 목표·도토리) → '오늘' 카드(지금 할 일·오늘의 낱말·오늘의 문제)
+// → 기본 게임·퍼즐 → 오답노트·꾸미기. 누를 곳을 늘리지 않고 매일 할 일을 첫 화면에 둔다.
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BarnDecorations } from '../components/BarnDecorations';
-import { BarnEditor } from '../components/BarnEditor';
-import { DailyMission } from '../components/DailyMission';
 import { HeroScene, PressableScale } from '../components/art';
-import { AcornIcon } from '../components/bits';
 import { dailyProgress } from '../core/activity';
-import { CHALLENGE_SIZE, challengeNumber, markScore, marksToEmoji, shareText } from '../core/challenge';
+import { cardOfDay } from '../core/cards';
+import { CHALLENGE_SIZE, challengeNumber, markScore, marksToEmoji, seededRng, shareText } from '../core/challenge';
 import { DECORATION_IDS, newDecorations } from '../core/decorations';
-import { addDays, barnFor, barnStage, currentStreak, levelFor, localDay } from '../core/growth';
+import { barnFor, barnStage, currentStreak, levelFor, localDay } from '../core/growth';
+import { homeTodayAction } from '../core/home-today';
+import { emptyProgress } from '../core/progress';
+import { pickQuickRound } from '../core/quick-play';
 import { useGame } from '../state/GameProvider';
-import { DUR, EASE, enterUp } from '../ui/motion';
+import { enterUp } from '../ui/motion';
 import { C, elevation, paperCard, R, T } from '../ui/theme';
 
 export default function Home() {
   const game = useGame();
-  const { save, counts } = game;
-  const [showGrowth, setShowGrowth] = useState(false);
-  const [editingBarn, setEditingBarn] = useState(false);
+  const { pack, save, counts } = game;
   const lv = levelFor(save.totalGrains);
   const newDecos = newDecorations(save).length;
   const today = game.today ?? localDay(new Date());
   const streak = currentStreak(save.streak, today);
   const daily = dailyProgress(save.activity, today);
-  const tomorrow = Object.values(save.progress.stats).filter(s => s.box > 0 && s.dueDay === addDays(today, 1)).length;
   const freezes = save.streak.freezes ?? 0;
   const challengeDone = save.challenge.day === today;
   const haptic = save.settings.haptics;
   const session = save.activeSession;
+  const card = cardOfDay(pack.cards, today);
+  const cardDone = save.card.day === today;
+  // 묶음이 바뀔 때만 계산한다: 보기로 바꿀 수 있는 문제가 3개 미만이면 가볍게 5문제를 만들 수 없다.
+  const quickAvailable = useMemo(() => pickQuickRound(pack.questions, emptyProgress(), {
+    now: Date.now(), rng: seededRng('availability'),
+  }).length > 0, [pack.questions]);
+  const todo = homeTodayAction(save, pack, today, quickAvailable);
   const startGame = () => router.push({ pathname: '/play', params: { mode: session ? 'resume' : 'normal' } });
   const openChallenge = () => {
     if (!challengeDone) router.push({ pathname: '/play', params: { mode: 'challenge' } });
     else Share.share({ message: shareText({ day: today, marks: save.challenge.marks, streak }) }).catch(() => {});
   };
+  const streakText = streak > 0 ? `🔥 ${streak}일 연속` : '오늘 첫 학습을 시작해요';
+  const goalText = daily.complete ? '오늘 목표 달성 ✓' : `오늘 ${Math.min(5, daily.learned)}/5 ${[0, 1, 2].map(i => i < daily.milestones ? '●' : '○').join('')}`;
+  const statusLabel = [streak > 0 ? `${streak}일 연속` : '오늘 첫 학습을 시작해요',
+    daily.complete ? '오늘 목표 달성' : `오늘 ${Math.min(5, daily.learned)}/5개`,
+    ...(freezes > 0 ? [`도토리 ${freezes}개`] : [])].join(', ');
 
   return <SafeAreaView style={s.screen}>
     <ScrollView style={s.scroll} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
@@ -61,36 +72,51 @@ export default function Home() {
         </Animated.View>
       </View>
 
-      <Pressable accessibilityRole="button" onPress={() => setEditingBarn(true)} style={s.editBarn}>
-        <Text style={s.linkText}>배치 바꾸기</Text>
-      </Pressable>
+      <View style={s.status} accessible accessibilityLabel={statusLabel}>
+        <Text style={[s.statusText, streak > 0 && { color: C.accent }]}>{streakText}</Text>
+        <Text style={s.statusDot}>·</Text>
+        <Text style={[s.statusText, daily.complete && { color: C.good }]}>{goalText}</Text>
+        {freezes > 0 && <><Text style={s.statusDot}>·</Text><Text style={s.statusText}>🌰{freezes}</Text></>}
+      </View>
 
-      <Animated.View entering={enterUp(1)} style={s.mainActions}>
-        <PressableScale onPress={startGame} haptic={haptic} style={s.primary} accessibilityRole="button"
+      <Animated.View entering={enterUp(1)} style={s.today}>
+        <PressableScale onPress={() => router.push({ pathname: '/play', params: todo.params })} haptic={haptic} style={s.primary}
+          accessibilityRole="button" accessibilityLabel={`${todo.title} · ${todo.sub}`}>
+          <Text style={s.primaryText}>{todo.title}</Text>
+          <Text style={s.primarySub}>{todo.sub}</Text>
+        </PressableScale>
+        <View style={s.cells}>
+          {card && <Pressable accessibilityRole="button" onPress={() => router.push('/card')} style={s.cell}
+            accessibilityLabel={`오늘의 낱말 ${card.word}${cardDone ? ', 풀었어요' : ''}`}>
+            <Text style={s.cellLabel}>오늘의 낱말</Text>
+            <Text style={s.cellTitle}>{card.word} <Text style={[s.cellState, cardDone && { color: C.good }]}>{cardDone ? '✓' : '읽고 풀기 ›'}</Text></Text>
+          </Pressable>}
+          <Pressable accessibilityRole="button" onPress={openChallenge} style={s.cell}>
+            <Text style={s.cellLabel}>오늘의 문제 #{challengeNumber(today)}</Text>
+            <Text style={s.cellTitle}>{challengeDone
+              ? `${marksToEmoji(save.challenge.marks)} ${markScore(save.challenge.marks)}/${save.challenge.marks.length} · 공유`
+              : `${CHALLENGE_SIZE}문제 · 하루 한 번 ›`}</Text>
+          </Pressable>
+        </View>
+      </Animated.View>
+
+      <View style={s.games}>
+        <PressableScale onPress={startGame} haptic={haptic} style={[s.game, s.gameDark]} accessibilityRole="button"
           accessibilityLabel={`기본 게임 · ${session ? '이어 하기' : '10문제 · 하트 3개'}`}>
-          <Text style={s.primaryText}>기본 게임</Text>
-          <Text style={s.primarySub}>{session ? `이어 하기 · ${session.round.index}/${session.round.questions.length}` : '10문제 · 하트 3개'}</Text>
+          <Text style={[s.gameText, { color: C.grainLight }]} maxFontSizeMultiplier={1.4}>기본 게임</Text>
+          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{session ? '이어 하기' : '10문제 · 하트 3개'}</Text>
         </PressableScale>
         {/* 주제 퍼즐이 없어도 조합 퍼즐을 만들 수 있으므로 항상 표시한다. */}
-        <PressableScale onPress={() => router.push('/puzzles')} haptic={haptic} style={s.puzzle} accessibilityRole="button">
-          <Text style={s.puzzleText}>가로세로 퍼즐</Text>
-          <Text style={s.puzzleSub}>낱말을 이어 곳간을 채워요</Text>
+        <PressableScale onPress={() => router.push('/puzzles')} haptic={haptic} style={[s.game, s.gameLight]} accessibilityRole="button">
+          <Text style={s.gameText} maxFontSizeMultiplier={1.4}>가로세로 퍼즐</Text>
+          <Text style={s.gameSub}>낱말을 이어요</Text>
         </PressableScale>
-      </Animated.View>
+      </View>
 
       <View style={s.moreActions}>
         <Pressable accessibilityRole="button" onPress={() => router.push('/notebook')} style={s.row}>
           <Text style={s.rowTitle}>오답노트</Text>
-          <Text style={s.rowSub}>오늘 복습 {counts.due}개</Text>
-          <Text style={s.chev}>›</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={openChallenge} style={s.row}>
-          <View style={s.rowBody}>
-            <Text style={s.rowTitle}>오늘의 문제 #{challengeNumber(today)}</Text>
-            <Text style={s.rowSub}>{challengeDone
-              ? `${marksToEmoji(save.challenge.marks)} ${markScore(save.challenge.marks)}/${save.challenge.marks.length} · 공유하기`
-              : `모두에게 같은 ${CHALLENGE_SIZE}문제 · 하루 한 번`}</Text>
-          </View>
+          <Text style={[s.rowSub, counts.due > 0 && { color: C.accent }]}>오늘 복습 {counts.due}개</Text>
           <Text style={s.chev}>›</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => router.push('/collection')} style={s.row}
@@ -102,32 +128,6 @@ export default function Home() {
           <Text style={s.chev}>›</Text>
         </Pressable>
       </View>
-
-      <Pressable accessibilityRole="button" accessibilityLabel="오늘의 곳간 키우기" accessibilityState={{ expanded: showGrowth }} aria-expanded={showGrowth}
-        onPress={() => setShowGrowth(v => !v)} style={s.growthToggle}>
-        <Text style={s.linkText}>오늘의 곳간 키우기</Text>
-        <Text style={s.linkText}>{showGrowth ? '접기 −' : '보기 +'}</Text>
-      </Pressable>
-      {showGrowth && <View style={s.growthDetails}>
-        <View style={s.status}>
-          <View style={s.levelRow}>
-            <Text style={s.level}>다람쥐 Lv.{lv.level}</Text>
-            <Text style={s.xpText}>다음 레벨까지 낱알 {lv.need - lv.into}개</Text>
-          </View>
-          <XpBar ratio={lv.into / lv.need} />
-          <View style={s.chips}>
-            <Text style={s.chipText}>{streak > 0 ? `🔥 ${streak}일 연속` : '오늘 첫 판을 시작해 보세요'}</Text>
-            {freezes > 0 && <View style={s.acorns} accessibilityLabel={`도토리 ${freezes}개`}>
-              <AcornIcon size={16} /><Text style={s.chipText}>{freezes}</Text>
-            </View>}
-          </View>
-          <Text style={s.xpText}>모은 낱알 {save.totalGrains.toLocaleString()}개</Text>
-        </View>
-        <DailyMission progress={daily} due={counts.due} tomorrow={tomorrow} onStart={() => router.push({
-          pathname: '/play',
-          params: session ? { mode: 'resume' } : counts.due ? { mode: 'review', count: String(Math.min(3, counts.due)) } : { mode: 'normal' },
-        })} />
-      </View>}
       {session && <Pressable accessibilityRole="button" style={s.footerLink} onPress={() => Alert.alert(
         '이 판을 끝낼까요?', '푼 문제 기록은 남고, 완료하지 않은 판의 낱알은 받지 않아요.',
         [{ text: '취소', style: 'cancel' }, { text: '이 판 끝내기', onPress: () => { void game.sessions?.discard(session.id).catch(() => {}); } }],
@@ -136,18 +136,7 @@ export default function Home() {
         <Text style={s.rowSub}>최근 결과 보기</Text>
       </Pressable>}
     </ScrollView>
-    {editingBarn && <BarnEditor onClose={() => setEditingBarn(false)} />}
   </SafeAreaView>;
-}
-
-function XpBar({ ratio }: { ratio: number }) {
-  const reduce = useReducedMotion();
-  const w = useSharedValue(reduce ? ratio : 0);
-  useEffect(() => {
-    w.value = reduce ? ratio : withDelay(DUR.base, withTiming(ratio, { duration: DUR.slow * 2, easing: EASE.out }));
-  }, [ratio, reduce, w]);
-  const st = useAnimatedStyle(() => ({ width: `${Math.max(0.02, w.value) * 100}%` }));
-  return <View style={s.xpTrack}><Animated.View style={[s.xpFill, st]} /></View>;
 }
 
 const s = StyleSheet.create({
@@ -164,30 +153,29 @@ const s = StyleSheet.create({
   badge: { position: 'absolute', left: 12, top: 12, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6, maxWidth: '90%', paddingVertical: 6, paddingHorizontal: 10, borderRadius: R.pill, backgroundColor: 'rgba(255,253,248,0.9)' },
   badgeLv: { ...T.num, fontSize: 18, color: C.accent },
   badgeBarn: { fontSize: 12, color: C.sub, fontWeight: '700' },
-  editBarn: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
-  mainActions: { gap: 10, paddingTop: 16, paddingBottom: 16 },
+  status: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 6, paddingTop: 14, paddingBottom: 12 },
+  statusText: { fontSize: 14, color: C.sub, fontWeight: '700' },
+  statusDot: { fontSize: 14, color: C.faint },
+  today: { ...paperCard, padding: 12, gap: 10 },
+  cells: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cell: { flexGrow: 1, flexBasis: 140, minHeight: 56, justifyContent: 'center', gap: 2, paddingVertical: 10, paddingHorizontal: 12, borderRadius: R.button, backgroundColor: C.bg, borderWidth: 1, borderColor: C.line },
+  cellLabel: { fontSize: 12, color: C.sub, fontWeight: '700' },
+  cellTitle: { fontSize: 15, color: C.ink, fontWeight: '700' },
+  cellState: { fontSize: 12, color: C.grainDeep, fontWeight: '700' },
+  games: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingTop: 12, paddingBottom: 12 },
+  game: { flexGrow: 1, flexBasis: 140, borderRadius: R.card, paddingVertical: 14, paddingHorizontal: 12, alignItems: 'center', borderBottomWidth: 4 },
+  gameDark: { backgroundColor: C.ink, borderBottomColor: '#120D09', ...elevation(2) },
+  gameLight: { ...paperCard, backgroundColor: C.grainSoft, borderColor: C.grain, borderBottomWidth: 4 },
+  gameText: { fontFamily: T.num.fontFamily, color: C.ink, fontSize: 19, textAlign: 'center' },
+  gameSub: { color: C.sub, fontSize: 12, marginTop: 3, fontWeight: '600', textAlign: 'center' },
   primary: { backgroundColor: C.ink, borderRadius: R.card, paddingVertical: 16, paddingHorizontal: 16, alignItems: 'center', borderBottomWidth: 4, borderBottomColor: '#120D09', ...elevation(2) },
   primaryText: { fontFamily: T.num.fontFamily, color: C.grainLight, fontSize: 23, textAlign: 'center' },
   primarySub: { color: '#D9CBB4', fontSize: 13, marginTop: 4, fontWeight: '600', textAlign: 'center' },
-  puzzle: { ...paperCard, paddingVertical: 16, paddingHorizontal: 16, alignItems: 'center', backgroundColor: C.grainSoft, borderColor: C.grain, borderBottomWidth: 4 },
-  puzzleText: { fontFamily: T.num.fontFamily, color: C.ink, fontSize: 23, textAlign: 'center' },
-  puzzleSub: { color: C.sub, fontSize: 13, marginTop: 4, fontWeight: '600', textAlign: 'center' },
   moreActions: { gap: 8 },
   row: { ...paperCard, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 14 },
   rowBody: { flex: 1, gap: 3 },
   rowTitle: { flexShrink: 1, color: C.ink, fontSize: 15, fontWeight: '700' },
   rowSub: { color: C.sub, fontSize: 12, fontWeight: '600' },
   chev: { marginLeft: 'auto', fontSize: 23, color: C.grainDeep },
-  growthToggle: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 16, paddingHorizontal: 4, marginTop: 4 },
-  growthDetails: { gap: 12 },
-  status: { gap: 8 },
-  levelRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 8, justifyContent: 'space-between', alignItems: 'baseline' },
-  level: { ...T.title, fontSize: 21 },
-  xpText: { fontSize: 13, color: C.sub, fontWeight: '600' },
-  xpTrack: { height: 12, borderRadius: 6, backgroundColor: C.line, overflow: 'hidden' },
-  xpFill: { height: '100%', borderRadius: 6, backgroundColor: C.grain },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
-  chipText: { fontSize: 13, color: C.sub, fontWeight: '700' },
-  acorns: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   footerLink: { alignSelf: 'center', padding: 12 },
 });

@@ -40,35 +40,48 @@ beforeEach(() => {
   };
 });
 
-test('home_leads_with_the_normal_game_and_crossword_without_word_or_quick_entries', async () => {
+test('home_shows_status_today_card_and_games_in_order', async () => {
   await render(<Home />);
-  const buttons = screen.getAllByRole('button');
-  const normal = screen.getByRole('button', { name: /기본 게임/ });
-  const puzzle = screen.getByRole('button', { name: /가로세로 퍼즐/ });
-  expect(buttons.indexOf(normal)).toBeLessThan(buttons.indexOf(screen.getByRole('button', { name: /오늘의 문제/ })));
-  expect(buttons.indexOf(puzzle)).toBeLessThan(buttons.indexOf(screen.getByRole('button', { name: /오답노트/ })));
-  expect(screen.queryByText('오늘의 낱말')).toBeNull();
-  expect(screen.queryByText(/가볍게/)).toBeNull();
-  await fireEvent.press(normal);
-  expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'normal' } });
-  await fireEvent.press(puzzle);
-  expect(router.push).toHaveBeenLastCalledWith('/puzzles');
+  expect(screen.getByText(/오늘 첫 학습을 시작해요/)).toBeTruthy();
+  expect(screen.getByText(/오늘 0\/5/)).toBeTruthy();
+  const b = screen.getAllByRole('button');
+  const order = [/한 판 시작/, /오늘의 낱말/, /오늘의 문제/, /^기본 게임/, /가로세로 퍼즐/, /오답노트/, /곳간 꾸미기/]
+    .map(n => b.indexOf(screen.getByRole('button', { name: n })));
+  expect([...order].sort((x, y) => x - y)).toEqual(order);
+  // 다람쥐 터치(디오라마)는 세지 않는다
+  expect(b.filter(x => x.props.accessibilityLabel !== '다람쥐와 인사하기').length).toBeLessThanOrEqual(9);
+  expect(screen.queryByText('오늘의 곳간 키우기')).toBeNull();
+  expect(screen.queryByText('배치 바꾸기')).toBeNull();
 });
 
-test('growth_details_are_collapsed_and_never_start_a_quick_round_when_opened', async () => {
+test('today_card_entries_navigate', async () => {
   await render(<Home />);
-  const details = screen.getByRole('button', { name: '오늘의 곳간 키우기' });
-  expect(details.props.accessibilityState).toEqual({ expanded: false });
-  expect(screen.queryByText(/목표 \d\/3단계/)).toBeNull();
-  expect(screen.queryByRole('radio')).toBeNull();
-  await fireEvent.press(details);
-  expect(details.props.accessibilityState).toEqual({ expanded: true });
-  expect(screen.getByText('오늘 0/5개 · 목표 0/3단계')).toBeTruthy();
-  expect(screen.queryByText(/가볍게/)).toBeNull();
-  await fireEvent.press(screen.getByRole('button', { name: '한 판 시작' }));
+  await fireEvent.press(screen.getByRole('button', { name: /한 판 시작/ }));
   expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'normal' } });
-  await fireEvent.press(details);
-  expect(screen.queryByText(/목표 \d\/3단계/)).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: /오늘의 낱말/ }));
+  expect(router.push).toHaveBeenLastCalledWith('/card');
+  await fireEvent.press(screen.getByRole('button', { name: /오늘의 문제/ }));
+  expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'challenge' } });
+});
+
+test('word_cell_shows_done_check', async () => {
+  mockGame.save.card = { day: '2026-12-03' };
+  await render(<Home />);
+  expect(screen.getByRole('button', { name: /오늘의 낱말 곳간, 풀었어요/ })).toBeTruthy();
+});
+
+test('pack_without_cards_hides_word_cell', async () => {
+  mockGame.pack = { ...mockGame.pack, cards: [] };
+  await render(<Home />);
+  expect(screen.queryByRole('button', { name: /오늘의 낱말/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /오늘의 문제/ })).toBeTruthy();
+});
+
+test('status_line_shows_streak_and_acorns', async () => {
+  mockGame.save.streak = { days: 4, lastDay: '2026-12-03', freezes: 1 };
+  await render(<Home />);
+  expect(screen.getByText(/🔥 4일 연속/)).toBeTruthy();
+  expect(screen.getByText(/🌰1/)).toBeTruthy();
 });
 
 test('an_unfinished_round_can_be_resumed_from_the_main_game_button', async () => {
@@ -76,7 +89,9 @@ test('an_unfinished_round_can_be_resumed_from_the_main_game_button', async () =>
     mode: 'normal', day: '2026-12-03', packVersion: 'test', rulesVersion: '1',
   }, Date.now(), 'resume-home', policyFor('normal'));
   await render(<Home />);
-  await fireEvent.press(screen.getByRole('button', { name: /기본 게임/ }));
+  await fireEvent.press(screen.getByRole('button', { name: /이어 하기 · 0\/1/ }));
+  expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'resume' } });
+  await fireEvent.press(screen.getByRole('button', { name: /^기본 게임/ }));
   expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'resume' } });
   await fireEvent.press(screen.getByRole('button', { name: /가로세로 퍼즐/ }));
   expect(router.push).toHaveBeenLastCalledWith('/puzzles');
