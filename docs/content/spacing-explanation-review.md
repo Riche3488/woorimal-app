@@ -90,7 +90,7 @@
 | `allowed-variant` | 보조 용언·듯하다 류·한 음절 연속처럼 붙여 써도 되는 자리가 있다 | 허용 꼴을 `addAnswers`에 넣을지 정한다. 넣지 않으면 그 꼴로 쓴 사용자가 틀린다 |
 | `long-item` | 60자 넘는 문항 | 함정 2~3곳만 고른다 |
 
-2026-12-06 빌드에서 `split-word` 6건, `long-token` 11건이 나왔다. 정답 오류일 가능성이 가장 높은 곳이라 **batch 순서와 상관없이 먼저 확인**한다. 목록은 `node scripts/spacing-worklist.mjs status` 뒤 각 묶음에서 `flags`를 찾는다.
+2026-12-06 빌드에서 `split-word` 6건, `long-token` 11건(문항 14개)이 나왔고, 같은 날 표준국어대사전 API로 확인했다 → [결과](spacing-answer-check-2026-12-06.md): 고침 필요 2·고침 제안 4·오탐 8.
 
 ## 4. 진행 순서
 
