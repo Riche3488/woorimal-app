@@ -99,3 +99,21 @@ test('다시 만들 때 메모·더할 정답·검수 표시만 있는 문항도
   assert.equal(row.note, '사전 확인');
   assert.deepEqual(row.addAnswers, ['가나']);
 });
+
+test('만에는 수가 아니고, 만 뒤에 수가 오면 수로 본다. 의존 명사 자리는 한 음절 연속이 아니다', () => {
+  const a = tagsOf('두 달 만에 만났다.');
+  assert.equal(a.number, undefined);
+  assert.deepEqual(a['time-man'], ['달 만에']);
+  const b = tagsOf('오늘은 만 이천삼백 보를 걸었다.');
+  assert.equal(b['time-man'], undefined);
+  assert.deepEqual(b.number, ['만 이천삼백']);
+  assert.equal(tagsOf('방을 쓸 수 있다.')['single-seq'], undefined);
+  assert.ok(tagsOf('좀 더 큰 옷')['single-seq'].includes('좀 더'));
+});
+
+test('다시 만들어도 배정된 묶음은 그대로, 새 문항은 마지막 묶음 뒤에 채운다', () => {
+  const m = id => ({ file: 'blog', id, answers: ['가 나'] });
+  const assign = new Map([['spacing:3', 1], ['spacing:1', 2]]);
+  const batches = buildBatches([m('1'), m('2'), m('3'), m('4')], { assign, size: 2 });
+  assert.deepEqual(batches.map(b => b.map(r => r.id)), [['3'], ['1', '2'], ['4']]);
+});

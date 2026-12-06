@@ -116,7 +116,7 @@ node scripts/check-spacing-explanations.mjs            # 새 누락·정답 글�
 node scripts/check-spacing-explanations.mjs --strict   # 누락이 하나라도 있으면 실패 — 568개를 다 채우면 통과
 ```
 
-묶음을 다시 만들어야 하면(웹 원본에 문항이 늘었을 때) `build --force`. 이미 쓴 `explain`·`addAnswers`·`reviewed`·`note`는 키로 찾아 옮기고, 해설이 웹 원본에 들어간 문항은 목록에서 빠진다.
+묶음을 다시 만들어야 하면(웹 원본에 문항이 늘었을 때) `build --force`. 이미 쓴 `explain`·`addAnswers`·`reviewed`·`note`는 키로 찾아 옮기고, 이미 배정된 문항은 같은 묶음에 남는다(새 문항만 마지막 묶음 뒤에 붙음). 해설이 웹 원본에 들어간 문항은 목록에서 빠진다.
 
 ## 5. 일정
 

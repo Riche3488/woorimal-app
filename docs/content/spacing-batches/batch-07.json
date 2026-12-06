@@ -23,8 +23,7 @@
      "tag": "single-seq",
      "words": [
       "너 나",
-      "나 할",
-      "할 것"
+      "나 할"
      ]
     },
     {
@@ -130,12 +129,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "올 것"
-     ]
-    },
-    {
      "tag": "auxiliary",
      "words": [
       "비가 올",
@@ -156,7 +149,7 @@
     }
    ],
    "flags": [
-    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
     "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
    ],
    "explain": "",
@@ -639,7 +632,6 @@
     {
      "tag": "single-seq",
      "words": [
-      "뗄 수",
       "쌘 게"
      ]
     },
@@ -910,8 +902,7 @@
       "천 원",
       "원 한",
       "한 장",
-      "써 본",
-      "본 적"
+      "써 본"
      ]
     },
     {
@@ -985,13 +976,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "체 만",
-      "만 체"
-     ]
-    },
-    {
      "tag": "auxiliary",
      "words": [
       "갖고 있다."
@@ -1010,7 +994,7 @@
     }
    ],
    "flags": [
-    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
     "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
    ],
    "explain": "",
@@ -1284,8 +1268,7 @@
     {
      "tag": "single-seq",
      "words": [
-      "안 한",
-      "볼 수"
+      "안 한"
      ]
     },
     {
@@ -1576,14 +1559,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "날 듯",
-      "듯 말",
-      "말 듯"
-     ]
-    },
-    {
      "tag": "dictionary",
      "words": [
       "퇴근",
@@ -1596,7 +1571,6 @@
     }
    ],
    "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
     "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
    ],
    "explain": "",
@@ -1631,8 +1605,7 @@
      "tag": "single-seq",
      "words": [
       "올 한",
-      "한 해",
-      "할 수"
+      "한 해"
      ]
     },
     {
@@ -1682,12 +1655,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "듯 꼭"
-     ]
-    },
-    {
      "tag": "auxiliary",
      "words": [
       "와서 온",
@@ -1702,7 +1669,7 @@
     }
    ],
    "flags": [
-    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
    ],
    "explain": "",
    "addAnswers": [],
@@ -1726,12 +1693,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "될 줄"
-     ]
-    },
-    {
      "tag": "auxiliary",
      "words": [
       "알았을까? 오래"
@@ -1745,7 +1706,7 @@
     }
    ],
    "flags": [
-    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
    ],
    "explain": "",
    "addAnswers": [],
@@ -1796,21 +1757,13 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "된 듯"
-     ]
-    },
-    {
      "tag": "dictionary",
      "words": [
       "동생"
      ]
     }
    ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
@@ -1883,13 +1836,6 @@
      "tag": "time-man",
      "words": [
       "년 만에"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에",
-      "만나"
      ]
     },
     {
@@ -2114,17 +2060,9 @@
      "words": [
       "천 리"
      ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "천 리"
-     ]
     }
    ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,

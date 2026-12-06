@@ -1765,45 +1765,6 @@
    "note": ""
   },
   {
-   "key": "spacing:634",
-   "file": "blog",
-   "id": "634",
-   "answers": [
-    "우리는 가끔가다 집에서 만나 시시덕거리며 떠드는 동네 친구다. 오늘따라 그는 가벼이 한잔 마시자고 불러 놓고 멋모르고 했던 말실수로 수많은 사람에게 곤욕을 치렀던 속내를 털어놓더니 건하게 취했다."
-   ],
-   "primary": "number",
-   "tags": [
-    {
-     "tag": "number",
-     "words": [
-      "만나"
-     ]
-    },
-    {
-     "tag": "auxiliary",
-     "words": [
-      "친구다. 오늘따라",
-      "불러 놓고"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "멋모르고",
-      "사람"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
-    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
    "key": "spacing:616",
    "file": "blog",
    "id": "616",
@@ -1988,6 +1949,52 @@
    ],
    "flags": [
     "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:605",
+   "file": "blog",
+   "id": "605",
+   "answers": [
+    "나를 마뜩잖게 여기는 강퍅한 상사에게 종일 시달려 온몸이 납덩이같다. 집에 들어가니 쏜살같이 달려 나온 아내가 먼젓번에 담가 놨던 알맞추 익은 김치와 맛있는 갖은것들로 한 상 차려놓았다며 나를 반긴다."
+   ],
+   "primary": "single-seq",
+   "tags": [
+    {
+     "tag": "single-seq",
+     "words": [
+      "한 상"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "시달려 온몸이",
+      "담가 놨던"
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "쏜살같이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "마뜩잖다",
+      "납덩이같다",
+      "아내"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
     "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
    ],
    "explain": "",

@@ -94,12 +94,6 @@
      ]
     },
     {
-     "tag": "number",
-     "words": [
-      "조에서"
-     ]
-    },
-    {
      "tag": "dictionary",
      "words": [
       "각오"
@@ -272,21 +266,13 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "올 수"
-     ]
-    },
-    {
      "tag": "dictionary",
      "words": [
       "사랑"
      ]
     }
    ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
@@ -361,12 +347,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "셀 수"
-     ]
-    },
-    {
      "tag": "suffix",
      "words": [
       "수개월가량"
@@ -381,9 +361,7 @@
      ]
     }
    ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
@@ -660,12 +638,6 @@
      ]
     },
     {
-     "tag": "single-seq",
-     "words": [
-      "줄 서"
-     ]
-    },
-    {
      "tag": "suffix",
      "words": [
       "명쯤"
@@ -678,9 +650,7 @@
      ]
     }
    ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
@@ -898,12 +868,6 @@
      ]
     },
     {
-     "tag": "number",
-     "words": [
-      "만에"
-     ]
-    },
-    {
      "tag": "auxiliary",
      "words": [
       "앉아 있었다.",
@@ -947,13 +911,6 @@
      ]
     },
     {
-     "tag": "number",
-     "words": [
-      "만에",
-      "천만"
-     ]
-    },
-    {
      "tag": "auxiliary",
      "words": [
       "어사무사해서 놓친"
@@ -991,12 +948,6 @@
      "tag": "time-man",
      "words": [
       "년 만에"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에"
      ]
     },
     {
@@ -1040,12 +991,6 @@
      "tag": "unit",
      "words": [
       "세 번"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에"
      ]
     },
     {
@@ -1165,12 +1110,6 @@
      "tag": "ending",
      "words": [
       "빌려줬는데"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "백만"
      ]
     },
     {

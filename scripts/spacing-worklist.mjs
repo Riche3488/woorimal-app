@@ -103,12 +103,14 @@ export function detectTags(answer, lexicon = makeLexicon()){
     const dn = DEP_NOUNS.find(d => t.startsWith(d) && isRest(t.slice(d.length)));
     if(dn && prev && modifierEnd(prev)) add('dependent-noun', pair);
     // 시간 경과 '만': 사흘 만에, 십 년 만이다
-    if(/^만(에|이|의|이다|이야)?$/.test(t) && prev) add('time-man', pair);
+    if(/^만(에|이|의|이다|이야)?$/.test(t) && prev && !(t === '만' && /^(일|이|삼|사|오|육|칠|팔|구|십|백|천)+/.test(toks[i + 1] ?? ''))) add('time-man', pair);
     // 단위 명사·수
     const unit = UNITS.find(u => t.startsWith(u) && isRest(t.slice(u.length)));
     if(unit && isNumeral(prev)) add('unit', pair);
     if(/^[0-9]+[가-힣]/.test(t) && UNITS.some(u => t.replace(/^[0-9]+/, '').startsWith(u))) add('unit', raw[i]);
-    if(/^(일|이|삼|사|오|육|칠|팔|구|십|백|천|만|억|조)+$/.test(stripParticle(t)) && /[만억조]/.test(t) && t.length >= 2) add('number', raw[i]);
+    const numCore = stripParticle(t);
+    if(/^(일|이|삼|사|오|육|칠|팔|구|십|백|천|만|억|조)+$/.test(numCore) && numCore.length >= 2 && /[만억조]/.test(numCore)) add('number', raw[i]);
+    if(t === '만' && /^(일|이|삼|사|오|육|칠|팔|구|십|백|천)+/.test(toks[i + 1] ?? '')) add('number', `${raw[i]} ${raw[i + 1]}`);
     if(CONNECTORS.has(t)) add('connector', pair);
     if(TITLES.has(stripParticle(t)) && prev.length >= 2 && prev.length <= 4) add('title', pair);
     // 보조 용언: '-아/-어' 꼴이나 '-고' 뒤에 따로 선 보조 용언
@@ -131,7 +133,7 @@ export function detectTags(answer, lexicon = makeLexicon()){
     // 조사로 쓰여 붙는 말
     if(/(밖에|만큼|대로|뿐|같이)(이다|이야|이었|은|는|도|이)?$/.test(t) && t.length >= 3 && !dn) add('particle', raw[i]);
     // 단음절 단어 연속: 좀 더, 그 때
-    if(t.length === 1 && prev.length === 1 && i > 0) add('single-seq', pair);
+    if(t.length === 1 && prev.length === 1 && i > 0 && !dn && !DEP_NOUNS.includes(prev)) add('single-seq', pair);
     // 사전 낱말(두 음절 이상)
     const hit = lexicon.noun(core) ?? lexicon.noun(t) ?? (core.length >= 2 ? lexicon.verb(t) : null);
     if(hit && hit.replace(/다$/, '').length >= 2) add('dictionary', hit);
@@ -157,7 +159,8 @@ export function missingItems({ adapted = [], blog = [] }){
   return [...pick('adapted', adapted), ...pick('blog', blog)];
 }
 
-export function buildBatches(missing, { lexicon, drafts = new Map(), size = 50 } = {}){
+// assign: 키 → 이미 배정된 묶음 번호. 다시 만들어도 검수 중인 묶음 경계를 그대로 두고, 새 문항만 마지막 묶음 뒤에 채운다.
+export function buildBatches(missing, { lexicon, drafts = new Map(), size = 50, assign = new Map() } = {}){
   const rows = missing.map(m => {
     const key = `spacing:${m.id}`;
     const { tags, flags } = detectTags(m.answers[0], lexicon);
@@ -174,8 +177,16 @@ export function buildBatches(missing, { lexicon, drafts = new Map(), size = 50 }
   const rank = r => (r.primary === 'manual' ? ORDER.length + 1 : ORDER.indexOf(r.primary));
   rows.sort((a, b) => group(a) - group(b) || rank(a) - rank(b) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const batches = [];
-  for(let i = 0; i < rows.length; i += size) batches.push(rows.slice(i, i + size));
-  return batches;
+  for(const r of rows.filter(r => assign.has(r.key))){
+    const n = assign.get(r.key) - 1;
+    while(batches.length <= n) batches.push([]);
+    batches[n].push(r);
+  }
+  for(const r of rows.filter(r => !assign.has(r.key))){
+    if(!batches.length || batches.at(-1).length >= size) batches.push([]);
+    batches.at(-1).push(r);
+  }
+  return batches.filter(b => b.length);
 }
 
 // 다시 만들 때 옮길 사람의 작업: 해설·더할 정답·검수 표시·메모 중 하나라도 있는 문항
@@ -244,12 +255,14 @@ function main(argv){
     const drafts = new Map();
     if(fs.existsSync(PILOT)) for(const it of readJson(PILOT).items ?? []) drafts.set(it.key, it);
     for(const [k, r] of carryOver(batchFiles().flatMap(f => readJson(path.join(BATCH_DIR, f)).items))) drafts.set(k, r);
-    const batches = buildBatches(missingItems(src), { lexicon: webLexicon(web), drafts, size: Number(opt('--size') ?? 50) });
+    const meta = new Map(batchFiles().map(f => { const b = readJson(path.join(BATCH_DIR, f)); return [b.batch, b]; }));
+    const assign = new Map([...meta.values()].flatMap(b => b.items.map(r => [r.key, b.batch])));
+    const batches = buildBatches(missingItems(src), { lexicon: webLexicon(web), drafts, assign, size: Number(opt('--size') ?? 50) });
     fs.mkdirSync(BATCH_DIR, { recursive: true });
     for(const f of batchFiles()) fs.rmSync(path.join(BATCH_DIR, f));
     batches.forEach((items, i) => {
       const name = `batch-${String(i + 1).padStart(2, '0')}.json`;
-      fs.writeFileSync(path.join(BATCH_DIR, name), JSON.stringify({ batch: i + 1, status: 'todo', reviewer: '', reviewMinutes: null, items }, null, 1) + '\n');
+      fs.writeFileSync(path.join(BATCH_DIR, name), JSON.stringify({ batch: i + 1, status: meta.get(i + 1)?.status ?? 'todo', reviewer: meta.get(i + 1)?.reviewer ?? '', reviewMinutes: meta.get(i + 1)?.reviewMinutes ?? null, items }, null, 1) + '\n');
     });
     console.log(`${batches.length}개 묶음, ${batches.flat().length}문항 → ${path.relative(ROOT, BATCH_DIR)}`);
     return;

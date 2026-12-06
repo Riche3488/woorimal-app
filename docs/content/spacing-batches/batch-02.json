@@ -5,37 +5,23 @@
  "reviewMinutes": null,
  "items": [
   {
-   "key": "spacing:adapted-022",
+   "key": "spacing:adapted-151",
    "file": "adapted",
-   "id": "adapted-022",
+   "id": "adapted-151",
    "answers": [
-    "안개가 짙어 한 치 앞도 보이지 않았다."
+    "오늘은 만 이천삼백 보를 걸었다."
    ],
-   "primary": "unit",
+   "primary": "number",
    "tags": [
     {
-     "tag": "unit",
+     "tag": "number",
      "words": [
-      "한 치"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "한 치"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "안개"
+      "만 이천삼백"
      ]
     }
    ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
+   "flags": [],
+   "explain": "수를 한글로 적을 때는 ‘만’ 단위로 띄어 씁니다(한글 맞춤법 제44항). 그래서 12,300은 ‘만 이천삼백’으로 적고, 걸음 수를 세는 단위 ‘보’도 앞의 수와 띄어 ‘이천삼백 보’로 씁니다.",
    "addAnswers": [],
    "reviewed": false,
    "note": ""
@@ -362,78 +348,6 @@
       "마무리",
       "이야기",
       "나누다"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-144",
-   "file": "adapted",
-   "id": "adapted-144",
-   "answers": [
-    "만에 하나 비가 오면 행사는 강당에서 열린다."
-   ],
-   "primary": "number",
-   "tags": [
-    {
-     "tag": "number",
-     "words": [
-      "만에"
-     ]
-    },
-    {
-     "tag": "auxiliary",
-     "words": [
-      "비가 오면"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "행사"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-177",
-   "file": "adapted",
-   "id": "adapted-177",
-   "answers": [
-    "백오십만 원대 노트북을 사려고 돈을 모으고 있다."
-   ],
-   "primary": "number",
-   "tags": [
-    {
-     "tag": "number",
-     "words": [
-      "백오십만"
-     ]
-    },
-    {
-     "tag": "auxiliary",
-     "words": [
-      "모으고 있다."
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "모으다"
      ]
     }
    ],
@@ -988,6 +902,36 @@
    "note": ""
   },
   {
+   "key": "spacing:adapted-144",
+   "file": "adapted",
+   "id": "adapted-144",
+   "answers": [
+    "만에 하나 비가 오면 행사는 강당에서 열린다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "비가 오면"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "행사"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
    "key": "spacing:adapted-154",
    "file": "adapted",
    "id": "adapted-154",
@@ -1098,6 +1042,36 @@
      "tag": "suffix",
      "words": [
       "번쯤"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-177",
+   "file": "adapted",
+   "id": "adapted-177",
+   "answers": [
+    "백오십만 원대 노트북을 사려고 돈을 모으고 있다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "모으고 있다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "모으다"
      ]
     }
    ],

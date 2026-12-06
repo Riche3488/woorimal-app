@@ -1,6 +1,6 @@
 {
  "batch": 1,
- "status": "todo",
+ "status": "drafted",
  "reviewer": "",
  "reviewMinutes": null,
  "items": [
@@ -78,6 +78,689 @@
    "note": ""
   },
   {
+   "key": "spacing:adapted-025",
+   "file": "adapted",
+   "id": "adapted-025",
+   "answers": [
+    "어릴 적 즐겨 듣던 노래를 들으니 그때 기억이 되살아났다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "어릴 적"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "노래",
+      "기억"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘어릴 적’의 ‘적’은 그 상태가 나타나 있던 때를 뜻하는 의존 명사라서 꾸미는 말 ‘어릴’과 띄어 씁니다. ‘즐겨 듣던’은 두 낱말이라 띄우고, ‘그때’와 ‘되살아나다’는 사전에 오른 한 단어라 붙입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 적(의존 명사), 그때(명사), 되살아나다(동사)"
+  },
+  {
+   "key": "spacing:adapted-037",
+   "file": "adapted",
+   "id": "adapted-037",
+   "answers": [
+    "모르는 것이 있으면 서슴없이 물어보세요."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "모르는 것이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "모르다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘모르는 것이’의 ‘것’은 의존 명사라서 꾸미는 말 ‘모르는’과 띄어 씁니다. ‘서슴없이’는 한 단어인 부사이고, ‘물어보다’도 사전에 오른 한 단어라서 ‘물어보세요’로 붙여 적습니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 서슴없이(부사), 물어보다(동사)"
+  },
+  {
+   "key": "spacing:adapted-050",
+   "file": "adapted",
+   "id": "adapted-050",
+   "answers": [
+    "선배는 후배에게 쓴소리하는 것을 망설이지 않았다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "쓴소리하는 것을"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘쓴소리하다’는 듣기에는 거슬리나 도움이 되는 말을 한다는 뜻의 한 단어라 ‘쓴소리하는’으로 붙여 적습니다. 그 뒤의 ‘것’은 의존 명사라서 ‘쓴소리하는 것을’처럼 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 쓴소리하다(동사)"
+  },
+  {
+   "key": "spacing:adapted-060",
+   "file": "adapted",
+   "id": "adapted-060",
+   "answers": [
+    "푸르디푸른 바다를 보니 가슴이 탁 트였다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "푸르디푸른 바다를"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "가슴"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘푸르디푸르다’는 더할 나위 없이 푸르다는 뜻의 한 단어라서 ‘푸르디푸른’으로 붙여 적고, 꾸밈을 받는 ‘바다’와는 띄웁니다. 부사 ‘탁’도 뒤의 동사 ‘트였다’와 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 푸르디푸르다(형용사)"
+  },
+  {
+   "key": "spacing:adapted-063",
+   "file": "adapted",
+   "id": "adapted-063",
+   "answers": [
+    "해가 질 무렵 집으로 돌아왔다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "질 무렵"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘무렵’은 대략 어떤 시기와 일치하는 즈음을 뜻하는 의존 명사라서 꾸미는 말 ‘질’과 띄어 ‘해가 질 무렵’으로 적습니다. ‘집으로’의 ‘으로’는 조사라서 앞말에 붙입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 무렵(의존 명사)"
+  },
+  {
+   "key": "spacing:adapted-066",
+   "file": "adapted",
+   "id": "adapted-066",
+   "answers": [
+    "서울에 온 김에 오래된 친구를 만났다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "온 김에"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "서울"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘온 김에’의 ‘김’은 어떤 일의 기회나 계기를 뜻하는 의존 명사라서 꾸미는 말 ‘온’과 띄어 씁니다. ‘오래되다’는 사전에 오른 한 단어라 ‘오래된’으로 붙여 적습니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 김(의존 명사), 오래되다(형용사)"
+  },
+  {
+   "key": "spacing:adapted-087",
+   "file": "adapted",
+   "id": "adapted-087",
+   "answers": [
+    "삼시 세끼 꼬박꼬박 챙겨 먹는 것이 건강의 비결이다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "먹는 것이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "비결"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘세끼’는 하루하루의 끼니를 이르는 한 단어라서 붙이고, ‘삼시’와는 띄어 ‘삼시 세끼’로 적습니다. ‘챙겨 먹는’은 두 낱말이라 띄우며, ‘먹는 것이’의 ‘것’도 의존 명사라 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 세끼(명사). 셋을 세는 ‘세 끼’와 뜻이 다름"
+  },
+  {
+   "key": "spacing:adapted-094",
+   "file": "adapted",
+   "id": "adapted-094",
+   "answers": [
+    "아이 셋을 혼자 키우는 것은 보통 일이 아니다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "키우는 것은"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "혼자",
+      "아니"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘키우는 것은’의 ‘것’은 의존 명사라서 꾸미는 말 ‘키우는’과 띄어 씁니다. ‘보통 일’은 사전에 한 단어로 오르지 않았으므로 ‘보통’과 ‘일’을 띄어 적습니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 보통일 표제어 없음"
+  },
+  {
+   "key": "spacing:adapted-112",
+   "file": "adapted",
+   "id": "adapted-112",
+   "answers": [
+    "친구도 만날 겸 시장 구경도 할 겸 읍내에 나갔다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "만날 겸",
+      "할 겸"
+     ]
+    },
+    {
+     "tag": "connector",
+     "words": [
+      "만날 겸",
+      "할 겸"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "시장",
+      "구경"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘겸’은 두 가지 이상의 동작을 아울러 함을 나타내는 의존 명사라서 ‘만날 겸’, ‘할 겸’처럼 꾸미는 말과 띄어 씁니다. ‘시장 구경’도 한 단어가 아니므로 띄어 적습니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 겸(의존 명사), 시장구경 표제어 없음"
+  },
+  {
+   "key": "spacing:adapted-123",
+   "file": "adapted",
+   "id": "adapted-123",
+   "answers": [
+    "열 명 내지 스무 명이 함께 쓸 수 있는 방이 필요하다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "쓸 수"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "열 명",
+      "스무 명이"
+     ]
+    },
+    {
+     "tag": "connector",
+     "words": [
+      "명 내지"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "열 명"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "함께"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "‘얼마에서 얼마까지’를 뜻하는 ‘내지’는 앞뒤 말과 띄어 씁니다(한글 맞춤법 제45항). 사람을 세는 ‘명’은 ‘열 명’, ‘스무 명’처럼 수와 띄우고, ‘쓸 수’의 ‘수’도 의존 명사라 띄웁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 내지(부사)"
+  },
+  {
+   "key": "spacing:adapted-132",
+   "file": "adapted",
+   "id": "adapted-132",
+   "answers": [
+    "마음잡고 공부를 시작한 지 한 달이 되었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "시작한 지"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "한 달이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "공부"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘마음잡다’는 마음을 바로 가지거나 새롭게 결심한다는 뜻의 한 단어라 붙여 적습니다. ‘시작한 지’의 ‘지’는 어떤 일이 있었던 때부터의 동안을 나타내는 의존 명사라 띄우고, ‘한 달’도 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 마음잡다(동사), 지(의존 명사)"
+  },
+  {
+   "key": "spacing:adapted-136",
+   "file": "adapted",
+   "id": "adapted-136",
+   "answers": [
+    "이번 일을 잘 매듭지으면 휴가를 갈 수 있다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "갈 수"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "휴가"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘매듭짓다’는 어떤 일을 마무리한다는 뜻의 한 단어라 ‘매듭지으면’으로 붙여 적습니다. ‘갈 수 있다’의 ‘수’는 의존 명사라서 꾸미는 말 ‘갈’과 띄우고, ‘있다’도 따로 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 매듭짓다(동사)"
+  },
+  {
+   "key": "spacing:adapted-163",
+   "file": "adapted",
+   "id": "adapted-163",
+   "answers": [
+    "이렇게 추울 줄 알았다면 외투를 입고 올 걸 그랬다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "추울 줄"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "올 걸"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "외투"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "‘추울 줄’의 ‘줄’은 어떤 사실을 나타내는 의존 명사라 띄어 씁니다. ‘올 걸 그랬다’의 ‘걸’은 ‘것을’이 줄어든 말이라서 ‘올’과 띄웁니다. 문장 끝에서 아쉬움을 나타내는 어미 ‘-ㄹ걸’(입고 올걸.)과 구별하세요.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-178",
+   "file": "adapted",
+   "id": "adapted-178",
+   "answers": [
+    "자전거를 배운 지 사흘 만에 혼자 탈 수 있게 되었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "배운 지",
+      "탈 수"
+     ]
+    },
+    {
+     "tag": "time-man",
+     "words": [
+      "사흘 만에"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "자전거",
+      "혼자"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘배운 지’의 ‘지’는 지난 동안을 나타내는 의존 명사라 띄우고, ‘사흘 만에’의 ‘만’도 시간이 얼마 지났음을 나타내는 의존 명사라 띄어 씁니다. ‘탈 수’의 ‘수’ 역시 의존 명사입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-191",
+   "file": "adapted",
+   "id": "adapted-191",
+   "answers": [
+    "동틀 녘에 길을 나서 산꼭대기에 올랐다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "동틀 녘에"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘동트다’는 동쪽 하늘이 밝아 온다는 뜻의 한 단어라 ‘동틀’로 붙여 적습니다. ‘녘’은 어떤 때의 무렵을 뜻하는 의존 명사라서 ‘동틀 녘에’처럼 띄웁니다. ‘산꼭대기’는 한 단어입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 동트다(동사), 녘(의존 명사), 산꼭대기(명사). 동틀녘 표제어 없음"
+  },
+  {
+   "key": "spacing:adapted-199",
+   "file": "adapted",
+   "id": "adapted-199",
+   "answers": [
+    "배가 너무 고파 걸신들린 듯 밥을 먹었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "걸신들린 듯"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘걸신들리다’는 굶주려 음식을 몹시 탐한다는 뜻의 한 단어라 ‘걸신들린’으로 붙여 적습니다. 뒤의 ‘듯’은 꾸미는 말 뒤에서 그런 것 같음을 나타내는 의존 명사라서 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 걸신들리다(동사), 듯(의존 명사)"
+  },
+  {
+   "key": "spacing:adapted-204",
+   "file": "adapted",
+   "id": "adapted-204",
+   "answers": [
+    "건강을 지키는 데 가장 중요한 것은 잠이다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "지키는 데",
+      "중요한 것은"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "가장"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘지키는 데’의 ‘데’는 ‘일’이나 ‘경우’를 뜻하는 의존 명사라서 띄어 씁니다. 앞뒤 문장을 잇는 어미 ‘-는데’(지키는데 힘들다)와 구별하세요. ‘중요한 것은’의 ‘것’도 의존 명사입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 데(의존 명사)"
+  },
+  {
+   "key": "spacing:adapted-224",
+   "file": "adapted",
+   "id": "adapted-224",
+   "answers": [
+    "그는 노래를 잘할 뿐만 아니라 춤도 잘 춘다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "잘할 뿐만"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "노래"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘잘하다’는 한 단어라서 ‘잘할’로 붙이지만, ‘춤도 잘 춘다’의 ‘잘’은 부사라서 띄어 씁니다. ‘잘할 뿐만’의 ‘뿐’은 꾸미는 말 뒤의 의존 명사라 띄우고, 조사 ‘만’은 ‘뿐’에 붙입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 잘하다(동사), 뿐(의존 명사)"
+  },
+  {
+   "key": "spacing:adapted-229",
+   "file": "adapted",
+   "id": "adapted-229",
+   "answers": [
+    "더 이상 기다릴 수 없어서 먼저 출발했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "기다릴 수"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘더 이상’은 사전에 한 단어로 오르지 않았으므로 ‘더’와 ‘이상’을 띄어 씁니다. ‘기다릴 수 없어서’의 ‘수’는 의존 명사라서 꾸미는 말 ‘기다릴’과 띄웁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 더이상 표제어 없음"
+  },
+  {
+   "key": "spacing:adapted-240",
+   "file": "adapted",
+   "id": "adapted-240",
+   "answers": [
+    "하루에 두 시간씩 걷는 것이 내 건강 비결이다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "걷는 것이"
+     ]
+    },
+    {
+     "tag": "suffix",
+     "words": [
+      "시간씩"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "비결"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘-씩’은 그 수량만큼 되풀이됨을 뜻하는 접미사라서 ‘두 시간씩’처럼 앞말에 붙입니다. ‘시간’은 수 ‘두’와 띄우고, ‘걷는 것이’의 ‘것’은 의존 명사라 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-030",
+   "file": "adapted",
+   "id": "adapted-030",
+   "answers": [
+    "그 팀은 다섯 경기 만에 겨우 일 승을 거두었다."
+   ],
+   "primary": "time-man",
+   "tags": [
+    {
+     "tag": "time-man",
+     "words": [
+      "경기 만에"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "거두다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘다섯 경기 만에’의 ‘만’은 앞말이 가리키는 동안이 지났음을 나타내는 의존 명사라서 띄어 씁니다. 이긴 횟수를 셀 때 쓰는 ‘승’도 앞의 수와 띄어 ‘일 승’으로 적습니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): ‘승’(이긴 횟수)의 품사는 API로 확인하지 못함 — 검수 때 사전 확인"
+  },
+  {
+   "key": "spacing:adapted-109",
+   "file": "adapted",
+   "id": "adapted-109",
+   "answers": [
+    "두 달 만에 만난 강아지가 반가워 방방 뛰었다."
+   ],
+   "primary": "time-man",
+   "tags": [
+    {
+     "tag": "time-man",
+     "words": [
+      "달 만에"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "두 달"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "두 달"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "‘두 달 만에’의 ‘만’은 시간이 얼마 지났음을 나타내는 의존 명사라서 앞말과 띄어 씁니다. ‘너만 왔다’처럼 하나를 한정하는 ‘만’은 조사라 붙입니다. ‘두 달’의 ‘달’도 수와 띄웁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-165",
+   "file": "adapted",
+   "id": "adapted-165",
+   "answers": [
+    "전쟁 통에 생이별한 가족이 수십 년 만에 만났다."
+   ],
+   "primary": "time-man",
+   "tags": [
+    {
+     "tag": "time-man",
+     "words": [
+      "년 만에"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "수십 년"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘통’은 어떤 일이 벌어진 환경이나 판국을 뜻하는 의존 명사라서 ‘전쟁 통에’로 띄어 씁니다. ‘생이별하다’는 한 단어이고, ‘수십 년 만에’의 ‘만’은 시간이 지났음을 나타내는 의존 명사라 띄웁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 통(의존 명사), 생이별하다(동사)"
+  },
+  {
    "key": "spacing:adapted-002",
    "file": "adapted",
    "id": "adapted-002",
@@ -104,6 +787,160 @@
    "addAnswers": [],
    "reviewed": false,
    "note": ""
+  },
+  {
+   "key": "spacing:adapted-048",
+   "file": "adapted",
+   "id": "adapted-048",
+   "answers": [
+    "부모님 말씀을 귀담아들었더라면 좋았을 텐데."
+   ],
+   "primary": "ending",
+   "tags": [
+    {
+     "tag": "ending",
+     "words": [
+      "텐데."
+     ]
+    }
+   ],
+   "flags": [
+    "long-token: ‘귀담아들었더라면’ — 띄어쓰기 빠짐 의심"
+   ],
+   "explain": "‘귀담아듣다’는 주의하여 잘 듣는다는 뜻의 한 단어라 ‘귀담아들었더라면’으로 붙여 적습니다. ‘좋았을 텐데’의 ‘텐데’는 의존 명사 ‘터’에 ‘-인데’가 붙어 줄어든 말이라서 앞말과 띄어 씁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 정답 맞음. ‘귀담아듣다’ 동사 한 단어. 사전 확인(2026-12-06): 표준: 귀담아듣다(동사), 터(의존 명사)"
+  },
+  {
+   "key": "spacing:adapted-097",
+   "file": "adapted",
+   "id": "adapted-097",
+   "answers": [
+    "벽지 군데군데에 얼룩이 남았다."
+   ],
+   "primary": "ending",
+   "tags": [
+    {
+     "tag": "ending",
+     "words": [
+      "군데군데에"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘군데군데’는 ‘여러 군데’를 뜻하는 한 단어라 붙여 쓰고, 조사 ‘에’도 붙여 ‘군데군데에’로 적습니다. 곳을 세는 단위로 쓴 ‘한 군데’, ‘두 군데’는 수와 띄운다는 점과 구별하세요.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 군데군데(명사)"
+  },
+  {
+   "key": "spacing:adapted-104",
+   "file": "adapted",
+   "id": "adapted-104",
+   "answers": [
+    "그 말의 속뜻이 무엇인지 아직도 아리송하다."
+   ],
+   "primary": "ending",
+   "tags": [
+    {
+     "tag": "ending",
+     "words": [
+      "무엇인지"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아리송하다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘무엇인지’의 ‘-ㄴ지’는 막연한 의문을 나타내는 어미라서 앞말에 붙여 씁니다. 지난 동안을 나타내는 의존 명사 ‘지’(만난 지 오래다)와 구별하세요. ‘속뜻’과 ‘아리송하다’는 한 단어입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 속뜻(명사), 아리송하다(형용사)"
+  },
+  {
+   "key": "spacing:adapted-173",
+   "file": "adapted",
+   "id": "adapted-173",
+   "answers": [
+    "작은 벌레 한 마리에 호들갑 떨지 마."
+   ],
+   "primary": "ending",
+   "tags": [
+    {
+     "tag": "ending",
+     "words": [
+      "떨지"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "한 마리에"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "벌레",
+      "호들갑"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘호들갑 떨다’는 사전에 한 단어로 오르지 않았으므로 띄어 씁니다. ‘떨지 마’의 ‘마’는 ‘말다’가 ‘-지’ 뒤에서 금지를 나타내는 말이라 띄어 적습니다. ‘한 마리’도 수와 단위를 띄웁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 호들갑떨다 표제어 없음"
+  },
+  {
+   "key": "spacing:adapted-222",
+   "file": "adapted",
+   "id": "adapted-222",
+   "answers": [
+    "이 일을 누구에게 맡길지 말지 아직 정하지 못했다."
+   ],
+   "primary": "ending",
+   "tags": [
+    {
+     "tag": "ending",
+     "words": [
+      "맡길지",
+      "말지"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘맡길지 말지’의 ‘-ㄹ지’는 막연한 의문을 나타내는 어미라서 ‘맡길지’, ‘말지’처럼 앞말에 붙여 씁니다. ‘정하지 못했다’처럼 ‘-지’ 뒤에 오는 ‘못하다’는 띄어 적습니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): ‘못하다’ 보조 용언 뜻은 API로 확인하지 못함 — 검수 때 사전 확인"
+  },
+  {
+   "key": "spacing:adapted-255",
+   "file": "adapted",
+   "id": "adapted-255",
+   "answers": [
+    "잠깐 눈 붙였을 뿐인데 날이 저물었다."
+   ],
+   "primary": "ending",
+   "tags": [
+    {
+     "tag": "ending",
+     "words": [
+      "뿐인데"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "‘붙였을 뿐인데’의 ‘뿐’은 꾸미는 말 뒤에서 다만 그러할 따름임을 뜻하는 의존 명사라 띄어 씁니다. 명사 바로 뒤의 ‘뿐’(너뿐이다)은 조사라 붙입니다. ‘눈 붙이다’도 한 단어가 아니라 띄웁니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 뿐(의존 명사·조사), 눈붙이다 표제어 없음"
   },
   {
    "key": "spacing:adapted-006",
@@ -234,6 +1071,42 @@
    "addAnswers": [],
    "reviewed": false,
    "note": ""
+  },
+  {
+   "key": "spacing:adapted-022",
+   "file": "adapted",
+   "id": "adapted-022",
+   "answers": [
+    "안개가 짙어 한 치 앞도 보이지 않았다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 치"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "한 치"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "안개"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "‘치’는 한 자의 10분의 1인 길이의 단위를 나타내는 의존 명사라서 수 관형사 ‘한’과 띄어 ‘한 치’로 적습니다. 붙여 쓴 ‘한치’는 오징어의 한 종류를 이르는 다른 낱말입니다.",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": "사전 확인(2026-12-06): 표준: 치(의존 명사, 길이의 단위), 한치(명사, 오징엇과 연체동물)"
   },
   {
    "key": "spacing:adapted-010",
@@ -489,922 +1362,6 @@
    "tags": [],
    "flags": [],
    "explain": "‘물속’, ‘가라앉다’, ‘찾아내다’는 모두 사전에 오른 한 단어이므로 붙여 적습니다. ‘깊이’는 ‘깊게’라는 뜻의 부사이므로 앞뒤 말과 띄웁니다. ‘잠수부가’의 ‘가’는 조사라서 붙입니다.",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-025",
-   "file": "adapted",
-   "id": "adapted-025",
-   "answers": [
-    "어릴 적 즐겨 듣던 노래를 들으니 그때 기억이 되살아났다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "어릴 적"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "노래",
-      "기억"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-037",
-   "file": "adapted",
-   "id": "adapted-037",
-   "answers": [
-    "모르는 것이 있으면 서슴없이 물어보세요."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "모르는 것이"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "모르다"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-050",
-   "file": "adapted",
-   "id": "adapted-050",
-   "answers": [
-    "선배는 후배에게 쓴소리하는 것을 망설이지 않았다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "쓴소리하는 것을"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-060",
-   "file": "adapted",
-   "id": "adapted-060",
-   "answers": [
-    "푸르디푸른 바다를 보니 가슴이 탁 트였다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "푸르디푸른 바다를"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "가슴"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-063",
-   "file": "adapted",
-   "id": "adapted-063",
-   "answers": [
-    "해가 질 무렵 집으로 돌아왔다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "질 무렵"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-066",
-   "file": "adapted",
-   "id": "adapted-066",
-   "answers": [
-    "서울에 온 김에 오래된 친구를 만났다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "온 김에"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "서울"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-087",
-   "file": "adapted",
-   "id": "adapted-087",
-   "answers": [
-    "삼시 세끼 꼬박꼬박 챙겨 먹는 것이 건강의 비결이다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "먹는 것이"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "비결"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-094",
-   "file": "adapted",
-   "id": "adapted-094",
-   "answers": [
-    "아이 셋을 혼자 키우는 것은 보통 일이 아니다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "키우는 것은"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "혼자",
-      "아니"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-112",
-   "file": "adapted",
-   "id": "adapted-112",
-   "answers": [
-    "친구도 만날 겸 시장 구경도 할 겸 읍내에 나갔다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "만날 겸",
-      "할 겸"
-     ]
-    },
-    {
-     "tag": "connector",
-     "words": [
-      "만날 겸",
-      "할 겸"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "할 겸"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "시장",
-      "구경"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-123",
-   "file": "adapted",
-   "id": "adapted-123",
-   "answers": [
-    "열 명 내지 스무 명이 함께 쓸 수 있는 방이 필요하다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "쓸 수"
-     ]
-    },
-    {
-     "tag": "unit",
-     "words": [
-      "열 명",
-      "스무 명이"
-     ]
-    },
-    {
-     "tag": "connector",
-     "words": [
-      "명 내지"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "열 명",
-      "쓸 수"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "함께"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-132",
-   "file": "adapted",
-   "id": "adapted-132",
-   "answers": [
-    "마음잡고 공부를 시작한 지 한 달이 되었다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "시작한 지"
-     ]
-    },
-    {
-     "tag": "unit",
-     "words": [
-      "한 달이"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "지 한"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "공부"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-136",
-   "file": "adapted",
-   "id": "adapted-136",
-   "answers": [
-    "이번 일을 잘 매듭지으면 휴가를 갈 수 있다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "갈 수"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "갈 수"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "휴가"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-163",
-   "file": "adapted",
-   "id": "adapted-163",
-   "answers": [
-    "이렇게 추울 줄 알았다면 외투를 입고 올 걸 그랬다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "추울 줄"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "올 걸"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "외투"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-178",
-   "file": "adapted",
-   "id": "adapted-178",
-   "answers": [
-    "자전거를 배운 지 사흘 만에 혼자 탈 수 있게 되었다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "배운 지",
-      "탈 수"
-     ]
-    },
-    {
-     "tag": "time-man",
-     "words": [
-      "사흘 만에"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "탈 수"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "자전거",
-      "혼자"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-191",
-   "file": "adapted",
-   "id": "adapted-191",
-   "answers": [
-    "동틀 녘에 길을 나서 산꼭대기에 올랐다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "동틀 녘에"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-199",
-   "file": "adapted",
-   "id": "adapted-199",
-   "answers": [
-    "배가 너무 고파 걸신들린 듯 밥을 먹었다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "걸신들린 듯"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-204",
-   "file": "adapted",
-   "id": "adapted-204",
-   "answers": [
-    "건강을 지키는 데 가장 중요한 것은 잠이다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "지키는 데",
-      "중요한 것은"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "가장"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-224",
-   "file": "adapted",
-   "id": "adapted-224",
-   "answers": [
-    "그는 노래를 잘할 뿐만 아니라 춤도 잘 춘다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "잘할 뿐만"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "노래"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-229",
-   "file": "adapted",
-   "id": "adapted-229",
-   "answers": [
-    "더 이상 기다릴 수 없어서 먼저 출발했다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "기다릴 수"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-240",
-   "file": "adapted",
-   "id": "adapted-240",
-   "answers": [
-    "하루에 두 시간씩 걷는 것이 내 건강 비결이다."
-   ],
-   "primary": "dependent-noun",
-   "tags": [
-    {
-     "tag": "dependent-noun",
-     "words": [
-      "걷는 것이"
-     ]
-    },
-    {
-     "tag": "suffix",
-     "words": [
-      "시간씩"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "비결"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-030",
-   "file": "adapted",
-   "id": "adapted-030",
-   "answers": [
-    "그 팀은 다섯 경기 만에 겨우 일 승을 거두었다."
-   ],
-   "primary": "time-man",
-   "tags": [
-    {
-     "tag": "time-man",
-     "words": [
-      "경기 만에"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "거두다"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-109",
-   "file": "adapted",
-   "id": "adapted-109",
-   "answers": [
-    "두 달 만에 만난 강아지가 반가워 방방 뛰었다."
-   ],
-   "primary": "time-man",
-   "tags": [
-    {
-     "tag": "time-man",
-     "words": [
-      "달 만에"
-     ]
-    },
-    {
-     "tag": "unit",
-     "words": [
-      "두 달"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에"
-     ]
-    },
-    {
-     "tag": "single-seq",
-     "words": [
-      "두 달"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-151",
-   "file": "adapted",
-   "id": "adapted-151",
-   "answers": [
-    "오늘은 만 이천삼백 보를 걸었다."
-   ],
-   "primary": "time-man",
-   "tags": [
-    {
-     "tag": "time-man",
-     "words": [
-      "오늘은 만"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-165",
-   "file": "adapted",
-   "id": "adapted-165",
-   "answers": [
-    "전쟁 통에 생이별한 가족이 수십 년 만에 만났다."
-   ],
-   "primary": "time-man",
-   "tags": [
-    {
-     "tag": "time-man",
-     "words": [
-      "년 만에"
-     ]
-    },
-    {
-     "tag": "unit",
-     "words": [
-      "수십 년"
-     ]
-    },
-    {
-     "tag": "number",
-     "words": [
-      "만에"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-048",
-   "file": "adapted",
-   "id": "adapted-048",
-   "answers": [
-    "부모님 말씀을 귀담아들었더라면 좋았을 텐데."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "텐데."
-     ]
-    }
-   ],
-   "flags": [
-    "long-token: ‘귀담아들었더라면’ — 띄어쓰기 빠짐 의심"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": "사전 확인(2026-12-06): 정답 맞음. ‘귀담아듣다’ 동사 한 단어."
-  },
-  {
-   "key": "spacing:adapted-097",
-   "file": "adapted",
-   "id": "adapted-097",
-   "answers": [
-    "벽지 군데군데에 얼룩이 남았다."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "군데군데에"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-104",
-   "file": "adapted",
-   "id": "adapted-104",
-   "answers": [
-    "그 말의 속뜻이 무엇인지 아직도 아리송하다."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "무엇인지"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "아리송하다"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-173",
-   "file": "adapted",
-   "id": "adapted-173",
-   "answers": [
-    "작은 벌레 한 마리에 호들갑 떨지 마."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "떨지"
-     ]
-    },
-    {
-     "tag": "unit",
-     "words": [
-      "한 마리에"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "벌레",
-      "호들갑"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-222",
-   "file": "adapted",
-   "id": "adapted-222",
-   "answers": [
-    "이 일을 누구에게 맡길지 말지 아직 정하지 못했다."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "맡길지",
-      "말지"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:adapted-255",
-   "file": "adapted",
-   "id": "adapted-255",
-   "answers": [
-    "잠깐 눈 붙였을 뿐인데 날이 저물었다."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "뿐인데"
-     ]
-    }
-   ],
-   "flags": [],
-   "explain": "",
    "addAnswers": [],
    "reviewed": false,
    "note": ""
