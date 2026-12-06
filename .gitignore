@@ -53,3 +53,6 @@ assets/art/src/
 # 빌드 결과물(서명된 출시 파일)
 *.aab
 *.apk
+
+# 표준국어대사전 조회 캐시(scripts/stdict-verify.mjs)
+.stdict-cache.json
