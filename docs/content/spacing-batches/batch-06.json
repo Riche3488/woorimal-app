@@ -1,0 +1,2062 @@
+{
+ "batch": 6,
+ "status": "todo",
+ "reviewer": "",
+ "reviewMinutes": null,
+ "items": [
+  {
+   "key": "spacing:adapted-236",
+   "file": "adapted",
+   "id": "adapted-236",
+   "answers": [
+    "만날 때마다 우는소리를 하는 친구가 안쓰럽다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-242",
+   "file": "adapted",
+   "id": "adapted-242",
+   "answers": [
+    "시험을 앞두고도 그는 여유 만만했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-244",
+   "file": "adapted",
+   "id": "adapted-244",
+   "answers": [
+    "지난밤에 내린 눈이 소복이 쌓였다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-249",
+   "file": "adapted",
+   "id": "adapted-249",
+   "answers": [
+    "버스를 잡으려고 전력 질주를 했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-254",
+   "file": "adapted",
+   "id": "adapted-254",
+   "answers": [
+    "이삿짐을 이고 지고 언덕을 올랐다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-256",
+   "file": "adapted",
+   "id": "adapted-256",
+   "answers": [
+    "겨울에는 하루해가 짧다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:569",
+   "file": "blog",
+   "id": "569",
+   "answers": [
+    "이 대회 승패를 가름하는 것은 소매를 걷어붙이고 얼마큼 정성을 다해 갖추쓰느냐이다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "가름하는 것은"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "얼마큼"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:571",
+   "file": "blog",
+   "id": "571",
+   "answers": [
+    "내 평생소원은 쾨쾨한 월세방을 떠나 대궐 같은 집에 사는 것인데 그러려면 소같이 아침 녘부터 일해야 할 것이다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "할 것이다."
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "것인데"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "떠나 대궐"
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "소같이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:572",
+   "file": "blog",
+   "id": "572",
+   "answers": [
+    "내처 바쁜 서울살이로 밥은커녕 죽도 먹을 새 없던 형은 틈나는 대로 영양제만 한 움큼씩 먹더니 사달이 났다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "틈나는 대로"
+     ]
+    },
+    {
+     "tag": "suffix",
+     "words": [
+      "움큼씩"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "사달"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:574",
+   "file": "blog",
+   "id": "574",
+   "answers": [
+    "이랬다저랬다 변덕이 심한 아들이 걸맞은 색싯감을 떡하니 데려오자 아들을 닦달하던 김 여사는 반가워했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "닦달하던 김"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "변덕",
+      "떡하니"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:576",
+   "file": "blog",
+   "id": "576",
+   "answers": [
+    "임신 오 개월인 난 홑몸이 아니라 노약자석에 앉았는데 어른도 몰라본다는 듯 흘겨보는 시선에 분을 삭여야 했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "몰라본다는 듯"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "앉았는데"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "시선"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:577",
+   "file": "blog",
+   "id": "577",
+   "answers": [
+    "한때는 멋들어진 그였지만 녹록지 않은 세상살이에 고생만 하더니 못 알아볼 만큼 더한층 해쓱해졌다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "알아볼 만큼"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "녹록지",
+      "고생",
+      "해쓱"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:578",
+   "file": "blog",
+   "id": "578",
+   "answers": [
+    "왠지 무릎이 시큰거려서 쇠뼈를 여러 번 우려먹었더니 사나흘 만에 날아갈 듯 가뿐해졌다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "날아갈 듯"
+     ]
+    },
+    {
+     "tag": "time-man",
+     "words": [
+      "사나흘 만에"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "왠지"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "여러 번"
+     ]
+    },
+    {
+     "tag": "number",
+     "words": [
+      "만에"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:580",
+   "file": "blog",
+   "id": "580",
+   "answers": [
+    "그는 아내를 그윽이 보며 하루빨리 여봐란듯이 살자고 말했지만 아내가 들은 체도 하지 않는 바람에 머리가 힁해졌다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "들은 체도"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "여봐란듯이"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "살자고 말했지만"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아내",
+      "여봐란듯이",
+      "하지",
+      "바람",
+      "머리"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:582",
+   "file": "blog",
+   "id": "582",
+   "answers": [
+    "도로를 빽빽이 메운 자동차 행렬 때문에 오도 가도 못하고 네댓 시간 갇혀 있었던 지난가을의 추석날이 생각난다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "행렬 때문에"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "네댓 시간"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "갇혀 있었던"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "못하다",
+      "네댓",
+      "시간"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:584",
+   "file": "blog",
+   "id": "584",
+   "answers": [
+    "늙수레한 떠버리 약장수가 준 얼룩빼기 강아지는 쥐 죽은 듯 있더니 해 질 녘에야 흐리멍덩한 울음소리를 냈다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "죽은 듯"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "해 질"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "약장수가 준"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "떠버리",
+      "얼룩빼기",
+      "흐리멍덩한"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:585",
+   "file": "blog",
+   "id": "585",
+   "answers": [
+    "개개풀린 어투로 어리광 부리는 막냇동생과 어머니의 달보드레한 식혜가 그리워 명절엔 동틀 녘부터 본가를 찾았다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "동틀 녘부터"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "녘부터 본가를"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "어리광",
+      "식혜"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:595",
+   "file": "blog",
+   "id": "595",
+   "answers": [
+    "때아니게 아침이면 으레 진눈깨비가 훌뿌리고 우레가 쳤는데 하늘이 벗개니 오늘 저녁부터는 샛말개질 것 같다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "샛말개질 것"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "쳤는데"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침",
+      "으레",
+      "진눈깨비",
+      "하늘",
+      "저녁"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:597",
+   "file": "blog",
+   "id": "597",
+   "answers": [
+    "내 한 손을 잡은 채 모금함을 가리키며 앙큼상큼 뛰어가는 막둥이 딸의 얼굴에 함빡 새맑은 웃음이 번진다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "잡은 채"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "내 한"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "가리다",
+      "막둥이",
+      "웃음"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:600",
+   "file": "blog",
+   "id": "600",
+   "answers": [
+    "김밥 한 줄을 걸신걸린 듯이 허발하고 동전 두 닢으로 커피 한 잔 뽑아 든 내게 상사는 파투 난 협상의 책임 소재를 따지기도 전에 종주먹부터 들이댔는데 가쁘게 몰아치는 그의 말에는 선처나 베풂 따위는 없었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "한 줄을",
+      "걸신걸린 듯이"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "들이댔는데"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "한 줄을",
+      "한 잔"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "한 잔"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "동전",
+      "파투",
+      "들이다",
+      "가쁘다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:606",
+   "file": "blog",
+   "id": "606",
+   "answers": [
+    "우등생 아들이라 시험에 떨어질쏘냐 싶었지만 만에 하나 낙방이 걱정돼 내로라하는 학원에 보내고 갈 데까지 가보자며 그 옆으로 이사까지 했다. 그런데 아들은 합격 점수도 거둬들이지 못했으면서 눈도 깜빡하지 않고 턱도 없는 변명을 온종일 해서 나를 기함하게 했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "갈 데까지"
+     ]
+    },
+    {
+     "tag": "time-man",
+     "words": [
+      "싶었지만 만에"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "그런데"
+     ]
+    },
+    {
+     "tag": "number",
+     "words": [
+      "만에"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "걱정돼 내로라하는"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "우등생",
+      "내로라",
+      "이사",
+      "변명",
+      "기함하다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:607",
+   "file": "blog",
+   "id": "607",
+   "answers": [
+    "언짢은 일이 있을 때마다 앰한 사람에게 화풀이를 하는 동생에게 그러다가는 천금보다 더 귀한 친구들마저 잃고 말 거라고 했건마는 좀체 수그러들 기미 없이 나를 쏘아봤다. 그렇게 한참을 씩씩대던 동생은 이내 방 구석빼기에 틀어박혔다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "말 거라고"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "잃고 말"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "사람",
+      "화풀이",
+      "동생",
+      "한참"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:608",
+   "file": "blog",
+   "id": "608",
+   "answers": [
+    "기운이 송두리째 다 빠져 때꾼해진 눈으로 정처 없이 거리를 헤매던 내게 선배가 다가와 미소 띤 얼굴로 말하길 이번 공채는 합격률이 높아서 백 명 중 적어도 스무 남짓 지원자가 붙을 것이니 불안한 소문에 개의치 말라고 했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "붙을 것이니"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "백 명"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "백 명",
+      "명 중"
+     ]
+    },
+    {
+     "tag": "suffix",
+     "words": [
+      "송두리째"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "기운",
+      "송두리째",
+      "거리",
+      "헤매다",
+      "미소",
+      "적어도"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:609",
+   "file": "blog",
+   "id": "609",
+   "answers": [
+    "예전부터 친구들 몰래 좋아하던 여자아이와 같은 반이 되기를 간절히 바랐다. 드디어 기다리고 기다리던 개학식 날 그 아이와 짝꿍이 되라는 선생님의 말씀에 뛸 듯이 기뻤지만 설레는 마음을 감추고 아무렇지도 않은 척했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "뛸 듯이"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "날 그"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "간절",
+      "짝꿍",
+      "선생님",
+      "마음"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:611",
+   "file": "blog",
+   "id": "611",
+   "answers": [
+    "꽃 가게 김 사장에게 한턱낼 테니 만나자는 전화가 왔다. 지난번 내기 바둑을 둘 때 한 수 무르네 마네 하다가 치고받았던 일을 곰곰이 생각해 보니 자신의 실력이 달려서 진 걸 괜히 억지 부렸다며 미안하다는 것이었다. 진심 어린 말에 마음이 봄눈 녹듯 풀렸다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "한 수",
+      "미안하다는 것이었다."
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "녹듯"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "둘 때",
+      "때 한",
+      "한 수",
+      "진 걸"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "전화가 왔다.",
+      "생각해 보니"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "바둑",
+      "생각",
+      "괜히",
+      "마음"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:612",
+   "file": "blog",
+   "id": "612",
+   "answers": [
+    "한국에 온 지 한 달쯤 지나 친구들과 다 함께 만나 식당에 가서 낙지볶음을 시켰는데 매워서 물만 마셨다. 10년이 지난 요즘은 고추 넣은 김치찌개를 보글보글 끓여서 밥 한 숟가락을 말아 먹는다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "온 지"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "시켰는데"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "10년이"
+     ]
+    },
+    {
+     "tag": "number",
+     "words": [
+      "만나"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "온 지",
+      "지 한",
+      "밥 한"
+     ]
+    },
+    {
+     "tag": "suffix",
+     "words": [
+      "달쯤"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "함께"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:614",
+   "file": "blog",
+   "id": "614",
+   "answers": [
+    "그 청년은 앳된 목소리로 자기가 그래 봬도 왕년에 한몫 잡던 장사꾼이었으며 옷을 팔면 날개 돋친 듯 팔렸다고 했다. 그러고 나서 한참을 젠체하더니 그는 나더러 지금이 사업하기 알맞은 때라고 꼬드겼다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "돋친 듯"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "그러고 나서"
+     ]
+    },
+    {
+     "tag": "aux-adj",
+     "words": [
+      "젠체하더니"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "날개",
+      "한참",
+      "나더러"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary, aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:618",
+   "file": "blog",
+   "id": "618",
+   "answers": [
+    "세종은 조선의 모든 사람이 마음속에 품은 뜻을 펼치며 살기를 바랐다. 그러려면 우리말을 적을 글자가 있어야 한다고 생각해 발음 기관과 하늘, 땅, 사람에서 모양을 본떠 소리 나는대로 적을 수 있는 문자를 만들었다. 한글 창제는 길이길이 칭송 받는 세종의 업적 중 하나다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "우리말을 적을",
+      "적을 수"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "글자가 있어야"
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "나는대로"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "세종",
+      "사람",
+      "펼치다",
+      "글자",
+      "생각",
+      "하늘"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:621",
+   "file": "blog",
+   "id": "621",
+   "answers": [
+    "어릴 적 즐겨 갔던 만홧가게에 들러 추억을 떠올리며 책 제목들을 되뇌는데 엄마처럼 따랐던 주인아주머니가 오랜만이라며 날 부둥켜안고 볼을 비빈다. 딱 나만 한 아들이 군대에 갔다는데 많이 보고 싶으신 것 같다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "어릴 적",
+      "싶으신 것"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "되뇌는데",
+      "갔다는데"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "즐겨 갔던",
+      "주인아주머니가 오랜만이라며",
+      "보고 싶으신"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "추억",
+      "되뇌다",
+      "부둥켜안다",
+      "보고"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:624",
+   "file": "blog",
+   "id": "624",
+   "answers": [
+    "토론 모임의 첫 발표자는 수십 차 연설을 한 남자로 모르려야 모를 수 없는 논객이다. 그는 똑 부러진 말솜씨뿐 아니라 반죽이 좋아 청중을 휘어잡았지만 나는 이야깃거리를 잊어버려 안절부절못했고 목이 타서 물만 입에 딥다 부었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "모를 수"
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "말솜씨뿐"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "토론",
+      "모르다",
+      "반죽",
+      "휘어잡다"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:626",
+   "file": "blog",
+   "id": "626",
+   "answers": [
+    "조교는 요즘 부정행위가 횡행한다며 나를 괜히 걸고넘어졌다. 나는 원체 말을 뜸 들이고 하는 편인데 조교가 몰아붙이자 대꾸도 못 하고 쭈뼛쭈뼛했다. 잘못한 것도 없으면서 어쩔 줄 몰라하고 얼굴만 하얘진 내가 참 답답했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "잘못한 것도",
+      "어쩔 줄"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "편인데"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "몰아붙이자 대꾸도"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "괜히",
+      "원체",
+      "들이다",
+      "몰아붙이다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:627",
+   "file": "blog",
+   "id": "627",
+   "answers": [
+    "마을 잔칫날에 장기 자랑이 열린다는 소식으로 동네가 법석인다. 우승 상금이 어마어마하다는 이장님의 귀띔이 있은 후에 아내와 딸도 간드러진 목소리로 화음을 맞추는데 상금을 탈 수 있을는지 의문이다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "탈 수"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "맞추는데",
+      "있을는지"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "탈 수"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "마을",
+      "자랑",
+      "소식",
+      "아내",
+      "화음",
+      "맞추다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:628",
+   "file": "blog",
+   "id": "628",
+   "answers": [
+    "우리 집 영업의 일등 공신은 들기름이다. 맛의 비결은 솥에서 들깨를 볶다가 호드득하고 소리가 날 때 물샐틈없이 짜는 것이다. 한번은 팔을 겹질리는 바람에 수습생에게 맡겼더니 솥에 진탕 볶다가 태워 버려서 밤을 지새우며 다시 만들었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "짜는 것이다."
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "날 때"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "비결",
+      "소리",
+      "바람",
+      "진탕",
+      "다시다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:630",
+   "file": "blog",
+   "id": "630",
+   "answers": [
+    "이삿짐을 싸느라 옛것을 뒤지다 보니 쓸데없는 것들이 많아서 금세 끝날 줄 알았던 정리가 자정이 다 돼서야 마무리됐다. 다음 날 몸이 찌뿌둥한 나는 베갯머리에 있던 자명종을 끄고 점심께까지 잤다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "끝날 줄"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "뒤지다 보니"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "정리",
+      "마무리"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:633",
+   "file": "blog",
+   "id": "633",
+   "answers": [
+    "새벽에 일어나는 대로 서류를 마구 욱여넣은 가방을 어깨에 둘러메고 집을 나선다. 잠이 모자라다 보니 아침은 대체로 거르고 물만 들이켠다. 회사에 가서 눈코 뜰 새 없이 일하다 보면 곧 점심때다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "일어나는 대로"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "뜰 새"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "모자라다 보니",
+      "일하다 보면"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "일어나다",
+      "욱여넣다",
+      "어깨",
+      "모자라다",
+      "아침",
+      "대체"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:637",
+   "file": "blog",
+   "id": "637",
+   "answers": [
+    "비가 올락 말락 한 날이면 어머니는 장롱 서랍 한편에서 케케묵은 연애편지를 꺼내 보신다. 싯누렇게 변한 종이에 필체는 대충 갈겨쓴 것 같지만 구절구절 아버지의 사랑이 담겨 있다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "갈겨쓴 것"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "한 날이면"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "비가 올락",
+      "꺼내 보신다.",
+      "담겨 있다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "장롱",
+      "케케묵다",
+      "종이",
+      "갈겨쓴",
+      "사랑"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:638",
+   "file": "blog",
+   "id": "638",
+   "answers": [
+    "시장통은 귀가 먹먹할 만큼 시끄러웠는데 그 와중에 아이가 장난감을 사 달라고 뻗대자 서둘러 집에 왔다. 아이는 잠투정을 부렸던 것인지 게슴츠레한 눈이 감기더니 얄따란 입술 사이로 침까지 흘리면서 곤히 잠들었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "먹먹할 만큼"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "시끄러웠는데",
+      "것인지"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "와중",
+      "장난감",
+      "잠들다"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:644",
+   "file": "blog",
+   "id": "644",
+   "answers": [
+    "딸들이 옷을 헤집으며 싸움을 했다. 이유는 별의별 옷이 많지만 뜨개옷이 가장 예쁠 뿐만 아니라 촉감도 까슬까슬하지 않다며 서로 입겠다고 한 것이다. 엄마는 집안 형편이 심난하지만 큰딸에게 가능한 한 빨리 똑같은 옷을 사 주겠다고 했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "예쁠 뿐만",
+      "한 것이다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "별의별",
+      "가장",
+      "형편",
+      "가능한"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:650",
+   "file": "blog",
+   "id": "650",
+   "answers": [
+    "어제의 회의를 매듭짓기 위해 회사에 가려고 외투를 매무시하고 허겁지겁 집을 나섰다. 어제는 시답지 않은 일이라고 먼발치에서밖에 보지 않던 팀장이 오늘은 원하는 바를 직접 빨간색 펜으로 표시하며 회의를 빨리 끝내 버렸다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "원하는 바를"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "끝내 버렸다."
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "먼발치에서밖에"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "매듭짓다",
+      "외투",
+      "허겁지겁",
+      "먼발치"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:652",
+   "file": "blog",
+   "id": "652",
+   "answers": [
+    "할머니는 넉넉지 않지만 손자들에게도 세뱃돈을 주셨다. 막냇손자는 낄 데 안 낄 데 모르고 계속 세배를 하지만 큰손자는 되레 할머니께 용돈을 드렸다. 이튿날 할머니는 동네방네 큰손자 얘기를 하고 이 밖에도 칭찬할 것이 많다며 자랑스러운 표정을 지었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "낄 데",
+      "칭찬할 것이"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "낄 데",
+      "데 안",
+      "안 낄"
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "밖에도"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "모르다",
+      "하지",
+      "되레",
+      "용돈",
+      "동네방네",
+      "자랑"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:654",
+   "file": "blog",
+   "id": "654",
+   "answers": [
+    "아침 댓바람부터 옷장 정리를 하다가 옷투성이 속에서 어머니가 지으신 누비옷을 보았다. 아련하디아련한 어린 시절 해 질 녘에 동생을 얼른 둘러업고 강물이 굽이굽이 도는 마을 어귀에서 엄마를 기다리던 기억이 떠올라 나도 모르게 히죽히죽 웃음이 났다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "질 녘에"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "해 질"
+     ]
+    },
+    {
+     "tag": "suffix",
+     "words": [
+      "옷투성이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침",
+      "댓바람",
+      "정리",
+      "시절",
+      "동생",
+      "굽이굽이"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:657",
+   "file": "blog",
+   "id": "657",
+   "answers": [
+    "아버지가 이마에 송골송골 땀이 맺힌 채 삐걱빼각하던 대문을 손보신다. 먼젓번부터 오면가면 고치겠노라 말만 하고 머무적거렸던 나는 굳은살이 박인 아버지의 손을 보고 면목 없어 고개를 들지 못했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "맺힌 채"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "들지"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "먼젓번부터 오면가면"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "굳은살",
+      "보고",
+      "고개"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:658",
+   "file": "blog",
+   "id": "658",
+   "answers": [
+    "3학년 내내 눈살을 찌푸린 채 새치름한 표정으로 지냈던 동생이 어엿이 대학에 입학해 기숙사로 떠났다. 서로 이 꼴 저 꼴 다 보여 가며 같잖은 일로 많이 싸우면서도 속속들이 마음을 터놓던 동생이 막상 없으니 마음 한구석이 괜스레 시원섭섭했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "찌푸린 채"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "이 꼴",
+      "꼴 저",
+      "저 꼴",
+      "꼴 다"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "보여 가며"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "내내",
+      "동생",
+      "마음",
+      "터놓다",
+      "막상"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:660",
+   "file": "blog",
+   "id": "660",
+   "answers": [
+    "성적이 뒤처지기 싫어 어제저녁 늦게까지 공부하고 시험장에 들어섰다. 앞엣것부터 차근차근 풀다 보니 시험을 일찍 끝냈다. 짝꿍은 알 듯 말 듯 한 표정으로 시험지를 멀거니 보면서 볼펜만 달그락댔다. 시험이 끝난 후 잘 봤냐고 캐묻는 짝꿍에게 나는 대답을 얼버무렸다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "알 듯",
+      "말 듯"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "알 듯",
+      "듯 말",
+      "말 듯",
+      "듯 한",
+      "후 잘"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "풀다 보니",
+      "보면서 볼펜만"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "뒤처지다",
+      "공부",
+      "짝꿍"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:662",
+   "file": "blog",
+   "id": "662",
+   "answers": [
+    "배우의 꿈을 좇아 실기 시험을 봤지만 또다시 떨어졌다. 몇 달을 진득이 연습해 도전했지만, 익숙지 않은 역을 해 보라는 말에 꼼짝달싹할 수 없을 만큼 긴장한 채로 정신없이 연기를 끝내고 말았다. 그래서 결과를 보나 마나 떨어졌을 거라 생각했는데, 놀랍게도 오늘 합격 전화를 받았다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "꼼짝달싹할 수",
+      "없을 만큼",
+      "긴장한 채로"
+     ]
+    },
+    {
+     "tag": "ending",
+     "words": [
+      "생각했는데,"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "몇 달을"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "끝내고 말았다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "배우",
+      "연습",
+      "도전",
+      "긴장",
+      "연기",
+      "생각"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:663",
+   "file": "blog",
+   "id": "663",
+   "answers": [
+    "길가의 강아지가 오갈 데 없는 신세인 것 같아 데려왔다. 건넌방에 둔 강아지는 내가 잠든 사이 화단을 지르밟는 실수를 저지르고 화분 받침대를 건드리는 바람에 화분이 곤두박여 깨졌다. 그 소리에 깨서 보니 엄마는, 눈을 내리깔고 구석에서 벌벌 떠는 강아지를 째려보고 있었다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "오갈 데",
+      "신세인 것"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "강아지가 오갈",
+      "깨서 보니",
+      "째려보고 있었다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "지르밟다",
+      "실수",
+      "건드리다",
+      "바람",
+      "소리",
+      "내리깔다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:664",
+   "file": "blog",
+   "id": "664",
+   "answers": [
+    "우리 회사 수습생은 법 없이도 살아갈 바른 사람이다. 그런 그녀가 어젯밤 운전 중에 회사 일을 골똘히 생각하다가 정지 신호를 못 보고 횡단보도를 침범했다고 한다. 하마터면 큰일 날 뻔했다며 앞으로는 사소한 일에도 준법정신을 가지겠다고 한다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "수습생은 법"
+     ]
+    },
+    {
+     "tag": "aux-adj",
+     "words": [
+      "날 뻔했다며"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "사람",
+      "생각",
+      "보고"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:665",
+   "file": "blog",
+   "id": "665",
+   "answers": [
+    "어릴 적 단칸 월세방에서 온 식구가 살을 비비며 지냈다. 매 끼니를 물만밥으로 때우던 춥고, 졸리고, 배고픈 시절이었다. 이를 악물고 공부한 끝에 간절히 바라던 일자리를 구하여 나에게도 한 줄기 빛이 들었다. 역경을 디디고 꿈을 이룬 내가 자랑스럽다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "어릴 적"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "월세방에서 온"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "비비다",
+      "끼니",
+      "때우다",
+      "졸리다",
+      "시절",
+      "공부"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:667",
+   "file": "blog",
+   "id": "667",
+   "answers": [
+    "교사인 나는 새 학기를 맞아 의욕을 불태웠지만, 여드레 만에 위기가 찾아왔다. 한 학생이 친구와 장난치다가 발목을 접질린 것이다. 나는 학생들에게 과격한 놀이는 삼가도록 주의를 주었다. 생각건대, 한창나이인 아이들과 함께하는 1년이 순탄치만은 않을 것 같다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "접질린 것이다.",
+      "않을 것"
+     ]
+    },
+    {
+     "tag": "time-man",
+     "words": [
+      "여드레 만에"
+     ]
+    },
+    {
+     "tag": "unit",
+     "words": [
+      "1년이"
+     ]
+    },
+    {
+     "tag": "number",
+     "words": [
+      "만에"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "놀이",
+      "생각건대",
+      "함께"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:670",
+   "file": "blog",
+   "id": "670",
+   "answers": [
+    "대지를 흠씬 적신 비가 그친 후 맑게 갠 하늘에 무지개가 드러나서 아이를 데리고 문밖을 나섰다. 미세 먼지로 메케했던 공기는 빗방울에 씻겨 내린 듯 깨끗했다. 젖은 바닥에 미끄러지지 않게 조심히 걸으며 산책하니 기분이 상쾌했다."
+   ],
+   "primary": "dependent-noun",
+   "tags": [
+    {
+     "tag": "dependent-noun",
+     "words": [
+      "내린 듯"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "씻겨 내린"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "하늘",
+      "무지개",
+      "먼지",
+      "바닥",
+      "산책"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  }
+ ]
+}

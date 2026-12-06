@@ -1,0 +1,1135 @@
+{
+ "batch": 3,
+ "status": "todo",
+ "reviewer": "",
+ "reviewMinutes": null,
+ "items": [
+  {
+   "key": "spacing:adapted-028",
+   "file": "adapted",
+   "id": "adapted-028",
+   "answers": [
+    "참다못한 동생이 결국 소리 질러 형을 불렀다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "동생",
+      "소리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-032",
+   "file": "adapted",
+   "id": "adapted-032",
+   "answers": [
+    "투표용지를 받아 들고 소신 있게 한 표를 던졌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "소신"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-033",
+   "file": "adapted",
+   "id": "adapted-033",
+   "answers": [
+    "날씨가 맑아서 나들이하기에 더할 나위 없이 좋았다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "날씨",
+      "나들이"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-039",
+   "file": "adapted",
+   "id": "adapted-039",
+   "answers": [
+    "선생님의 동작을 따라 하며 체조를 배웠다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "선생님"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-041",
+   "file": "adapted",
+   "id": "adapted-041",
+   "answers": [
+    "운동을 마친 아이들 옷에서 땀 냄새가 났다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "냄새"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-044",
+   "file": "adapted",
+   "id": "adapted-044",
+   "answers": [
+    "하늘이시여, 우리 아이를 굽어살피소서."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "하늘"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-045",
+   "file": "adapted",
+   "id": "adapted-045",
+   "answers": [
+    "친구들이 쌈짓돈을 끌어모아 선물을 샀다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "쌈짓돈",
+      "선물"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-046",
+   "file": "adapted",
+   "id": "adapted-046",
+   "answers": [
+    "선생님의 말씀을 가슴 깊이 새겼다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "선생님",
+      "가슴"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-047",
+   "file": "adapted",
+   "id": "adapted-047",
+   "answers": [
+    "입바른 소리를 잘하는 친구 덕분에 실수를 바로잡았다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "소리",
+      "덕분",
+      "실수"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-049",
+   "file": "adapted",
+   "id": "adapted-049",
+   "answers": [
+    "꾸중을 들은 동생의 입이 댓 발이나 나왔다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "동생"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-051",
+   "file": "adapted",
+   "id": "adapted-051",
+   "answers": [
+    "이른 아침 창 너머로 새소리가 들려왔다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침",
+      "너머"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-052",
+   "file": "adapted",
+   "id": "adapted-052",
+   "answers": [
+    "먼발치에서 바라다보기만 해도 마음이 설렌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "먼발치",
+      "마음"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-054",
+   "file": "adapted",
+   "id": "adapted-054",
+   "answers": [
+    "새로 연 가게가 겨우 자리 잡기 시작했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "자리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-056",
+   "file": "adapted",
+   "id": "adapted-056",
+   "answers": [
+    "잘못을 지적했더니 오히려 한술 더 떠서 큰소리를 쳤다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "오히려",
+      "큰소리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-057",
+   "file": "adapted",
+   "id": "adapted-057",
+   "answers": [
+    "거짓말하는 모습을 보고 정떨어졌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "거짓말",
+      "보고"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-062",
+   "file": "adapted",
+   "id": "adapted-062",
+   "answers": [
+    "숨 막히는 한판 승부 끝에 우리 팀이 이겼다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "승부"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-065",
+   "file": "adapted",
+   "id": "adapted-065",
+   "answers": [
+    "그 영화의 마지막 장면이 가장 인상 깊었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "마지막",
+      "가장"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-069",
+   "file": "adapted",
+   "id": "adapted-069",
+   "answers": [
+    "관객들은 배우들에게 아낌없이 박수를 보냈다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "박수"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-071",
+   "file": "adapted",
+   "id": "adapted-071",
+   "answers": [
+    "할아버지는 막내 손자를 유난히 귀여워하신다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "유난"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-075",
+   "file": "adapted",
+   "id": "adapted-075",
+   "answers": [
+    "차디찬 바람이 기승부리는 날에는 목도리가 필수다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "바람"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-076",
+   "file": "adapted",
+   "id": "adapted-076",
+   "answers": [
+    "준비물을 전날 미리미리 챙기면 아침이 편하다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-080",
+   "file": "adapted",
+   "id": "adapted-080",
+   "answers": [
+    "청소 시간만 되면 그는 핑계 대고 교실을 빠져나간다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "청소",
+      "시간",
+      "핑계",
+      "교실"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-083",
+   "file": "adapted",
+   "id": "adapted-083",
+   "answers": [
+    "천둥소리에 놀란 강아지가 마당으로 뛰쳐나갔다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "마당"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-086",
+   "file": "adapted",
+   "id": "adapted-086",
+   "answers": [
+    "군침 도는 고기반찬이 식탁에 한가득 차려졌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "군침"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-090",
+   "file": "adapted",
+   "id": "adapted-090",
+   "answers": [
+    "별문제 없이 이사를 마쳤다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "이사"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-091",
+   "file": "adapted",
+   "id": "adapted-091",
+   "answers": [
+    "주말마다 부모님께 안부 전화를 드린다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "안부"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-095",
+   "file": "adapted",
+   "id": "adapted-095",
+   "answers": [
+    "여름에는 시원한 메밀국수가 제격이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "여름",
+      "제격"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-096",
+   "file": "adapted",
+   "id": "adapted-096",
+   "answers": [
+    "이웃 마을 잔치에 온 동네 사람들이 모였다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "마을",
+      "잔치"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-098",
+   "file": "adapted",
+   "id": "adapted-098",
+   "answers": [
+    "황금연휴에 가족과 함께 바닷가로 떠났다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "함께"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-099",
+   "file": "adapted",
+   "id": "adapted-099",
+   "answers": [
+    "때아닌 가을장마로 벼 수확이 늦어졌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "수확"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-103",
+   "file": "adapted",
+   "id": "adapted-103",
+   "answers": [
+    "한밤중에 울리는 전화벨 소리에 잠이 깼다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "소리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-105",
+   "file": "adapted",
+   "id": "adapted-105",
+   "answers": [
+    "무의식중에 나온 말이 상대의 마음을 다치게 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "마음"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-106",
+   "file": "adapted",
+   "id": "adapted-106",
+   "answers": [
+    "자리를 맡으려고 친구들과 눈치 싸움을 벌였다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "자리",
+      "눈치"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-107",
+   "file": "adapted",
+   "id": "adapted-107",
+   "answers": [
+    "아침부터 아무것도 먹지 못했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-110",
+   "file": "adapted",
+   "id": "adapted-110",
+   "answers": [
+    "합격 소식에 기쁜 나머지 눈물이 났다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "소식",
+      "나머지",
+      "눈물"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-111",
+   "file": "adapted",
+   "id": "adapted-111",
+   "answers": [
+    "그는 요리 솜씨라면 둘째가라면 서러운 사람이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "사람"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-117",
+   "file": "adapted",
+   "id": "adapted-117",
+   "answers": [
+    "말썽 부리던 동생이 요즘은 의젓해졌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "말썽",
+      "동생"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-119",
+   "file": "adapted",
+   "id": "adapted-119",
+   "answers": [
+    "수업 시간에 딴짓하다가 선생님께 들켰다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "수업",
+      "시간",
+      "선생님"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-121",
+   "file": "adapted",
+   "id": "adapted-121",
+   "answers": [
+    "긴급회의에서 해결 방안을 함께 찾았다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "함께"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-125",
+   "file": "adapted",
+   "id": "adapted-125",
+   "answers": [
+    "아이들이 운동장에 모여 앉아 수건돌리기를 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "운동장"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-127",
+   "file": "adapted",
+   "id": "adapted-127",
+   "answers": [
+    "오다가다 마주치던 이웃과 이제는 친구가 되었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "마주치다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-130",
+   "file": "adapted",
+   "id": "adapted-130",
+   "answers": [
+    "혼자 속 끓이지 말고 나에게 털어놓으렴."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "혼자"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-135",
+   "file": "adapted",
+   "id": "adapted-135",
+   "answers": [
+    "결국 이번 협상은 시간 싸움이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "시간"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-137",
+   "file": "adapted",
+   "id": "adapted-137",
+   "answers": [
+    "이날 모인 사람들은 모두 웃는 얼굴이었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "모두"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-139",
+   "file": "adapted",
+   "id": "adapted-139",
+   "answers": [
+    "아기가 엄마를 보고 방긋 미소 지었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "보고",
+      "미소"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-147",
+   "file": "adapted",
+   "id": "adapted-147",
+   "answers": [
+    "큰소리치는 사람치고 약속을 잘 지키는 사람은 드물다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "약속",
+      "사람",
+      "드물다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-153",
+   "file": "adapted",
+   "id": "adapted-153",
+   "answers": [
+    "학창 시절 친구들을 졸업 후 처음 만났다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "시절",
+      "졸업"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-155",
+   "file": "adapted",
+   "id": "adapted-155",
+   "answers": [
+    "그분은 많은 사람이 우러러보는 저명인사이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "사람"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-156",
+   "file": "adapted",
+   "id": "adapted-156",
+   "answers": [
+    "겉으로는 무뚝뚝하지만 알고 보면 우스갯말도 잘하는 사람이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "무뚝뚝",
+      "사람"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-162",
+   "file": "adapted",
+   "id": "adapted-162",
+   "answers": [
+    "전 세계 사람들이 그 경기를 지켜보았다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "세계"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  }
+ ]
+}

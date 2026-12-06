@@ -1,0 +1,1470 @@
+{
+ "batch": 2,
+ "status": "todo",
+ "reviewer": "",
+ "reviewMinutes": null,
+ "items": [
+  {
+   "key": "spacing:adapted-022",
+   "file": "adapted",
+   "id": "adapted-022",
+   "answers": [
+    "안개가 짙어 한 치 앞도 보이지 않았다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 치"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "한 치"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "안개"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-068",
+   "file": "adapted",
+   "id": "adapted-068",
+   "answers": [
+    "사돈댁에 보낼 선물을 여러 가지 골랐다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "여러 가지"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "여러 가지"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "선물",
+      "가지"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-100",
+   "file": "adapted",
+   "id": "adapted-100",
+   "answers": [
+    "몇 날 며칠을 고민한 끝에 마음을 정했다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "몇 날"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "몇 날"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "고민",
+      "마음"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-122",
+   "file": "adapted",
+   "id": "adapted-122",
+   "answers": [
+    "그는 한두 마디 인사만 건네고 자리를 떴다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한두 마디"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "마디",
+      "인사",
+      "자리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-124",
+   "file": "adapted",
+   "id": "adapted-124",
+   "answers": [
+    "한 시간 남짓 기다린 끝에 차례가 왔다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 시간"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "차례가 왔다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "시간",
+      "차례"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-148",
+   "file": "adapted",
+   "id": "adapted-148",
+   "answers": [
+    "아침을 굶은 터라 점심을 두 그릇이나 먹었다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "두 그릇이나"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-193",
+   "file": "adapted",
+   "id": "adapted-193",
+   "answers": [
+    "몇 시간 동안 뜀박질했더니 다리가 뻐근하다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "몇 시간"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "시간",
+      "다리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-198",
+   "file": "adapted",
+   "id": "adapted-198",
+   "answers": [
+    "이사 준비로 눈코 뜰 새 없이 바쁜 한 주를 보냈다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 주를"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "뜰 새"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "이사 준비로"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "이사",
+      "준비"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq, auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-206",
+   "file": "adapted",
+   "id": "adapted-206",
+   "answers": [
+    "이 책 한 권에는 시 다섯 편이 담겼다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 권에는",
+      "다섯 편이"
+     ]
+    },
+    {
+     "tag": "single-seq",
+     "words": [
+      "이 책",
+      "책 한"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-241",
+   "file": "adapted",
+   "id": "adapted-241",
+   "answers": [
+    "사과 한 개에 천 원꼴로 샀다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 개에"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-243",
+   "file": "adapted",
+   "id": "adapted-243",
+   "answers": [
+    "한 해를 마무리하며 가족이 둘러앉아 이야기를 나누었다."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "한 해를"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "마무리하며 가족이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "마무리",
+      "이야기",
+      "나누다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-144",
+   "file": "adapted",
+   "id": "adapted-144",
+   "answers": [
+    "만에 하나 비가 오면 행사는 강당에서 열린다."
+   ],
+   "primary": "number",
+   "tags": [
+    {
+     "tag": "number",
+     "words": [
+      "만에"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "비가 오면"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "행사"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-177",
+   "file": "adapted",
+   "id": "adapted-177",
+   "answers": [
+    "백오십만 원대 노트북을 사려고 돈을 모으고 있다."
+   ],
+   "primary": "number",
+   "tags": [
+    {
+     "tag": "number",
+     "words": [
+      "백오십만"
+     ]
+    },
+    {
+     "tag": "auxiliary",
+     "words": [
+      "모으고 있다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "모으다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-021",
+   "file": "adapted",
+   "id": "adapted-021",
+   "answers": [
+    "축제 기간 내내 손님들이 쉴 새 없이 오고 갔다."
+   ],
+   "primary": "single-seq",
+   "tags": [
+    {
+     "tag": "single-seq",
+     "words": [
+      "쉴 새"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "축제",
+      "내내"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-118",
+   "file": "adapted",
+   "id": "adapted-118",
+   "answers": [
+    "걱정이 많아 잠 못 드는 밤이 이어졌다."
+   ],
+   "primary": "single-seq",
+   "tags": [
+    {
+     "tag": "single-seq",
+     "words": [
+      "잠 못"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-209",
+   "file": "adapted",
+   "id": "adapted-209",
+   "answers": [
+    "십오 년 전 살던 동네를 다시 찾았다."
+   ],
+   "primary": "single-seq",
+   "tags": [
+    {
+     "tag": "single-seq",
+     "words": [
+      "년 전"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "다시다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-228",
+   "file": "adapted",
+   "id": "adapted-228",
+   "answers": [
+    "약속을 또 어기다니 이제 볼 장 다 봤다."
+   ],
+   "primary": "single-seq",
+   "tags": [
+    {
+     "tag": "single-seq",
+     "words": [
+      "볼 장",
+      "장 다"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "약속"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-250",
+   "file": "adapted",
+   "id": "adapted-250",
+   "answers": [
+    "어젯밤 쓴 손 편지를 아침에 부쳤다."
+   ],
+   "primary": "single-seq",
+   "tags": [
+    {
+     "tag": "single-seq",
+     "words": [
+      "쓴 손"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-024",
+   "file": "adapted",
+   "id": "adapted-024",
+   "answers": [
+    "남은 설거지를 마저 하고 나서 잠자리에 들었다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "하고 나서"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "설거지",
+      "잠자다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-029",
+   "file": "adapted",
+   "id": "adapted-029",
+   "answers": [
+    "승진한 선배가 오늘 점심을 한턱내겠다고 했다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "선배가 오늘"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-034",
+   "file": "adapted",
+   "id": "adapted-034",
+   "answers": [
+    "명절에 시댁 어른들께 인사를 드리러 갔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "드리러 갔다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "인사"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-043",
+   "file": "adapted",
+   "id": "adapted-043",
+   "answers": [
+    "아들딸 모두 장성하여 각자 가정을 꾸렸다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "각자 가정을"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "모두",
+      "각자",
+      "가정"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-059",
+   "file": "adapted",
+   "id": "adapted-059",
+   "answers": [
+    "어린아이들이 마당에서 소꿉장난하며 놀고 있다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "놀고 있다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "마당"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-079",
+   "file": "adapted",
+   "id": "adapted-079",
+   "answers": [
+    "그는 계산속이 빨라서 손해 보는 일은 하지 않는다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "손해 보는"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "하지"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-084",
+   "file": "adapted",
+   "id": "adapted-084",
+   "answers": [
+    "새해 첫날 가족과 함께 해돋이를 보러 갔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "보러 갔다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "함께",
+      "해돋이"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-085",
+   "file": "adapted",
+   "id": "adapted-085",
+   "answers": [
+    "한동안 연락이 없던 친구에게서 문자가 왔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "문자가 왔다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "연락"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-092",
+   "file": "adapted",
+   "id": "adapted-092",
+   "answers": [
+    "하루 종일 비가 내려 집에만 있었다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "비가 내려"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-093",
+   "file": "adapted",
+   "id": "adapted-093",
+   "answers": [
+    "막내아들이 방 안을 왔다 갔다 하며 무언가를 찾았다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "왔다 갔다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-102",
+   "file": "adapted",
+   "id": "adapted-102",
+   "answers": [
+    "하고 싶은 말을 다 하고 나니 속 시원하다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "하고 싶은",
+      "하고 나니"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-108",
+   "file": "adapted",
+   "id": "adapted-108",
+   "answers": [
+    "봄비가 내리자 나뭇가지마다 어린잎이 돋았다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "봄비가 내리자"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "내리다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-113",
+   "file": "adapted",
+   "id": "adapted-113",
+   "answers": [
+    "놀러 가고 싶은 마음은 굴뚝같지만 할 일이 많다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "놀러 가고",
+      "가고 싶은"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "마음"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-129",
+   "file": "adapted",
+   "id": "adapted-129",
+   "answers": [
+    "꽃이 얼어 죽을까 봐 화분을 집 안으로 옮겼다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "죽을까 봐"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-154",
+   "file": "adapted",
+   "id": "adapted-154",
+   "answers": [
+    "이종사촌 동생이 우리 집에 놀러 왔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "놀러 왔다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "동생"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-157",
+   "file": "adapted",
+   "id": "adapted-157",
+   "answers": [
+    "재작년 여름에는 큰비가 내려 강물이 넘쳤다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "큰비가 내려"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "재작년",
+      "여름"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-171",
+   "file": "adapted",
+   "id": "adapted-171",
+   "answers": [
+    "때 빼고 광내고 졸업 사진을 찍으러 갔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "찍으러 갔다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "졸업",
+      "사진"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-175",
+   "file": "adapted",
+   "id": "adapted-175",
+   "answers": [
+    "올가을에는 한 번쯤 설악산에 가고 싶다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "가고 싶다."
+     ]
+    },
+    {
+     "tag": "suffix",
+     "words": [
+      "번쯤"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-187",
+   "file": "adapted",
+   "id": "adapted-187",
+   "answers": [
+    "동생이 내 과자에 눈독 들이고 있다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "들이고 있다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "동생",
+      "눈독",
+      "들이다"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-194",
+   "file": "adapted",
+   "id": "adapted-194",
+   "answers": [
+    "여기에서부터만이라도 걸어서 가자."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "걸어서 가자."
+     ]
+    }
+   ],
+   "flags": [
+    "long-token: ‘여기에서부터만이라도’ — 띄어쓰기 빠짐 의심",
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-211",
+   "file": "adapted",
+   "id": "adapted-211",
+   "answers": [
+    "쉬는 날 친구들과 산속 계곡으로 놀러 갔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "놀러 갔다."
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-214",
+   "file": "adapted",
+   "id": "adapted-214",
+   "answers": [
+    "너야말로 이번 대회의 진짜 주인공이다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "진짜 주인공이다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "진짜",
+      "주인공"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-247",
+   "file": "adapted",
+   "id": "adapted-247",
+   "answers": [
+    "꼴찌만은 면하고 싶었다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "면하고 싶었다."
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-251",
+   "file": "adapted",
+   "id": "adapted-251",
+   "answers": [
+    "회의에서 결정된바 내일부터 시행한다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "결정된바 내일부터"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "결정"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-042",
+   "file": "adapted",
+   "id": "adapted-042",
+   "answers": [
+    "그의 변명은 꽤 그럴듯하게 들렸다."
+   ],
+   "primary": "aux-adj",
+   "tags": [
+    {
+     "tag": "aux-adj",
+     "words": [
+      "그럴듯하게"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "변명"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-061",
+   "file": "adapted",
+   "id": "adapted-061",
+   "answers": [
+    "쉬는 시간이 되자 아이들이 끼리끼리 모여들었다."
+   ],
+   "primary": "suffix",
+   "tags": [
+    {
+     "tag": "suffix",
+     "words": [
+      "끼리끼리"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "시간",
+      "끼리끼리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-150",
+   "file": "adapted",
+   "id": "adapted-150",
+   "answers": [
+    "하루걸러 한 번씩 화분에 물을 준다."
+   ],
+   "primary": "suffix",
+   "tags": [
+    {
+     "tag": "suffix",
+     "words": [
+      "번씩"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-067",
+   "file": "adapted",
+   "id": "adapted-067",
+   "answers": [
+    "어머니는 자나 깨나 자식 걱정뿐이다."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "걱정뿐이다."
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-072",
+   "file": "adapted",
+   "id": "adapted-072",
+   "answers": [
+    "아기의 살결이 비단결같이 부드럽다."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "비단결같이"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-149",
+   "file": "adapted",
+   "id": "adapted-149",
+   "answers": [
+    "아무도 나서지 않으니 내가 할밖에."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "할밖에."
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-205",
+   "file": "adapted",
+   "id": "adapted-205",
+   "answers": [
+    "깨알같이 작은 글씨로 공책을 가득 채웠다."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "깨알같이"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-026",
+   "file": "adapted",
+   "id": "adapted-026",
+   "answers": [
+    "할머니는 오래된 사진을 보며 눈물지으셨다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "사진"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  }
+ ]
+}

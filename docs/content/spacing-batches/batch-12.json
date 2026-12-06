@@ -1,0 +1,382 @@
+{
+ "batch": 12,
+ "status": "todo",
+ "reviewer": "",
+ "reviewMinutes": null,
+ "items": [
+  {
+   "key": "spacing:907",
+   "file": "blog",
+   "id": "907",
+   "answers": [
+    "직접 농사지은 쌀로 만든 이사 떡을 주며 너스레웃음을 보인 옆집 이웃의 첫인상이 좋다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "이사"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:909",
+   "file": "blog",
+   "id": "909",
+   "answers": [
+    "아들딸들이 남모르게 준비한 정성 어린 선물에 아버지는 난생처음 눈물을 보이곤 들썩들썩 엉덩이춤을 췄다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "준비",
+      "선물",
+      "눈물"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:915",
+   "file": "blog",
+   "id": "915",
+   "answers": [
+    "학창 시절 선생님은 사회생활을 시작하면 일 처리가 늦고 굼뜨면 안 된다며 나를 몰아세우셨다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "시절",
+      "선생님"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:922",
+   "file": "blog",
+   "id": "922",
+   "answers": [
+    "집안 사정이 좋지 않아 남의집살이를 하는 와중에도 혈육 간의 정은 날이 갈수록 더한층 돈독해졌다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "와중",
+      "갈수록"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:927",
+   "file": "blog",
+   "id": "927",
+   "answers": [
+    "동화모임에 참석한 두 남녀는 화가 못지아니한 그림 실력으로 아이들의 사랑을 한 몸에 받았다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "사랑"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:928",
+   "file": "blog",
+   "id": "928",
+   "answers": [
+    "지난가을은 쓸데없는 것들을 하며 맥없이 흘려보냈지만 올가을에는 자기 계발을 하기로 결심했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "결심"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:940",
+   "file": "blog",
+   "id": "940",
+   "answers": [
+    "오래전부터 실력을 갈고닦아 달인으로 자리 잡았던 도전자들은 승부를 결판 짓고자 거침없이 답을 외쳤다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "달인",
+      "자리",
+      "승부"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:944",
+   "file": "blog",
+   "id": "944",
+   "answers": [
+    "고향 집에서 만난 친척 동생들이 집에 가기는커녕 자고 간다고 울고불고해서 달래느라 진땀을 뺐다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "고향",
+      "진땀"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:947",
+   "file": "blog",
+   "id": "947",
+   "answers": [
+    "세상천지에 그럴듯한 음식들이 가득할지언정 뭐니 뭐니 해도 어머니 손맛보다 못하다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "손맛",
+      "못하다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:951",
+   "file": "blog",
+   "id": "951",
+   "answers": [
+    "꽃샘바람 불어와 봄 날씨가 하루아침에 쌀쌀해지자 밤 산책은 멀리하고 집에 틀어박히게 됐다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "날씨",
+      "산책"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:954",
+   "file": "blog",
+   "id": "954",
+   "answers": [
+    "때맞추어 사사건건 걸고넘어지며 한 입으로 두말하는 상급자 때문에 일이 얽히고설켜서 풀기가 어렵다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "사사건건",
+      "두말하다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:960",
+   "file": "blog",
+   "id": "960",
+   "answers": [
+    "지난날 눈앞의 것만 한시바삐 쫓아다녔지만 제 희망 사항은 그대와 긴긴날 마주 보는 것뿐입니다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "희망"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:964",
+   "file": "blog",
+   "id": "964",
+   "answers": [
+    "섣불리 사업을 벌이다간 큰코다친다는 말에 귀 닫더니 결국엔 전 재산 날리고 그것참 안타깝군그래."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "섣불리",
+      "날리다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:579",
+   "file": "blog",
+   "id": "579",
+   "answers": [
+    "나는 십여 년간 꿈을 좇아 달려왔지만 여전히 불안한 미래 걱정에 따스운 방 안에서도 안절부절못하곤 한다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:593",
+   "file": "blog",
+   "id": "593",
+   "answers": [
+    "위층 친구가 짤따란 소반을 들고 와서 서릿바람이 불기에 끓였다며 국숫발이 붇기 전에 후후 불어 먹으라고 했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:836",
+   "file": "blog",
+   "id": "836",
+   "answers": [
+    "찬 공기 가득한 올겨울은 눈이 많이 와 보잘것없는 나뭇가지가 흰옷을 입었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:923",
+   "file": "blog",
+   "id": "923",
+   "answers": [
+    "오늘은 우리나라를 위해 목숨 걸고 독립을 이룬 분들을 오래오래 되새기는 날이다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:949",
+   "file": "blog",
+   "id": "949",
+   "answers": [
+    "새 학기가 시작되면 새 친구들이랑 친해지기 위해 낯간지러워도 꼭꼭 먼저 말 걸기로 마음먹었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  }
+ ]
+}

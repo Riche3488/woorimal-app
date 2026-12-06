@@ -1,0 +1,1358 @@
+{
+ "batch": 11,
+ "status": "todo",
+ "reviewer": "",
+ "reviewMinutes": null,
+ "items": [
+  {
+   "key": "spacing:887",
+   "file": "blog",
+   "id": "887",
+   "answers": [
+    "매운바람 부는 이맘때엔 전골냄비에 끓여 내는 따끈한 국물 음식이 제격이지만 살찌기 쉬우니 참아 내야겠다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "끓여 내는",
+      "참아 내야겠다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "제격"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:899",
+   "file": "blog",
+   "id": "899",
+   "answers": [
+    "사십구 주년을 맞아 희로애락을 함께해 오며 해마다 큰 사랑을 안겨 준 시청자분들께 감사 인사 전합니다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "함께해 오며",
+      "안겨 준"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "희로애락",
+      "함께",
+      "사랑",
+      "인사"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:903",
+   "file": "blog",
+   "id": "903",
+   "answers": [
+    "유치원 친구들과 꽃놀이하러 다녀온 막내 손녀가 갈래머리를 풀고는 음악 시간에 배웠던 봄노래를 불렀다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "손녀가 갈래머리를"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "음악",
+      "시간"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:910",
+   "file": "blog",
+   "id": "910",
+   "answers": [
+    "소꿉친구와 두발자전거도 타고 술래잡기도 하며 뛰어놀다가 배꼽시계가 울리면 집으로 돌아갔다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "소꿉친구와 두발자전거도"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "배꼽시계"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:961",
+   "file": "blog",
+   "id": "961",
+   "answers": [
+    "오늘따라 졸졸 따라오는 강아지의 귀여움을 참다못해 번개같이 발 빠른 움직임으로 한 아름에 안아 올렸다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "안아 올렸다."
+     ]
+    },
+    {
+     "tag": "particle",
+     "words": [
+      "번개같이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "움직임",
+      "아름"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:575",
+   "file": "blog",
+   "id": "575",
+   "answers": [
+    "될성부른 인물로 추어올려졌던 그는 성공할 듯싶었지만 결국 유명세를 치르지 못해 눈물로 베갯잇을 적셨다."
+   ],
+   "primary": "aux-adj",
+   "tags": [
+    {
+     "tag": "aux-adj",
+     "words": [
+      "성공할 듯싶었지만"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "눈물"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:723",
+   "file": "blog",
+   "id": "723",
+   "answers": [
+    "말쑥이 단장한 신혼집에 나를 초대한 친구가 달곰삼삼한 불고기를 대접했다. 맛이 그럴듯하다는 칭찬에 친구는 이내 아내 솜씨라며 빙시레 웃는다. 총각 시절, 결혼은 왜 하냐며 뺜죽거리던 성격은 온데간데없이 자나 깨나 아내 자랑만 하다니. 눈꼴시어서 허탈한 웃음이 나왔다."
+   ],
+   "primary": "aux-adj",
+   "tags": [
+    {
+     "tag": "aux-adj",
+     "words": [
+      "그럴듯하다는"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "초대",
+      "아내",
+      "총각",
+      "시절",
+      "자랑",
+      "웃음"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:729",
+   "file": "blog",
+   "id": "729",
+   "answers": [
+    "그끄저께 게시판에 입상자 명단이 대문짝만하게 걸렸지만 내 이름은 없었다. 친구는 내게 아무리 발버둥질해봤자 될동말동한 걸 계속해야 하냐고 물었지만, 나는 이번엔 준비 기간이 어정떠서 그랬지 꼼바지런하게 준비하면 잘될 거라며 초 치는 소리 하지 말라고 했다."
+   ],
+   "primary": "aux-adj",
+   "tags": [
+    {
+     "tag": "aux-adj",
+     "words": [
+      "대문짝만하게"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "이름",
+      "아무리",
+      "준비",
+      "소리",
+      "하지"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:820",
+   "file": "blog",
+   "id": "820",
+   "answers": [
+    "사이좋은 형제 사이에 얼토당토않은 이유로 본체만체하더니 어느새 다가붙어 시시덕거린다."
+   ],
+   "primary": "aux-adj",
+   "tags": [
+    {
+     "tag": "aux-adj",
+     "words": [
+      "본체만체하더니"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:588",
+   "file": "blog",
+   "id": "588",
+   "answers": [
+    "목돈이 모일라치면 어쭙잖게 일을 벌여 되레 통째로 들어먹으니 세상없어도 요번 참엔 그 녀석의 버릇을 고칠 테다."
+   ],
+   "primary": "suffix",
+   "tags": [
+    {
+     "tag": "suffix",
+     "words": [
+      "통째로"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "목돈",
+      "어쭙잖다",
+      "되레",
+      "버릇"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:801",
+   "file": "blog",
+   "id": "801",
+   "answers": [
+    "첫째 동생이 쉬는 시간에 묵은눈 위에서 장난치는 친구를 멋모르고 따라 하다가 미끄러졌다."
+   ],
+   "primary": "suffix",
+   "tags": [
+    {
+     "tag": "suffix",
+     "words": [
+      "첫째"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "동생",
+      "시간",
+      "멋모르고"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:813",
+   "file": "blog",
+   "id": "813",
+   "answers": [
+    "저편에 소문난 숯불갈빗집이 생겼다는 얘기가 들려와 하루빨리 흰쌀밥과 같이 먹을 생각뿐이다."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "생각뿐이다."
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:839",
+   "file": "blog",
+   "id": "839",
+   "answers": [
+    "하나같이 모두에게 인정받은 실력자들이 나와 또다시 한판 승부가 펼쳐진 이곳에서 잠시 후면 결과가 발표된다."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "하나같이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "모두",
+      "승부"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:895",
+   "file": "blog",
+   "id": "895",
+   "answers": [
+    "호랑이해이니만큼 용맹한 호랑이 못지않게 한 입으로 두말하지 않고 내친김에 끝을 봐야겠다."
+   ],
+   "primary": "particle",
+   "tags": [
+    {
+     "tag": "particle",
+     "words": [
+      "호랑이해이니만큼"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "두말하다",
+      "내친김"
+     ]
+    }
+   ],
+   "flags": [
+    "long-token: ‘호랑이해이니만큼’ — 띄어쓰기 빠짐 의심"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:795",
+   "file": "blog",
+   "id": "795",
+   "answers": [
+    "대통령 배 웅변대회 우승자 김종현 군이 목멘 소리로 가슴에 차오른 느낀 점을 온 힘을 다해 이야기했다."
+   ],
+   "primary": "title",
+   "tags": [
+    {
+     "tag": "title",
+     "words": [
+      "김종현 군이"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "소리",
+      "가슴",
+      "이야기"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:583",
+   "file": "blog",
+   "id": "583",
+   "answers": [
+    "날찍 없이 우리 집에 눌어붙어 살다시피 하면서 음식이 맞갖잖다고 투정 부리는 작은삼촌을 칩떠봤지만 소용없었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "맞갖잖다",
+      "투정"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:590",
+   "file": "blog",
+   "id": "590",
+   "answers": [
+    "노라니 물든 은행잎을 지르밟으며 옛 추억을 되새김하다가 널브러진 은행까지 짓깔아뭉개고는 악취에 코를 싸쥐었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "지르밟다",
+      "추억",
+      "은행"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:599",
+   "file": "blog",
+   "id": "599",
+   "answers": [
+    "뒤뜰이 함박눈에 휩싸이자 네 살배기 딸내미가 눈을 회동그랗게 뜨고 뛰쳐나가 눈밭에서 깡충대며 좋아한다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "함박눈"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:601",
+   "file": "blog",
+   "id": "601",
+   "answers": [
+    "코끝까지 시린 겨울바람에 밭은기침을 하시는 아버지가 적잖이 걱정돼 큰길 못미처에 있는 상점에서 아버지의 웃옷 치수를 겉잡아 비슷한 가로나비의 파란색 두툼한 외투를 선물로 샀다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "적잖이",
+      "못미처",
+      "겉잡아",
+      "외투",
+      "선물"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:604",
+   "file": "blog",
+   "id": "604",
+   "answers": [
+    "설날이라 찾아온 손님들로 시끌벅적해지자 나는 이들에게 대접하기 위해 햅쌀로 만든 떡과 만두소를 듬뿍 넣은 만두는 떡국을 한소끔 끓이고 짭짤하니 입맛을 돋우는 각종 부침개를 고소하게데워냈다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "설날",
+      "만두",
+      "한소끔",
+      "짭짤하다",
+      "입맛",
+      "부침개"
+     ]
+    }
+   ],
+   "flags": [
+    "long-token: ‘고소하게데워냈다.’ — 띄어쓰기 빠짐 의심",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:610",
+   "file": "blog",
+   "id": "610",
+   "answers": [
+    "오늘 아침에는 먹구름이 걷히고 햇살이 비쳤다. 나는 때 묻은 옷을 깨끗이 빨아 널자마자 바로 건넛마을 가게에 가서 달곰한 간식과 북엇국 재료를 사고 밀린 외상값도 치렀다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침",
+      "먹구름",
+      "햇살",
+      "건넛마을",
+      "간식"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:629",
+   "file": "blog",
+   "id": "629",
+   "answers": [
+    "잠을 일찍 자는 게 몸에 밴 나는 밤늦게 하는 올림픽 중계방송을 번번이 놓친다. 어제는 뜬눈으로 밤을 꼬박 새워서 응원했더니 우리나라는 양궁에서 세계 기록을 경신해서 금메달을 거머쥐었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "번번이",
+      "응원",
+      "양궁",
+      "세계",
+      "거머쥐다"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:645",
+   "file": "blog",
+   "id": "645",
+   "answers": [
+    "눈바람이 천둥 같은 소리를 내며 불어닥치자 집 뒤꼍에서 술래잡기를 하던 형제가 집 안으로 뛰어들었다. 엄마는 너무 놀라 다릿심이 풀렸고, 아빠는 눈바람이 들어올세라 얼른 문을 잠갔다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "소리",
+      "뛰어들다"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:647",
+   "file": "blog",
+   "id": "647",
+   "answers": [
+    "아빠는 성냥갑에서 성냥 한 개비를 꺼내 장작에 불을 붙였다. 모닥불이 활활 타오르고 우리 가족은 그 앞에 둘러앉아 얼어붙은 손을 녹이며 산타클로스를 기다렸다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "성냥",
+      "타오르다"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:648",
+   "file": "blog",
+   "id": "648",
+   "answers": [
+    "키가 쪼끄마한 그는 취직 후 서울에 전셋집을 얻어 살았다. 어릴 때부터 당당했던 그는 첫 직장이지만 실수하기는커녕 누구보다 사기충천해 괄목할 만한 성과를 냈다. 신년을 맞아 그는 살을 에는 추위를 뚫고 느지막이 나를 찾아와 인사를 하기도 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "취직",
+      "서울",
+      "실수",
+      "에는",
+      "느지막이",
+      "인사"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:649",
+   "file": "blog",
+   "id": "649",
+   "answers": [
+    "얼마 전까지만 해도 얼락녹을락하던 호수가 꽁꽁 얼자 삼 형제는 월척을 꿈꾸며 야심 차게 얼음낚시에 나섰다. 큰형은 변변찮은 미끼로도 물고기를 통 그뜩이 채웠고 막내는 파드닥거리는 물고기들을 보며 믿어지지 않는다며 크게 웃었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "꿈꾸다",
+      "변변찮다",
+      "미끼"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:655",
+   "file": "blog",
+   "id": "655",
+   "answers": [
+    "지난번 한국어 받아쓰기 시험에서 '휴게소'를 '휴개소'라고 써서 창피를 당했지만 오늘은 친구들이 틀린 답도 나 혼자만 무난히 맞혀 일 등을 했다. 일주일 내내 공부하느라 지끈지끈 아팠던 머리가 싹 나은 기분이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "혼자",
+      "일주일",
+      "내내",
+      "공부",
+      "지끈지끈",
+      "머리"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:677",
+   "file": "blog",
+   "id": "677",
+   "answers": [
+    "기운이 달리는 여름이면 엄마는 총각무로 김치를 담갔다. 곱게 간 배로 김칫소를 만들어 버무리니 여름내 먹어도 싫증이 안 나는 반찬이 되었다. 입맛 없다시던 할머니께서도 \"그것참. 맛깔스럽다!\" 하신다. 우리 가족이 올여름도 밥심으로 건강히 났으면 좋겠다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "기운",
+      "달리다",
+      "여름",
+      "반찬",
+      "입맛",
+      "맛깔스럽다"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:681",
+   "file": "blog",
+   "id": "681",
+   "answers": [
+    "해가 뉘엿뉘엿 넘어가자 놀이터에서 뛰놀던 아이들이 작별 인사를 나누고 뿔뿔이 흩어졌다. 나는 꾀죄죄해진 아들의 손을 잡고 이런저런 이야기를 해주며 집에 돌아왔다. 씻기 싫다고 바둥바둥하는 아들에게 막대 사탕을 주자 금세 보시시 웃는 모습에 덩달아 나도 웃음이 난다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "뉘엿뉘엿",
+      "놀이터",
+      "인사",
+      "나누다",
+      "뿔뿔이",
+      "이야기"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:725",
+   "file": "blog",
+   "id": "725",
+   "answers": [
+    "작년부터 농사에 맛 들인 나는 처음엔 어쭙잖은 솜씨 탓에 잗다란 일도 잘 못했지만, 요즘은 희읍스름하던 얼굴이 까매질 정도로 농부 태가 난다. 새참 시간, 동네 분들과 막걸리를 한잔할 때 시골이 참 좋다며 티 없이 웃었더니 다들 나더러 별쭝난 청년이라고 하신다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "어쭙잖은",
+      "솜씨",
+      "새참",
+      "시간",
+      "나더러"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:736",
+   "file": "blog",
+   "id": "736",
+   "answers": [
+    "복희에게 엉큼한 마음을 품고 치근덕대던 철수가 기어이 사랑 고백을 했지만, 복희는 칠색 팔색을 하며 능글맞은 철수보단 늡늡한 민수가 좋다고 했다. 그러자 민수도 복희를 오랫동안 좋아했다며 속마음을 내비쳤고 그렇게 얽히고설킨 삼각관계가 끝났다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "엉큼한",
+      "마음",
+      "기어이",
+      "사랑",
+      "고백",
+      "칠색"
+     ]
+    }
+   ],
+   "flags": [
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:759",
+   "file": "blog",
+   "id": "759",
+   "answers": [
+    "코끝을 간질이는 바람에 봄나들이 생각이 굴뚝같았지만 아쉬움을 뒤로하고 할 일을 마저 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "간질이다",
+      "바람",
+      "생각"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:770",
+   "file": "blog",
+   "id": "770",
+   "answers": [
+    "어제저녁 빈집 안에 나 홀로 있으니 제아무리 똑 부러진 나일랑 한때나마 극성떨며 뜬눈으로 날 샜다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "제아무리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:776",
+   "file": "blog",
+   "id": "776",
+   "answers": [
+    "일가친척이 고향 땅에 모여 이야기를 나누고 또래 친척들과 나는 아침부터 밤늦은 시각까지 뛰어놀았다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "고향",
+      "이야기",
+      "나누다",
+      "또래",
+      "아침"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:817",
+   "file": "blog",
+   "id": "817",
+   "answers": [
+    "한여름 아름다운 음악 소리와 밤하늘을 수놓은 수천수만 개의 별이 나의 마음을 어루만지는 느낌이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "음악",
+      "소리",
+      "수놓다",
+      "마음",
+      "어루만지다"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:821",
+   "file": "blog",
+   "id": "821",
+   "answers": [
+    "내로라하는 도전자들을 다 이기고 명예 달인의 턱밑까지 달려왔지만 쉬운 문제가 하나 없다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "내로라",
+      "명예",
+      "달인",
+      "문제"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:826",
+   "file": "blog",
+   "id": "826",
+   "answers": [
+    "가을바람 불던 날 친한 친구가 과일 바구니를 들고 찾아와 남부럽지 않은 생일 선물이 되었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "생일",
+      "선물"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:831",
+   "file": "blog",
+   "id": "831",
+   "answers": [
+    "그릇그릇에 음식을 가득 떠 담으며 손님맞이 준비를 끝마치자마자 친구들이 집으로 모여들었다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "준비"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:832",
+   "file": "blog",
+   "id": "832",
+   "answers": [
+    "개인위생에 신경 쓰기 위해서 구석구석 손 씻기와 생활 속 거리 두기를 지켜야 한다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "생활",
+      "거리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:837",
+   "file": "blog",
+   "id": "837",
+   "answers": [
+    "지난겨울 추위를 무시했다 큰코다친 나는 중간중간 껴입을 옷을 사며 만반의 겨울맞이 준비를 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "무시",
+      "준비"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:844",
+   "file": "blog",
+   "id": "844",
+   "answers": [
+    "모두 나 몰라라 했지만 온 가족이 궂은일도 하며 포기할쏘냐 버틴 끝에 먹는장사로 성공을 이뤘다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "모두",
+      "포기할쏘냐"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:846",
+   "file": "blog",
+   "id": "846",
+   "answers": [
+    "잔뜩 차려입고 묵은세배를 하려고 친척 집에 찾아가자 다들 알은체도 안 하고 문전 박대를 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "묵은세배"
+     ]
+    }
+   ],
+   "flags": [
+    "split-word: ‘문전 박대를’ — 사전에 ‘문전박대’(한 단어)"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:852",
+   "file": "blog",
+   "id": "852",
+   "answers": [
+    "날씨 예보도 잘할뿐더러 성격도 좋은 그녀는 아침나절 먹을거리가 떨어져 한시바삐 장 보러 나섰다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "날씨"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:856",
+   "file": "blog",
+   "id": "856",
+   "answers": [
+    "먼발치에서 인사만 주고받던 동네 친구와 하루아침에 친해져 어색함은 간곳없고 다저녁때라도 만나게 됐다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "먼발치",
+      "인사"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:864",
+   "file": "blog",
+   "id": "864",
+   "answers": [
+    "딸부자를 꿈꾸던 아빠는 목석같은 아들만 여럿인 아들 부자가 되어 단오절에 투호 놀이만 실컷 했다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "꿈꾸다",
+      "놀이"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:877",
+   "file": "blog",
+   "id": "877",
+   "answers": [
+    "그 옛날 전 국민에게 사랑받던 희극인들을 보고 배꼽 잡고 웃었더니 앓는 소리가 절로 난다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "보고",
+      "배꼽",
+      "소리"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:892",
+   "file": "blog",
+   "id": "892",
+   "answers": [
+    "두돌잡이 사촌 동생부터 몸져누워 계신 작은할머니까지 한집에서 마주 보는 게 희망 사항이다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "동생",
+      "희망"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:894",
+   "file": "blog",
+   "id": "894",
+   "answers": [
+    "아침 하늘에서는 두벌잠을 깨우는 새소리가 들리고 밤하늘에서는 아기별이 눈송이를 뿌리는 겨울철의 낭만."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "아침",
+      "하늘",
+      "뿌리",
+      "낭만"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:900",
+   "file": "blog",
+   "id": "900",
+   "answers": [
+    "원 없이 주신 아낌없는 사랑을 매 순간 기억하고 일분일초도 아껴 쓰며 바른 말 고운 말을 소개하겠습니다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "사랑",
+      "기억",
+      "일분일초",
+      "소개"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:905",
+   "file": "blog",
+   "id": "905",
+   "answers": [
+    "그녀와의 이별 후 흐린 기억 속의 그대 생각에 자나 깨나 슬펐지만 청춘의 인생 열차는 계속 달린다."
+   ],
+   "primary": "dictionary",
+   "tags": [
+    {
+     "tag": "dictionary",
+     "words": [
+      "기억",
+      "생각",
+      "청춘",
+      "인생"
+     ]
+    }
+   ],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  }
+ ]
+}

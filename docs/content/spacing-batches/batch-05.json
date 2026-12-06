@@ -1,0 +1,760 @@
+{
+ "batch": 5,
+ "status": "todo",
+ "reviewer": "",
+ "reviewMinutes": null,
+ "items": [
+  {
+   "key": "spacing:adapted-073",
+   "file": "adapted",
+   "id": "adapted-073",
+   "answers": [
+    "색동저고리를 입은 아이가 할머니 앞에서 재롱떨었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-074",
+   "file": "adapted",
+   "id": "adapted-074",
+   "answers": [
+    "올겨울에는 지난해보다 눈이 많이 내렸다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-077",
+   "file": "adapted",
+   "id": "adapted-077",
+   "answers": [
+    "이 정도 일은 혼자서도 문제없다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-078",
+   "file": "adapted",
+   "id": "adapted-078",
+   "answers": [
+    "우리는 이제 한배를 탄 사이니까 서로 도와야 한다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-081",
+   "file": "adapted",
+   "id": "adapted-081",
+   "answers": [
+    "머나먼 여행길에서 돌아온 형을 버선발로 맞이했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-082",
+   "file": "adapted",
+   "id": "adapted-082",
+   "answers": [
+    "옛 친구들과 밤늦게까지 이야기꽃을 피웠다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-088",
+   "file": "adapted",
+   "id": "adapted-088",
+   "answers": [
+    "묵은해를 보내고 새해를 맞이했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-089",
+   "file": "adapted",
+   "id": "adapted-089",
+   "answers": [
+    "사회생활을 하며 알게 된 동료들과 지금도 자주 만난다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-101",
+   "file": "adapted",
+   "id": "adapted-101",
+   "answers": [
+    "마룻바닥을 마른걸레질했더니 반짝반짝 빛났다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [
+    "long-token: ‘마른걸레질했더니’ — 띄어쓰기 빠짐 의심"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-114",
+   "file": "adapted",
+   "id": "adapted-114",
+   "answers": [
+    "딸부자 집에 막내아들이 태어났다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-115",
+   "file": "adapted",
+   "id": "adapted-115",
+   "answers": [
+    "하루가 멀다 하고 택배 상자가 쌓인다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-116",
+   "file": "adapted",
+   "id": "adapted-116",
+   "answers": [
+    "참새들이 떼로 몰려다니며 곡식을 쪼아 먹었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-120",
+   "file": "adapted",
+   "id": "adapted-120",
+   "answers": [
+    "가만있지 말고 무슨 말이라도 하렴."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-126",
+   "file": "adapted",
+   "id": "adapted-126",
+   "answers": [
+    "창문을 여니 따뜻한 봄기운이 느껴졌다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-128",
+   "file": "adapted",
+   "id": "adapted-128",
+   "answers": [
+    "다람쥐는 겨울나기를 위해 도토리를 모은다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-131",
+   "file": "adapted",
+   "id": "adapted-131",
+   "answers": [
+    "이번 경기가 우승을 결정지었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-133",
+   "file": "adapted",
+   "id": "adapted-133",
+   "answers": [
+    "그는 죽자 사자 매달린 끝에 자격증을 땄다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-134",
+   "file": "adapted",
+   "id": "adapted-134",
+   "answers": [
+    "질문에 똑 부러지게 대답하는 모습이 믿음직했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-138",
+   "file": "adapted",
+   "id": "adapted-138",
+   "answers": [
+    "여행지에서 산 사진엽서를 친구에게 보냈다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-140",
+   "file": "adapted",
+   "id": "adapted-140",
+   "answers": [
+    "고맘때 아이들은 무엇이든 따라 하려고 한다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-141",
+   "file": "adapted",
+   "id": "adapted-141",
+   "answers": [
+    "책상머리에 앉아 신문을 훑어보았다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-142",
+   "file": "adapted",
+   "id": "adapted-142",
+   "answers": [
+    "된추위에도 아랑곳 않고 아이들은 밖에서 뛰어놀았다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-143",
+   "file": "adapted",
+   "id": "adapted-143",
+   "answers": [
+    "매운바람이 불어 귀가 얼얼했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-145",
+   "file": "adapted",
+   "id": "adapted-145",
+   "answers": [
+    "눈치작전 끝에 원하는 강의를 신청했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-146",
+   "file": "adapted",
+   "id": "adapted-146",
+   "answers": [
+    "오늘은 내가 통 크게 한턱할게."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-152",
+   "file": "adapted",
+   "id": "adapted-152",
+   "answers": [
+    "빗물이 벽 틈으로 스며들었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-158",
+   "file": "adapted",
+   "id": "adapted-158",
+   "answers": [
+    "가뭄 때문에 농사가 안돼서 걱정이다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-159",
+   "file": "adapted",
+   "id": "adapted-159",
+   "answers": [
+    "경찰은 물샐틈없이 경비를 섰다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-160",
+   "file": "adapted",
+   "id": "adapted-160",
+   "answers": [
+    "눈뜨자마자 창문부터 열었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-161",
+   "file": "adapted",
+   "id": "adapted-161",
+   "answers": [
+    "신고를 받은 구조대가 지체 없이 출동했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-167",
+   "file": "adapted",
+   "id": "adapted-167",
+   "answers": [
+    "갓난아기가 밤새 칭얼거렸다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-168",
+   "file": "adapted",
+   "id": "adapted-168",
+   "answers": [
+    "한시바삐 병원으로 가야 한다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-169",
+   "file": "adapted",
+   "id": "adapted-169",
+   "answers": [
+    "그는 모은 돈을 사업에 쏟아부었다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-172",
+   "file": "adapted",
+   "id": "adapted-172",
+   "answers": [
+    "주말 동안 이곳저곳 맛집을 찾아다녔다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-174",
+   "file": "adapted",
+   "id": "adapted-174",
+   "answers": [
+    "지난가을에 심은 튤립이 꽃을 피웠다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-179",
+   "file": "adapted",
+   "id": "adapted-179",
+   "answers": [
+    "일 년은 삼백육십오 일이다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-181",
+   "file": "adapted",
+   "id": "adapted-181",
+   "answers": [
+    "상장을 받아 든 아이의 얼굴이 환해졌다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-182",
+   "file": "adapted",
+   "id": "adapted-182",
+   "answers": [
+    "어제저녁에 먹은 김치찌개가 아직도 생각난다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-184",
+   "file": "adapted",
+   "id": "adapted-184",
+   "answers": [
+    "그는 목석같아서 좀처럼 웃지 않는다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-192",
+   "file": "adapted",
+   "id": "adapted-192",
+   "answers": [
+    "올해는 마음먹고 운동을 시작했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-196",
+   "file": "adapted",
+   "id": "adapted-196",
+   "answers": [
+    "지지난달에 산 운동화가 벌써 해졌다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-197",
+   "file": "adapted",
+   "id": "adapted-197",
+   "answers": [
+    "지지난 주에 빌린 책을 아직 돌려주지 못했다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-200",
+   "file": "adapted",
+   "id": "adapted-200",
+   "answers": [
+    "쓸데없는 별걱정을 다 하는구나."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-207",
+   "file": "adapted",
+   "id": "adapted-207",
+   "answers": [
+    "염치 불고하고 부탁 하나만 드리겠습니다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-212",
+   "file": "adapted",
+   "id": "adapted-212",
+   "answers": [
+    "우물물을 들여다보니 내 얼굴이 비쳤다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-219",
+   "file": "adapted",
+   "id": "adapted-219",
+   "answers": [
+    "그는 이 회사에 이십 년 동안 몸담았다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-225",
+   "file": "adapted",
+   "id": "adapted-225",
+   "answers": [
+    "이 나무는 몇천 년을 버틴 고목이다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-231",
+   "file": "adapted",
+   "id": "adapted-231",
+   "answers": [
+    "신청서는 기간 내에 제출해야 한다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-233",
+   "file": "adapted",
+   "id": "adapted-233",
+   "answers": [
+    "하루빨리 건강을 되찾기를 바랍니다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:adapted-235",
+   "file": "adapted",
+   "id": "adapted-235",
+   "answers": [
+    "그는 돈깨나 모았다고 으스댄다."
+   ],
+   "primary": "manual",
+   "tags": [],
+   "flags": [],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  }
+ ]
+}
