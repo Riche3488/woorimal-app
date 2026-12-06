@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectTags, makeLexicon, missingItems, buildBatches, applyReviewed, stripParticle } from './spacing-worklist.mjs';
+import { carryOver, detectTags, makeLexicon, missingItems, buildBatches, applyReviewed, stripParticle } from './spacing-worklist.mjs';
 
 const tagsOf = (s, lex) => Object.fromEntries(detectTags(s, lex).tags.map(t => [t.tag, t.words]));
 
@@ -84,4 +84,18 @@ test('더할 정답(허용 표기)은 글자가 같을 때만 원본 정답 뒤�
   assert.deepEqual(sources.adapted[0].answers, ['읽어 보았다.', '읽어보았다.']);
   assert.match(report.conflicts.join(' '), /a2/);
   assert.equal(sources.adapted[1].explain, '');
+});
+
+test('다시 만들 때 메모·더할 정답·검수 표시만 있는 문항도 옮긴다', () => {
+  const kept = carryOver([
+    { key: 'a', explain: '', note: '사전 확인' },
+    { key: 'b', explain: '', addAnswers: ['x'] },
+    { key: 'c', explain: '', reviewed: true },
+    { key: 'd', explain: '해설' },
+    { key: 'e', explain: ' ', note: '', addAnswers: [] }
+  ]);
+  assert.deepEqual([...kept.keys()], ['a', 'b', 'c', 'd']);
+  const [row] = buildBatches([{ file: 'blog', id: '1', answers: ['가 나'] }], { drafts: new Map([['spacing:1', { note: '사전 확인', addAnswers: ['가나'] }]]) })[0];
+  assert.equal(row.note, '사전 확인');
+  assert.deepEqual(row.addAnswers, ['가나']);
 });

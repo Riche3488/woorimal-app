@@ -178,6 +178,11 @@ export function buildBatches(missing, { lexicon, drafts = new Map(), size = 50 }
   return batches;
 }
 
+// 다시 만들 때 옮길 사람의 작업: 해설·더할 정답·검수 표시·메모 중 하나라도 있는 문항
+export function carryOver(rows){
+  return new Map(rows.filter(r => String(r.explain ?? '').trim() || r.addAnswers?.length || r.reviewed || String(r.note ?? '').trim()).map(r => [r.key, r]));
+}
+
 // 검수한 해설만 원본 문항에 넣는다. 이미 다른 해설이 있으면 덮지 않고 충돌로 알린다.
 export function applyReviewed(rows, sources){
   const report = { applied: [], skipped: [], conflicts: [], missing: [] };
@@ -238,7 +243,7 @@ function main(argv){
     const src = webSources(web);
     const drafts = new Map();
     if(fs.existsSync(PILOT)) for(const it of readJson(PILOT).items ?? []) drafts.set(it.key, it);
-    for(const f of batchFiles()) for(const r of readJson(path.join(BATCH_DIR, f)).items) if(r.explain) drafts.set(r.key, r);
+    for(const [k, r] of carryOver(batchFiles().flatMap(f => readJson(path.join(BATCH_DIR, f)).items))) drafts.set(k, r);
     const batches = buildBatches(missingItems(src), { lexicon: webLexicon(web), drafts, size: Number(opt('--size') ?? 50) });
     fs.mkdirSync(BATCH_DIR, { recursive: true });
     for(const f of batchFiles()) fs.rmSync(path.join(BATCH_DIR, f));
