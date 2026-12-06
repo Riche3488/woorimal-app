@@ -1,6 +1,5 @@
 // 하루 목표와 결과 화면의 "다음 목표" 안내. 목표를 채우면 마무리 인사를 하고 더 권하지 않는다.
 import { barnFor, levelFor } from './growth';
-import { localDay } from './growth';
 import { dailyProgress } from './activity';
 import { notebookCounts } from './progress';
 import type { SaveData } from '../data/save';
@@ -53,14 +52,13 @@ export type LearningAction = ResultAction & {
   resumeSessionId?: string;
   count?: number;
 };
-export function nextLearningAction(save: SaveData, pack: AppPack, now: Date): LearningAction {
+export function nextLearningAction(save: SaveData, pack: AppPack, day: string): LearningAction {
   if (save.activeSession) return {
     label: '이어 하기',
     target: 'play',
     mode: save.activeSession.context.mode,
     resumeSessionId: save.activeSession.id
   };
-  const day = localDay(now);
   if (dailyProgress(save.activity, day).complete) return {
     label: '오늘 목표 달성! 내일 또 만나요',
     target: 'home'
