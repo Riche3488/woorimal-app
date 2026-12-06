@@ -178,6 +178,7 @@
    "file": "blog",
    "id": "697",
    "answers": [
+    "요란한 송년회가 끝난 후 좁고 으슥한 골목을 혼자서 지나는데 내 앞쪽에서 팔짱을 끼고 걸어가는 연인이 보인다. 뭐가 그리 즐거운지 까르르 웃고 떠드느라 거치적거리며 길을 막는 그들에게 한마디했다. \"좀 지나갈게요!\" 내년 이맘때는 나도 애인과 걷고 싶다.",
     "요란한 송년회가 끝난 후 좁고 으슥한 골목을 혼자서 지나는데 내 앞쪽에서 팔짱을 끼고 걸어가는 연인이 보인다. 뭐가 그리 즐거운지 까르르 웃고 떠드느라 거치적거리며 길을 막는 그들에게 한마디 했다. \"좀 지나갈게요!\" 내년 이맘때는 나도 애인과 걷고 싶다."
    ],
    "primary": "ending",
@@ -936,6 +937,7 @@
    "file": "blog",
    "id": "867",
    "answers": [
+    "놀이공원에서 놀이기구를 타 본 게 언제 적 일인지 기억도 안 나지만 다디단 솜사탕의 맛은 생생하다.",
     "놀이공원에서 놀이 기구를 타 본 게 언제 적 일인지 기억도 안 나지만 다디단 솜사탕의 맛은 생생하다."
    ],
    "primary": "ending",
@@ -956,7 +958,6 @@
     {
      "tag": "dictionary",
      "words": [
-      "놀이",
       "기억",
       "다디단"
      ]
@@ -965,42 +966,6 @@
    "flags": [
     "allowed-variant: single-seq — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
    ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:876",
-   "file": "blog",
-   "id": "876",
-   "answers": [
-    "부모님 전 상서라고 쓰인 편지 봉투를 여니 형제간에 눈물짓던 가슴속 몇 가지 사연이 구구절절이 담겼더라."
-   ],
-   "primary": "ending",
-   "tags": [
-    {
-     "tag": "ending",
-     "words": [
-      "편지"
-     ]
-    },
-    {
-     "tag": "unit",
-     "words": [
-      "몇 가지"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "봉투",
-      "가지",
-      "구구절절"
-     ]
-    }
-   ],
-   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
@@ -1604,6 +1569,36 @@
    "flags": [
     "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
    ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
+   "key": "spacing:876",
+   "file": "blog",
+   "id": "876",
+   "answers": [
+    "부모님 전 상서라고 쓰인 편지봉투를 여니 형제간에 눈물짓던 가슴속 몇 가지 사연이 구구절절이 담겼더라.",
+    "부모님 전 상서라고 쓰인 편지 봉투를 여니 형제간에 눈물짓던 가슴속 몇 가지 사연이 구구절절이 담겼더라."
+   ],
+   "primary": "unit",
+   "tags": [
+    {
+     "tag": "unit",
+     "words": [
+      "몇 가지"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "가지",
+      "구구절절"
+     ]
+    }
+   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,

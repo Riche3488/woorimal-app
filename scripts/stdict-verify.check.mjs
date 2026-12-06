@@ -122,3 +122,19 @@ test('용언 정답의 ‘다’는 조사로 떼지 않는다', async () => {
   const d = { entries: async w => ({ '건드리다': [{ word: '건드리다', pos: '동사', senses: ['조금 움직일 만큼 손으로 만지거나 무엇으로 대다.'] }], '건들': [{ word: '건들', pos: '부사', senses: ['바람이 부는 모양.'] }] })[w] ?? [], senses: async () => [] };
   assert.deepEqual(rules(await checkQuestion({ type: 'spelling', prompt: '바르게 쓴 것은?\n뜻: 조금 움직일 만큼 손으로 만지거나 무엇으로 대다.', answer: '건드리다', choices: ['건들이다', '건드리다'] }, d)), []);
 });
+
+test('대괄호가 어절 가운데에 있거나 ‘/’로 여럿이어도 펼친다', () => {
+  assert.ok(phraseForms('자식 둔 골은 호랑이[범]도 돌아본다').includes('자식둔골은범도돌아본다'));
+  assert.ok(phraseForms('자식 둔 골은 호랑이[범]도 돌아본다').includes('자식둔골은호랑이도돌아본다'));
+  assert.ok(phraseForms('죽었다 깨어도[깨더라도/깨도]').includes('죽었다깨도'));
+  assert.ok(phraseForms('사람과 쪽박[그릇]은 있는 대로 쓴다[쓰인다]').includes('사람과그릇은있는대로쓴다'));
+  assert.ok(phraseForms('거북이 등의[잔등이에] 털을 긁는다').includes('거북이등의털을긁는다'));
+});
+
+test('속담 빈칸이 둘이면 둘 다 채우고, ‘거북이’ 같은 말은 조사를 떼지 않은 꼴로도 관련 항목을 본다', async () => {
+  const rel = { '거북이': [{ word: '거북이 등의[잔등이에] 털을 긁는다', type: '속담' }], '호랑이': [{ word: '호랑이 굴에 가야 호랑이 새끼를 잡는다', type: '속담' }], '죽다': [{ word: '죽었다 깨어도[깨더라도/깨도]', type: '관용구', senses: ['아무리 애를 써도 도저히.'] }] };
+  const d = { entries: async () => [], relations: async w => rel[w] ?? [] };
+  assert.deepEqual(rules(await checkQuestion({ type: 'proverb', prompt: '○○○ 등의 털을 긁는다', answer: '거북이' }, d)), []);
+  assert.deepEqual(rules(await checkQuestion({ type: 'proverb', prompt: '○○○ 굴에 가야 ○○○ 새끼를 잡는다', answer: '호랑이' }, d)), []);
+  assert.deepEqual(rules(await checkQuestion({ type: 'meaning', prompt: '아무리 애를 써도 도저히', answer: '죽었다 깨도' }, d)), []);
+});

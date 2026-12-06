@@ -11,7 +11,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cleanToken, stripParticle } from './spacing-worklist.mjs';
 
-export const CHECK_VERSION = 8;
+export const CHECK_VERSION = 11;
 
 // ── 순수 함수 ──
 export const normWord = w => String(w ?? '').replace(/[\^\-ㆍ]/g, '').replace(/\s+/g, ' ').trim().replace(/[.,!?…]+$/, '');
@@ -91,9 +91,9 @@ export async function checkQuestion(q, dict){
       break;
     }
     case 'proverb': {
-      const full = normWord(String(q.prompt).replace(/○+/, q.answer));
+      const full = normWord(String(q.prompt).replace(/○+/g, q.answer));
       const all = await look(full);
-      if(!realEntries(all).length && !(await phrase(full, dict, look))) findings.push({ rule: 'proverb-not-found', word: full, msg: `속담 ‘${full}’ 표제어 없음 — 표기나 빈칸 확인` });
+      if(!realEntries(all).length && !(await phrase(full, dict, look, [q.answer]))) findings.push({ rule: 'proverb-not-found', word: full, msg: `속담 ‘${full}’ 표제어 없음 — 표기나 빈칸 확인` });
       break;
     }
     case 'usage': {
@@ -112,20 +112,30 @@ export async function checkQuestion(q, dict){
 // 관용구·속담은 검색에 따로 나오지 않고 본 낱말 항목의 relation_info에 ‘꽁무니(를) 빼다’처럼 들어 있다.
 // 띄어 쓴 말의 낱말마다(조사를 떼고, 앞 네 개까지) 관련 항목을 보고 괄호를 넣거나 뺀 꼴로 맞춘다.
 // ‘쐐기(를) 박다[치다]’: 괄호는 넣어도 빼도 되는 말, 대괄호는 바로 앞 말 대신 쓸 수 있는 말
+// ‘호랑이[범]도’처럼 어절 가운데의 대괄호, ‘[깨더라도/깨도]’처럼 ‘/’로 나눈 여러 꼴도 펼친다
+function tokenForms(tok){
+  const m = /^([^[\]]*)((?:\[[^\]]*\])+)(.*)$/.exec(tok);
+  if(!m) return [tok];
+  const alts = [m[1], ...[...m[2].matchAll(/\[([^\]]*)\]/g)].flatMap(x => x[1].split('/'))];
+  const rests = tokenForms(m[3]);
+  return alts.flatMap(a => rests.map(r => a + r));
+}
 export function phraseForms(w){
   let forms = [''];
   for(const tok of normWord(w).split(' ')){
-    const m = /^([^[\]]*)((?:\[[^\]]*\])*)$/.exec(tok);
-    const alts = m ? [m[1], ...[...m[2].matchAll(/\[([^\]]*)\]/g)].map(x => x[1])] : [tok];
-    const opts = alts.flatMap(a => [a.replace(/\(([^)]*)\)/g, '$1'), a.replace(/\([^)]*\)/g, '')]);
+    const opts = tokenForms(tok).flatMap(a => [a.replace(/\(([^)]*)\)/g, '$1'), a.replace(/\([^)]*\)/g, '')]);
     forms = forms.flatMap(f => [...new Set(opts)].map(o => f + o)).slice(0, 256);
   }
   return [...new Set(forms.map(f => f.replace(/\s+/g, '')))];
 }
-async function phrase(text, dict, look){
+async function phrase(text, dict, look, extra = []){
   if(!dict.relations) return null;
   const target = normWord(text).replace(/\s+/g, '');
-  const heads = [...new Set(text.split(/\s+/).map(t => stripParticle(cleanToken(t))).filter(t => t.length >= 1))].slice(0, 4);
+  // ‘거북이’·‘호랑이’는 조사를 떼면 ‘거북’·‘호랑’이 되므로 뗀 꼴과 그대로인 꼴을 함께 보고, ‘죽었다’는 기본형 ‘죽다’도 본다
+  const heads = [...new Set([...extra, ...text.split(/\s+/).slice(0, 4).flatMap(t => {
+    const c = cleanToken(t);
+    return [stripParticle(c), c, c.replace(/[었았였]다$/, '다')];
+  })].filter(t => t.length >= 1))];
   for(const h of heads){
 
     for(const r of await dict.relations(h)) if(phraseForms(r.word).includes(target)) return { word: r.word, pos: r.type, senses: r.senses ?? [] };
