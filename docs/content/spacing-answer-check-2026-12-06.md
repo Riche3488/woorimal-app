@@ -38,3 +38,10 @@
 정답 문장을 바꾸는 일이라 해설 도구(`apply`)가 아니라 웹 원본을 직접 고친다. 해설 도구는 작업 목록의 `answers`와 원본이 다르면 해설을 넣지 않으므로, 웹을 고친 뒤 앱에서 `node scripts/spacing-worklist.mjs build --force`로 목록을 다시 만든다(이미 쓴 해설·note는 옮겨진다).
 
 웹 저장소 작업 폴더에는 다른 미커밋 변경이 있으니 `data/questions/spacing.json`·`data/app-adapted/spacing.json`만 골라 커밋하고, `npm.cmd run build`로 배포 관문(`pack-check`)을 통과하는지 본다. 블로그 문항(spacing:5xx~9xx)은 웹 공개 화면에도 나오므로 웹에서도 고쳐진다.
+
+## 반영 기록
+
+| 날짜 | 한 일 |
+| --- | --- |
+| 2026-12-06 | 위 6문항 정답 고침과 732의 ‘좀 더’ 꼴 추가를 웹 원본에 반영(웹 커밋 `fe49a3a`, 바뀐 파일은 `data/questions/spacing.json`·`data/app-adapted/spacing.json`뿐). origin/master 깨끗한 작업 트리에서 웹 `npm test` 468개 통과, `npm run build`로 만든 앱 묶음이 커밋된 `0ee1f7576d54` 대비 이 6문항만 바뀜(새 묶음 `adbb5ed32d89`). 사이트 배포는 월요일 파이프라인에 맡김. 앱 작업 목록은 `build --force`로 새 정답에 맞춤 |
+| — | 남은 것: 596 ‘적지 않이’ → ‘적잖이’, 604 ‘만두는 떡국을’ 문장 확인(글자가 바뀌는 문장 수정이라 따로 결정) |

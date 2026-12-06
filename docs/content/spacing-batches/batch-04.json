@@ -31,24 +31,23 @@
    "file": "adapted",
    "id": "adapted-166",
    "answers": [
-    "지각도 하루 이틀이지 이제는 좀 일찍 오렴."
+    "지각도 하루이틀이지 이제는 좀 일찍 오렴."
    ],
    "primary": "dictionary",
    "tags": [
     {
      "tag": "dictionary",
      "words": [
-      "지각"
+      "지각",
+      "하루이틀"
      ]
     }
    ],
-   "flags": [
-    "split-word: ‘하루 이틀이지’ — 사전에 ‘하루이틀’(한 단어)"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
-   "note": "사전 확인(2026-12-06): 정답 고침 제안. ‘하루이틀’ 명사(하루나 이틀쯤, 짧은 기간), 예문 ‘하루이틀 하는 일도 아닌데요’ → ‘지각도 하루이틀이지’."
+   "note": ""
   },
   {
    "key": "spacing:adapted-170",

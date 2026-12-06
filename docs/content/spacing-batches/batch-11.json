@@ -5,6 +5,37 @@
  "reviewMinutes": null,
  "items": [
   {
+   "key": "spacing:883",
+   "file": "blog",
+   "id": "883",
+   "answers": [
+    "가을밤에 산책을 할 때면 은연중에 고교 시절 나를 향해 방실방실 웃어 주던 첫사랑이 떠오르곤 한다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "웃어 주던"
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "산책",
+      "시절"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
+  },
+  {
    "key": "spacing:887",
    "file": "blog",
    "id": "887",
@@ -435,7 +466,7 @@
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
-   "note": "사전 확인(2026-12-06): 정답 맞음. ‘호랑이해’ 명사 + ‘이니만큼’(이다 + -니만큼). ‘내친김’도 표제어."
+   "note": ""
   },
   {
    "key": "spacing:795",
@@ -567,36 +598,6 @@
    "addAnswers": [],
    "reviewed": false,
    "note": ""
-  },
-  {
-   "key": "spacing:604",
-   "file": "blog",
-   "id": "604",
-   "answers": [
-    "설날이라 찾아온 손님들로 시끌벅적해지자 나는 이들에게 대접하기 위해 햅쌀로 만든 떡과 만두소를 듬뿍 넣은 만두는 떡국을 한소끔 끓이고 짭짤하니 입맛을 돋우는 각종 부침개를 고소하게데워냈다."
-   ],
-   "primary": "dictionary",
-   "tags": [
-    {
-     "tag": "dictionary",
-     "words": [
-      "설날",
-      "만두",
-      "한소끔",
-      "짭짤하다",
-      "입맛",
-      "부침개"
-     ]
-    }
-   ],
-   "flags": [
-    "long-token: ‘고소하게데워냈다.’ — 띄어쓰기 빠짐 의심",
-    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": "사전 확인(2026-12-06): 정답 고침 필요. ‘데워내다’는 표제어 없음 → ‘고소하게 데워 냈다’(데우다 + 보조 용언 ‘내다’, 원칙 띄움). 허용 꼴 ‘고소하게 데워냈다’를 answers에 더할 것. 함께: ‘만두소를 듬뿍 넣은 만두는 떡국을’은 뜻이 어색함(‘만두로 떡국을’ 또는 ‘만둣국을’ 의도로 보임) — 원문 확인."
   },
   {
    "key": "spacing:610",
@@ -1145,24 +1146,23 @@
    "file": "blog",
    "id": "846",
    "answers": [
-    "잔뜩 차려입고 묵은세배를 하려고 친척 집에 찾아가자 다들 알은체도 안 하고 문전 박대를 했다."
+    "잔뜩 차려입고 묵은세배를 하려고 친척 집에 찾아가자 다들 알은체도 안 하고 문전박대를 했다."
    ],
    "primary": "dictionary",
    "tags": [
     {
      "tag": "dictionary",
      "words": [
-      "묵은세배"
+      "묵은세배",
+      "문전박대"
      ]
     }
    ],
-   "flags": [
-    "split-word: ‘문전 박대를’ — 사전에 ‘문전박대’(한 단어)"
-   ],
+   "flags": [],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
-   "note": "사전 확인(2026-12-06): 정답 고침 제안. ‘문전박대’ 명사 한 단어 → ‘문전박대를’. ‘알은체’, ‘묵은세배’, ‘차려입다’는 표제어로 붙임 맞음."
+   "note": ""
   },
   {
    "key": "spacing:852",

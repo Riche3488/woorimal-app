@@ -521,7 +521,7 @@
    "file": "blog",
    "id": "596",
    "answers": [
-    "형이 내 어깻죽지를 느닷없이 간질이니 짜증이 적지 않이 북받쳐 그럴듯하게에두르고 한시바삐 그곳을 뜨고 싶었다."
+    "형이 내 어깻죽지를 느닷없이 간질이니 짜증이 적지 않이 북받쳐 그럴듯하게 에두르고 한시바삐 그곳을 뜨고 싶었다."
    ],
    "primary": "auxiliary",
    "tags": [
@@ -534,7 +534,7 @@
     {
      "tag": "aux-adj",
      "words": [
-      "그럴듯하게에두르고"
+      "그럴듯하게"
      ]
     },
     {
@@ -548,14 +548,50 @@
     }
    ],
    "flags": [
-    "long-token: ‘그럴듯하게에두르고’ — 띄어쓰기 빠짐 의심",
     "allowed-variant: auxiliary, aux-adj — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
     "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
    ],
    "explain": "",
    "addAnswers": [],
    "reviewed": false,
-   "note": "사전 확인(2026-12-06): 정답 고침 필요. ‘그럴듯하다’(형용사)와 ‘에두르다’(동사)는 다른 단어 → ‘그럴듯하게 에두르고’. 함께: ‘적지 않이’는 사전에 없는 꼴, ‘적잖이’(부사)로 고칠 것(글자가 바뀌므로 문제 문장 수정)."
+   "note": ""
+  },
+  {
+   "key": "spacing:604",
+   "file": "blog",
+   "id": "604",
+   "answers": [
+    "설날이라 찾아온 손님들로 시끌벅적해지자 나는 이들에게 대접하기 위해 햅쌀로 만든 떡과 만두소를 듬뿍 넣은 만두는 떡국을 한소끔 끓이고 짭짤하니 입맛을 돋우는 각종 부침개를 고소하게 데워 냈다.",
+    "설날이라 찾아온 손님들로 시끌벅적해지자 나는 이들에게 대접하기 위해 햅쌀로 만든 떡과 만두소를 듬뿍 넣은 만두는 떡국을 한소끔 끓이고 짭짤하니 입맛을 돋우는 각종 부침개를 고소하게 데워냈다."
+   ],
+   "primary": "auxiliary",
+   "tags": [
+    {
+     "tag": "auxiliary",
+     "words": [
+      "데워 냈다."
+     ]
+    },
+    {
+     "tag": "dictionary",
+     "words": [
+      "설날",
+      "만두",
+      "한소끔",
+      "짭짤하다",
+      "입맛",
+      "부침개"
+     ]
+    }
+   ],
+   "flags": [
+    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토",
+    "long-item: 문장이 길다 — 핵심 함정 2~3곳만 설명"
+   ],
+   "explain": "",
+   "addAnswers": [],
+   "reviewed": false,
+   "note": ""
   },
   {
    "key": "spacing:622",
@@ -1709,37 +1745,6 @@
      "tag": "dictionary",
      "words": [
       "모르다"
-     ]
-    }
-   ],
-   "flags": [
-    "allowed-variant: auxiliary — 붙여 쓰기도 허용되는 자리면 answers에 더할지 검토"
-   ],
-   "explain": "",
-   "addAnswers": [],
-   "reviewed": false,
-   "note": ""
-  },
-  {
-   "key": "spacing:883",
-   "file": "blog",
-   "id": "883",
-   "answers": [
-    "가을밤에 산책을 할 때면 은연중에 고교 시절 나를 향해 방실방실 웃어 주던 첫사랑이 떠오르곤 한다."
-   ],
-   "primary": "auxiliary",
-   "tags": [
-    {
-     "tag": "auxiliary",
-     "words": [
-      "웃어 주던"
-     ]
-    },
-    {
-     "tag": "dictionary",
-     "words": [
-      "산책",
-      "시절"
      ]
     }
    ],
