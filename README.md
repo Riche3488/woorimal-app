@@ -4,7 +4,7 @@
 
 - 설계: [docs/superpowers/specs/2026-11-19-woorimal-app-design.md](docs/superpowers/specs/2026-11-19-woorimal-app-design.md)
 - 1차 구현 계획: [docs/superpowers/plans/2026-11-19-woorimal-app.md](docs/superpowers/plans/2026-11-19-woorimal-app.md)
-- 오늘의 문제(날짜 시드로 모두에게 같은 5문제, 하루 한 번, 🟩🟥⏰ 결과 공유): [docs/superpowers/specs/2026-11-19-daily-challenge.md](docs/superpowers/specs/2026-11-19-daily-challenge.md)
+- (홈에서 뺌, 2026-12-07) 오늘의 문제(날짜 시드로 모두에게 같은 5문제, 하루 한 번, 🟩🟥⏰ 결과 공유): [docs/superpowers/specs/2026-11-19-daily-challenge.md](docs/superpowers/specs/2026-11-19-daily-challenge.md)
 - 공부 기능('모르겠어요'=오답 처리, 오답노트(복습할 문제·⭐ 담은 문제·외운 문제), 간격 복습 1→3→7일·세 번 맞히면 외움, 기록 화면에서 유형별 연습): [docs/superpowers/specs/2026-11-19-study-notebook.md](docs/superpowers/specs/2026-11-19-study-notebook.md)
 - 계속하게 만드는 장치(하루 목표 3판·도토리 연속 기록 보호권·결과 화면 다음 목표 안내·틀리면 해설 읽고 넘기기): [docs/superpowers/specs/2026-11-19-retention-1.md](docs/superpowers/specs/2026-11-19-retention-1.md)
 - 운영 계획(비공개 테스트 관찰·의견 응답 기준·콘텐츠 운영·운영 리듬): [docs/2026-12-01-operations-plan.md](docs/2026-12-01-operations-plan.md)

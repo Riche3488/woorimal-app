@@ -30,7 +30,6 @@ beforeEach(() => {
   mockGame = {
     pack: {
       schema: 1, version: 'test', generatedAt: '', counts: {}, questions: [question],
-      cards: [{ key: 'card:1', word: '곳간', meaning: '곡식을 보관하는 곳', question: question.key }],
     } as AppPack,
     save: defaultSave(), today: '2026-12-03',
     counts: { review: 0, due: 0, starred: 0, mastered: 0 },
@@ -40,41 +39,38 @@ beforeEach(() => {
   };
 });
 
-test('home_shows_status_today_card_and_games_in_order', async () => {
+test('home_shows_side_buttons_status_and_games_in_order', async () => {
   await render(<Home />);
   expect(screen.getByText(/오늘 첫 학습을 시작해요/)).toBeTruthy();
   expect(screen.getByText(/오늘 0\/5/)).toBeTruthy();
   const b = screen.getAllByRole('button');
-  const order = [/한 판 시작/, /오늘의 낱말/, /오늘의 문제/, /^기본 게임/, /가로세로 퍼즐/, /오답노트/, /곳간 꾸미기/]
+  const order = [/곳간 꾸미기/, /낱말 도감/, /한 판 시작/, /^기본 게임/, /가로세로 퍼즐/, /오답노트/]
     .map(n => b.indexOf(screen.getByRole('button', { name: n })));
   expect([...order].sort((x, y) => x - y)).toEqual(order);
   // 다람쥐 터치(디오라마)는 세지 않는다
-  expect(b.filter(x => x.props.accessibilityLabel !== '다람쥐와 인사하기').length).toBeLessThanOrEqual(9);
+  expect(b.filter(x => x.props.accessibilityLabel !== '다람쥐와 인사하기').length).toBeLessThanOrEqual(8);
   expect(screen.queryByText('오늘의 곳간 키우기')).toBeNull();
   expect(screen.queryByText('배치 바꾸기')).toBeNull();
 });
 
-test('today_card_entries_navigate', async () => {
+test('today_word_and_daily_challenge_are_gone', async () => {
+  await render(<Home />);
+  expect(screen.queryByText(/오늘의 낱말/)).toBeNull();
+  expect(screen.queryByText(/오늘의 문제/)).toBeNull();
+});
+
+test('side_buttons_navigate_and_word_button_shows_only_a_percentage', async () => {
+  mockGame.save.progress.stats[question.key] = { seen: 1, correct: 1, lastAt: 1, needsReview: false, box: 0, dueDay: null, wrong: 0 };
   await render(<Home />);
   await fireEvent.press(screen.getByRole('button', { name: /한 판 시작/ }));
   expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'normal' } });
-  await fireEvent.press(screen.getByRole('button', { name: /오늘의 낱말/ }));
-  expect(router.push).toHaveBeenLastCalledWith('/card');
-  await fireEvent.press(screen.getByRole('button', { name: /오늘의 문제/ }));
-  expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'challenge' } });
-});
-
-test('word_cell_shows_done_check', async () => {
-  mockGame.save.card = { day: '2026-12-03' };
-  await render(<Home />);
-  expect(screen.getByRole('button', { name: /오늘의 낱말 곳간, 풀었어요/ })).toBeTruthy();
-});
-
-test('pack_without_cards_hides_word_cell', async () => {
-  mockGame.pack = { ...mockGame.pack, cards: [] };
-  await render(<Home />);
-  expect(screen.queryByRole('button', { name: /오늘의 낱말/ })).toBeNull();
-  expect(screen.getByRole('button', { name: /오늘의 문제/ })).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: /곳간 꾸미기/ }));
+  expect(router.push).toHaveBeenLastCalledWith('/collection');
+  const words = screen.getByRole('button', { name: /낱말 도감, 낱말 1개 중 1개 · 100%/ });
+  expect(screen.getByText('100%')).toBeTruthy();
+  expect(screen.queryByText('곳간')).toBeNull();
+  await fireEvent.press(words);
+  expect(router.push).toHaveBeenLastCalledWith('/words');
 });
 
 test('status_line_shows_streak_and_acorns', async () => {

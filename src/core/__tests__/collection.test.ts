@@ -1,4 +1,4 @@
-import { wordCollection, discoveredWords } from '../collection';
+import { discoveredWords, wordProgress, formatPercent } from '../collection';
 import { emptyProgress, type Progress, type QuestionStat } from '../progress';
 import type { AppQuestion, QuestionType } from '../types';
 const q = (key: string, type: QuestionType, answer: string, explain = ''): AppQuestion => ({
@@ -21,45 +21,6 @@ const stat = (o: Partial<QuestionStat>): QuestionStat => ({
   wrong: 0,
   ...o
 });
-test('wordCollection: 외운 낱말을 정답 기준으로 하나씩, 최근 순으로. 맞혀 본 낱말 수도 센다', () => {
-  const qs = [q('meaning:1', 'meaning', '가늘다', '가늘다 · 형용사'), q('chosung:1', 'chosung', '가늘다'), q('meaning:2', 'meaning', '간발의 차이'), q('chosung:3', 'chosung', '난방기'), q('meaning:4', 'meaning', '모르는말'), q('spacing:1', 'spacing', '할 수 있다')];
-  const p: Progress = {
-    ...emptyProgress(),
-    stats: {
-      'meaning:1': stat({
-        mastered: true,
-        lastAt: 10
-      }),
-      'chosung:1': stat({
-        mastered: true,
-        lastAt: 20
-      }),
-      'meaning:2': stat({
-        mastered: true,
-        lastAt: 30
-      }),
-      'chosung:3': stat({
-        correct: 1
-      }),
-      'meaning:4': stat({
-        correct: 0
-      }),
-      'spacing:1': stat({
-        mastered: true
-      })
-    }
-  };
-  const c = wordCollection(p, qs);
-  expect(c.mastered.map(w => w.word)).toEqual(['간발의 차이', '가늘다']);
-  expect(c.mastered[1].explain).toBe('가늘다 · 형용사');
-  expect(c.known).toBe(3); // 가늘다·간발의 차이·난방기 (띄어쓰기 문장은 낱말이 아님)
-});
-test('wordCollection: 기록이 없으면 비어 있다', () => {
-  expect(wordCollection(emptyProgress(), [q('meaning:1', 'meaning', '가늘다')])).toEqual({
-    mastered: [],
-    known: 0
-  });
-});
 test('always_correct_user_has_discoveries_without_wrong_notebook', () => {
   const p = {
     ...emptyProgress(),
@@ -71,4 +32,22 @@ test('always_correct_user_has_discoveries_without_wrong_notebook', () => {
     }
   };
   expect(discoveredWords(p, [q('a', 'meaning', '가늘다')]).map(w => w.word)).toEqual(['가늘다']);
+});
+
+test('wordProgress: 묶음의 낱말 수 가운데 발견·외운 낱말 수를 센다(묶음에 없는 예전 발견은 빼고, 같은 낱말은 하나로)', () => {
+  const qs = [q('meaning:1', 'meaning', '가늘다'), q('chosung:1', 'chosung', '가늘다'), q('meaning:2', 'meaning', '난방기'), q('spelling:3', 'spelling', '설거지'), q('meaning:4', 'meaning', '모르는말'), q('spacing:1', 'spacing', '할 수 있다')];
+  const p: Progress = { ...emptyProgress(), stats: { 'chosung:1': stat({ mastered: true }), 'meaning:2': stat({ correct: 0 }) } };
+  const extras = { 설거지: { word: '설거지', at: 1 }, 사라진말: { word: '사라진말', at: 1, masteredAt: 1 } };
+  expect(wordProgress(p, qs, extras)).toEqual({ total: 4, discovered: 2, mastered: 1 });
+  expect(wordProgress(emptyProgress(), [], {})).toEqual({ total: 0, discovered: 0, mastered: 0 });
+});
+
+test('formatPercent: 소수 첫째 자리까지, 0이 아니면 0.1% 아래로 내리지 않는다', () => {
+  expect(formatPercent(0, 0)).toBe('0%');
+  expect(formatPercent(0, 3000)).toBe('0%');
+  expect(formatPercent(1, 3000)).toBe('0.1%');
+  expect(formatPercent(114, 3000)).toBe('3.8%');
+  expect(formatPercent(1500, 3000)).toBe('50%');
+  expect(formatPercent(2999, 3000)).toBe('99.9%');
+  expect(formatPercent(3000, 3000)).toBe('100%');
 });

@@ -10,7 +10,8 @@ import { APP_VERSION, TEST_MODE_OK } from '../data/build';
 import { useGame } from '../state/GameProvider';
 import { goHome } from '../ui/navigation';
 import { C } from '../ui/theme';
-const MODES = ['normal', 'review', 'starred', 'practice', 'challenge', 'quick'];
+// 오늘의 문제(challenge)는 새로 시작하지 않는다. 예전에 시작한 판은 mode=resume으로 이어 한다.
+const MODES = ['normal', 'review', 'starred', 'practice', 'quick'];
 export default function Play() {
   const {
     mode = 'normal',

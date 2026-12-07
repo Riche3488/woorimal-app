@@ -2,7 +2,7 @@
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { wordCollection } from '../core/collection';
+import { formatPercent, wordProgress } from '../core/collection';
 import { currentStreak, levelFor, localDay } from '../core/growth';
 import { TYPE_LABELS } from '../core/labels';
 import { typeAccuracy } from '../core/progress';
@@ -19,6 +19,7 @@ export default function Record() {
     save
   } = useGame();
   const rows = typeAccuracy(save.progress, pack.questions);
+  const words = wordProgress(save.progress, pack.questions, save.discoveries);
   const solved = Object.keys(save.progress.stats).length;
   return <SafeAreaView style={s.screen}>
       <View style={s.header}>
@@ -36,14 +37,14 @@ export default function Record() {
           <Item label="푼 문제" value={`${solved}`} />
         </View>
 
-        <Pressable onPress={() => router.push('/collection')} style={({
+        <Pressable onPress={() => router.push('/words')} style={({
         pressed
       }) => [s.row, pressed && {
         opacity: 0.7
       }]} accessibilityRole="button">
           <View style={s.rowTop}>
-            <Text style={s.rowLabel}>곳간 낱말</Text>
-            <Text style={s.rowValue}>외운 낱말 {wordCollection(save.progress, pack.questions).mastered.length}개  <Text style={s.practice}>보기 ›</Text></Text>
+            <Text style={s.rowLabel}>낱말 도감</Text>
+            <Text style={s.rowValue}>배운 낱말 {formatPercent(words.discovered, words.total)}  <Text style={s.practice}>보기 ›</Text></Text>
           </View>
         </Pressable>
 

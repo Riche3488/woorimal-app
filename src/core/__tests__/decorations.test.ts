@@ -48,14 +48,15 @@ test('new_conditions_unlock_from_existing_records', () => {
   const s = defaultSave();
   const save: SaveData = {
     ...s,
-    rounds: 5,
+    rounds: 30,
     streak: { ...s.streak, days: 7, lastDay: '2026-11-25' },
     totalGrains: xpForLevel(12),
     crosswords: { a: { solved: [1, 2, 3, 4, 5, 6], revealed: {}, helps: 0 }, b: { solved: [1, 2, 3, 4], revealed: {}, helps: 0 } },
-    challengeHistory: Object.fromEntries(Array.from({ length: 7 }, (_, i) => [`2026-11-0${i + 1}`, 'oxo']))
   };
   expect(evaluateUnlocks(save, '2026-11-25')).toEqual(expect.arrayContaining(['scarecrow', 'clay-jars', 'kite', 'stone-lantern', 'persimmon-tree', 'magpie', 'watermill']));
   expect(evaluateUnlocks(save, '2026-11-25')).not.toContain('golden-gourd');
+  // 까치는 오늘의 문제를 없앤 뒤 퀴즈 판 수로 얻는다.
+  expect(evaluateUnlocks({ ...save, rounds: 29 }, '2026-11-25')).not.toContain('magpie');
   // 이미 끊긴 연속 기록(저장 값만 7)으로는 연속 장식을 주지 않는다.
   expect(evaluateUnlocks(save, '2026-11-30')).not.toContain('stone-lantern');
   // 같은 낱말을 두 번 센 퍼즐 기록은 한 번만 센다.

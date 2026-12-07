@@ -27,7 +27,7 @@ export const DECORATIONS = {
   'stone-lantern': { name: '석등', condition: '7일 연속으로 풀기', rarity: 'rare', target: 7, metric: streakNow },
   'persimmon-tree': { name: '감나무', condition: '다람쥐 5레벨', rarity: 'rare', target: 5, metric: s => levelFor(s.totalGrains).level },
   'scholar-desk': { name: '서안과 벼루', condition: '낱말 50개 발견', rarity: 'rare', target: 50, metric: discovered },
-  magpie: { name: '까치', condition: '오늘의 문제 7번 풀기', rarity: 'rare', target: 7, metric: s => Object.keys(s.challengeHistory).length },
+  magpie: { name: '까치', condition: '퀴즈 30판 풀기', rarity: 'rare', target: 30, metric: s => s.rounds },
   watermill: { name: '물레방아', condition: '다람쥐 12레벨', rarity: 'epic', target: 12, metric: s => levelFor(s.totalGrains).level },
   'golden-gourd': { name: '황금 박', condition: '간격 복습을 마친 낱말 30개', rarity: 'epic', target: 30, metric: mastered },
 } satisfies Record<string, Def>;
