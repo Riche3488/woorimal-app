@@ -1,5 +1,6 @@
 // 기록: 유형별 정답률(약한 유형 먼저, 누르면 그 유형 연습), 누적 판 수, 연속 기록.
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatPercent, wordProgress } from '../core/collection';
@@ -19,7 +20,7 @@ export default function Record() {
     save
   } = useGame();
   const rows = typeAccuracy(save.progress, pack.questions);
-  const words = wordProgress(save.progress, pack.questions, save.discoveries);
+  const words = useMemo(() => wordProgress(save.progress, pack.questions, save.discoveries), [save.progress, pack.questions, save.discoveries]);
   const solved = Object.keys(save.progress.stats).length;
   return <SafeAreaView style={s.screen}>
       <View style={s.header}>

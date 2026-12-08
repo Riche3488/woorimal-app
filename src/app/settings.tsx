@@ -72,7 +72,7 @@ export default function Settings() {
           flexShrink: 1
         }}>
             <Text style={s.label}>보기로 풀기</Text>
-            <Text style={s.desc}>직접 입력하는 첫소리·뜻·속담 문제를 보기 4개 중에서 고릅니다. 오늘의 문제는 그대로예요</Text>
+            <Text style={s.desc}>직접 입력하는 첫소리·뜻·속담 문제를 보기 4개 중에서 고릅니다</Text>
           </View>
           <Switch value={save.settings.choiceMode} onValueChange={v => updateSettings({
           choiceMode: v
