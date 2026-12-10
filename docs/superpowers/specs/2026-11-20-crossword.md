@@ -4,7 +4,7 @@
 
 ## 범위
 
-- 웹 `config/content-release.json`의 `crosswordIds`(공개 허용, 현재 8판: 쉬움 2·보통 4·어려움 2)만 싣는다. 나머지 18판은 검수 상태를 확인하고 허용 목록에 넣으면 다음 빌드부터 앱에도 들어간다.
+- 웹 `config/content-release.json`의 `crosswordIds`(공개 허용)만 싣는다. 2026-12-10부터 36판(쉬움 9·보통 13·어려움 14): 옛 판을 10×10으로 다시 배치한 18판과 뜻 문제로 만든 12판을 더하고 cw-023·024를 뺐다([퍼즐 늘리기](2026-12-10-crossword-more-design.md)).
 - 힌트는 표준국어대사전 뜻풀이를 고친 것이다. 낱말별 사전 링크는 싣지 않고 설정 화면의 사전 출처 표기(CC BY-SA 2.0 KR)로 밝힌다.
 
 ## 묶음
@@ -23,6 +23,10 @@
 - 진행은 `save.crosswords[id] = { solved, revealed, helps }`.
 
 규칙은 `src/core/crossword.ts`(칸 규칙은 웹 `public/scripts/lib/crossword.mjs`와 같다), 화면은 `src/app/puzzles.tsx`(목록)·`src/app/puzzle.tsx`(한 판), 홈의 "가로세로 퍼즐" 버튼(오답노트 옆).
+
+## 조합 퍼즐
+
+`src/core/crossword-make.ts`가 기기에서 판을 엮는다(최대 9×9, 낱말 8~12개). 쉬움·보통은 뜻 문제, 어려움(2026-12-10)은 묶음에 든 어려움 판의 낱말과 힌트를 쓴다. 한 낱말의 힌트에 같은 판 다른 낱말의 답이 들어가면 함께 놓지 않는다. 어려움 버튼은 정해진 씨앗으로 실제로 한 판을 만들 수 있을 때만 보인다(`canMakeCrossword`).
 
 ## 내가 정한 것 (고칠 수 있음)
 
