@@ -20,6 +20,7 @@
 - 판 원본은 웹 저장소 `data/crosswords/*.json`, 공개 허용 목록은 웹 `config/content-release.json`의 `crosswordIds`(웹과 앱에 함께 쓰인다). 앱에서는 판을 고치지 않는다.
 - 휴대폰에서 칸이 너무 작아지지 않게 판은 **최대 10×10**.
 - 앱 묶음에 방송 문장을 넣지 않는다(`adaptKbs`). 힌트는 문제 뜻풀이(표준국어대사전 CC BY-SA 2.0 KR을 고친 것, 또는 직접 쓴 것)나 이미 직접 쓴 힌트만 쓴다.
+- 웹 배포 검사(`release-content.mjs`)는 판마다 학습 안내, 낱말마다 표준국어대사전 링크(`_source.link`)·라이선스·확인 날짜를 요구한다. 사전 링크를 못 찾은 낱말은 판에 넣지 않는다. 지금 승인 화면은 승인할 때 `learning`·`_source`를 지우고 난이도를 못 고치므로 먼저 고친다.
 - 묶음 형식(`src/core/types.ts` ↔ 웹 `scripts/lib/app-pack.mjs`)은 바꾸지 않는다. `level: 'hard'` 판은 이미 받을 수 있다.
 
 ## 방법 (검토한 것)
