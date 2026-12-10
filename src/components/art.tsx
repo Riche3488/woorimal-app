@@ -32,22 +32,31 @@ function LoopVideo({ source, poster, loop, onEnd, style }: {
   source: number; poster: number; loop: boolean; onEnd?: () => void; style?: StyleProp<ViewStyle>;
 }) {
   const [ready, setReady] = useState(false);
+  // 한 번만 도는 영상이 끝났거나 화면을 떠난 적이 있으면 영상 칸을 내리고 정지 그림만 둔다.
+  // Android는 화면을 떠나면 영상 표면을 지우고, 돌아와도 끝난 영상은 다시 그리지 않아 검은 칸만 남는다.
+  const [done, setDone] = useState(false);
   const player = useVideoPlayer(source, p => { p.loop = loop; p.muted = true; p.audioMixingMode = 'mixWithOthers'; });
   // 화면에 보일 때만 재생한다.
   useFocusEffect(useCallback(() => {
+    if (done) return;
     player.play();
-    return () => player.pause();
-  }, [player]));
+    return () => {
+      player.pause();
+      if (!loop) setDone(true);
+    };
+  }, [player, done, loop]));
   useEffect(() => {
-    if (!onEnd) return;
-    const sub = player.addListener('playToEnd', onEnd);
+    const sub = player.addListener('playToEnd', () => {
+      if (!loop) setDone(true);
+      onEnd?.();
+    });
     return () => sub.remove();
-  }, [player, onEnd]);
+  }, [player, loop, onEnd]);
   return (
     <View style={style}>
       <Image source={poster} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} />
-      <VideoView player={player} style={[s.fill, { opacity: ready ? 1 : 0 }]} contentFit="contain"
-        nativeControls={false} allowsPictureInPicture={false} onFirstFrameRender={() => setReady(true)} />
+      {!done && <VideoView player={player} style={[s.fill, { opacity: ready ? 1 : 0 }]} contentFit="contain"
+        nativeControls={false} allowsPictureInPicture={false} onFirstFrameRender={() => setReady(true)} />}
     </View>
   );
 }
