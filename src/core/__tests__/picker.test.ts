@@ -1,4 +1,4 @@
-import { emptyProgress, recordResults, typeAccuracy, reviewKeys, toggleStar } from '../progress';
+import { emptyProgress, recordResults, typeAccuracy, toggleStar } from '../progress';
 import { pickRound, pickReviewRound, pickStarredRound, pickTypeRound, EASY_FIRST_TRIES } from '../picker';
 import type { RoundResult } from '../round';
 import type { AppQuestion, QuestionType } from '../types';
@@ -67,7 +67,6 @@ describe('기록', () => {
   });
   test('묶음에서 빠진 문제는 다시 풀기에 나오지 않고, 없으면 빈 배열', () => {
     const p = recordResults(emptyProgress(), [result('broadcast:gone', false)], NOW);
-    expect(reviewKeys(p, bank())).toEqual([]);
     expect(pickReviewRound(bank(), p, { rng: seeded(), now: NOW })).toEqual([]);
   });
   test('typeAccuracy는 정답률이 낮은 유형부터', () => {

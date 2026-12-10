@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { loadSave, writeSave, finishRound, finishCard, saveCrossword, addMadeCrossword, defaultSave, toggleStarSave, MADE_KEEP, SAVE_KEY } from '../save';
-import { startRound, answer } from '../../core/round';
+import { loadSave, writeSave, finishCard, saveCrossword, addMadeCrossword, defaultSave, toggleStarSave, MADE_KEEP, SAVE_KEY } from '../save';
 import type { AppQuestion } from '../../core/types';
 import { loadSaveResult } from '../save';
 import { finishCrosswordEntry } from '../save';
@@ -205,23 +204,6 @@ test('깨진 저장은 기본값(예외 없음)', async () => {
   }));
   await expect(loadSave()).resolves.toEqual(defaultSave());
 });
-test('finishRound가 낱알·판 수·연속 기록·문제 기록을 갱신하고 저장 왕복이 같다', async () => {
-  const T0 = new Date(2026, 10, 19, 8, 0).getTime();
-  let round = startRound([q(1), q(2)], T0);
-  round = answer(round, '답1', T0);
-  round = answer(round, '틀림', T0 + 1000);
-  const next = finishRound(defaultSave(), round, new Date(T0 + 2000));
-  expect(next.totalGrains).toBe(20);
-  expect(next.rounds).toBe(1);
-  expect(next.streak).toEqual({
-    days: 1,
-    lastDay: '2026-11-19',
-    freezes: 0
-  });
-  expect(next.progress.stats['meaning:2'].needsReview).toBe(true);
-  await writeSave(next);
-  await expect(loadSave()).resolves.toEqual(next);
-});
 test('테스트 모드는 기본으로 꺼져 있고, 예전 저장을 읽어도 꺼져 있다', async () => {
   expect(defaultSave().settings.testMode).toBe(false);
   const old = {
@@ -240,58 +222,6 @@ test('테스트 모드는 기본으로 꺼져 있고, 예전 저장을 읽어도
     choiceMode: false,
     reminder: false,
     reminderHour: 19
-  });
-});
-test('finishRound가 오늘 판 수를 세고, 예전 저장에는 하루 목표·도토리 기본값을 채운다', async () => {
-  const T0 = new Date(2026, 10, 19, 8, 0).getTime();
-  const round = answer(startRound([q(1)], T0), '답1', T0);
-  const once = finishRound(defaultSave(), round, new Date(T0));
-  expect(once.daily).toEqual({
-    day: '2026-11-19',
-    rounds: 1
-  });
-  expect(finishRound(once, round, new Date(T0 + 1000)).daily.rounds).toBe(2);
-  const old = {
-    schema: 1,
-    totalGrains: 10,
-    rounds: 1,
-    streak: {
-      days: 2,
-      lastDay: '2026-11-18'
-    },
-    progress: {
-      stats: {},
-      triesByType: {}
-    },
-    settings: {}
-  };
-  await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(old));
-  const loaded = await loadSave();
-  expect(loaded.daily).toEqual({
-    day: null,
-    rounds: 0
-  });
-  expect(loaded.streak).toEqual({
-    days: 2,
-    lastDay: '2026-11-18',
-    freezes: 0
-  });
-});
-test('오늘의 문제를 끝내면 그날 칸 기록을 남기고, 일반 판은 건드리지 않는다', async () => {
-  const T0 = new Date(2026, 10, 19, 8, 0).getTime();
-  let round = startRound([q(1), q(2)], T0, 5);
-  round = answer(round, '답1', T0);
-  round = answer(round, '틀림', T0 + 1000);
-  const after = finishRound(defaultSave(), round, new Date(T0), 'challenge');
-  expect(after.challenge).toEqual({
-    day: '2026-11-19',
-    marks: 'ox'
-  });
-  expect(after.totalGrains).toBe(20);
-  expect(finishRound(after, round, new Date(T0 + 5000)).challenge).toEqual(after.challenge);
-  expect(defaultSave().challenge).toEqual({
-    day: null,
-    marks: ''
   });
 });
 test('예전 저장(needsReview만)은 읽을 때 노트 형식으로 채운다', async () => {
@@ -320,15 +250,6 @@ test('예전 저장(needsReview만)은 읽을 때 노트 형식으로 채운다'
     dueDay: '2026-11-20',
     wrong: 1,
     needsReview: true
-  });
-});
-test('⭐는 판 결과 저장 뒤에도 남는다', () => {
-  const T0 = new Date(2026, 10, 19, 8, 0).getTime();
-  const round = answer(startRound([q(2)], T0), '틀림', T0 + 1000);
-  const next = finishRound(toggleStarSave(defaultSave(), 'meaning:2'), round, new Date(T0 + 2000));
-  expect(next.progress.stats['meaning:2']).toMatchObject({
-    starred: true,
-    box: 1
   });
 });
 test('깨진 문제 기록 하나 때문에 저장 전체를 잃지 않는다', async () => {
@@ -590,4 +511,19 @@ test('만든 판·초성 기록을 읽고, 깨진 판은 버린다. 예전 저�
   delete old.madeCrosswords;
   await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(old));
   expect((await loadSave()).madeCrosswords).toEqual([]);
+});
+
+test('예전 저장에는 하루 목표·연속 기록 얼림 기본값을 채운다', async () => {
+  const old = {
+    schema: 1,
+    totalGrains: 10,
+    rounds: 1,
+    streak: { days: 2, lastDay: '2026-11-18' },
+    progress: { stats: {}, triesByType: {} },
+    settings: {}
+  };
+  await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(old));
+  const loaded = await loadSave();
+  expect(loaded.daily).toEqual({ day: null, rounds: 0 });
+  expect(loaded.streak).toEqual({ days: 2, lastDay: '2026-11-18', freezes: 0 });
 });

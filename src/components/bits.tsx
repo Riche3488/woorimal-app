@@ -111,9 +111,6 @@ export function Barn({ level, size = 1, showName = true }: { level: number; size
 export function GrainIcon({ size = 18 }: { size?: number }) {
   return <Image source={ART.grain} style={{ width: size, height: size }} contentFit="contain" accessible={false} />;
 }
-export function AcornIcon({ size = 18 }: { size?: number }) {
-  return <Image source={ART.acorn} style={{ width: size, height: size }} contentFit="contain" accessible={false} />;
-}
 
 const s = StyleSheet.create({
   row: { flexDirection: 'row', gap: 4 },

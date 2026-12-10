@@ -4,7 +4,7 @@
 
 원본(PNG·원본 MP4)은 `assets/art/src/`에 두고 git에 넣지 않는다(`.gitignore`). 앱에는 줄인 파일만 들어간다. 앱은 실행 중에 Higgsfield를 부르지 않는다.
 
-2026-12-03: 홈은 장식 자유 배치와 다람쥐 터치 반응을 위해 기존 배경·곳간·다람쥐 그림을 별도 레이어로 조합한다. `bg-hills.webp`는 기존 B1 PNG를 720px 너비 WebP로 최적화한 파일이며 추가 생성 크레딧은 0이다. 기존 홈 영상(`hero-1/2/3.mp4`·`.webp`)은 파일만 보관하고 앱 묶음에서는 뺐다(`assets/art/index.ts`에서 require하지 않음). 결과 레벨업 영상은 계속 사용한다.
+2026-12-03: 홈은 장식 자유 배치와 다람쥐 터치 반응을 위해 기존 배경·곳간·다람쥐 그림을 별도 레이어로 조합한다. `bg-hills.webp`는 기존 B1 PNG를 720px 너비 WebP로 최적화한 파일이며 추가 생성 크레딧은 0이다. 기존 홈 영상(`hero-1/2/3.mp4`·`.webp`)은 앱 묶음에서 뺐고, 2026-12-10에 파일도 지웠다(Git 이력에 남음). 결과 레벨업 영상은 계속 사용한다.
 
 ## 만든 순서
 
@@ -20,9 +20,9 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | A1 squirrel-idle | 홈 합성·게임·기록 | 기준 캐릭터 | 1:1 1k → 투명 480px | Nano Banana Pro | 2 | `assets/art/squirrel-idle.webp` (19KB) |
 | S1 곳간 시트 → barn-1·2·3 | 홈 합성·결과 | 초가(Lv1~4)·기와(Lv5~11)·큰 곳간(Lv12+) | 21:9 2k → 투명 480px ×3 | Nano Banana Pro | 2 | `barn-1/2/3.webp` (17·19·27KB) |
-| S2 소품 시트 → squirrel-cheer·think, acorn, grain | 결과·빈 화면·칩·파티클 | 환호·생각하는 다람쥐, 도토리, 낱알 | 1:1 2k 2×2 → 투명 480/128px | Nano Banana Pro | 2 | `squirrel-cheer.webp`(17KB) `squirrel-think.webp`(18KB) `acorn.webp`(4KB) `grain.webp`(6KB) |
+| S2 소품 시트 → squirrel-cheer·think, acorn, grain | 결과·빈 화면·칩·파티클 | 환호·생각하는 다람쥐, 도토리, 낱알 | 1:1 2k 2×2 → 투명 480/128px | Nano Banana Pro | 2 | `squirrel-cheer.webp`(17KB) `squirrel-think.webp`(18KB) `acorn.webp`(4KB, 2026-12-10 미사용으로 삭제) `grain.webp`(6KB) |
 | B1 bg-hills | 홈 영상 합성 재료 | 한지 하늘·클레이 언덕 | 9:16 2k | Nano Banana Pro | 2 | (앱에 직접 넣지 않음) |
-| V1~V3 hero-1·2·3 | 홈 디오라마 | 곳간 단계별 반복 영상 | 1:1 5s 960 → 720px | Kling 3.0 std, 소리 없음 | 7.5×3 + 다시 만든 2편 15 | `hero-1/2/3.mp4` (71·71·77KB) + 정지 그림 `hero-1/2/3.webp` |
+| V1~V3 hero-1·2·3 | 홈 디오라마 | 곳간 단계별 반복 영상 | 1:1 5s 960 → 720px | Kling 3.0 std, 소리 없음 | 7.5×3 + 다시 만든 2편 15 | `hero-1/2/3.mp4` (71·71·77KB) + 정지 그림 `hero-1/2/3.webp` — 2026-12-10 삭제 |
 | V4 levelup | 결과(레벨업) | 환호하며 낱알이 흩날림 | 1:1 5s 960 → 720px | Kling 3.0 std, 소리 없음 | 7.5 | `levelup.mp4` (235KB) + `levelup.webp` |
 | I1 icon-art | 앱 아이콘·favicon | 손 흔드는 다람쥐 상반신 | 1:1 2k | Nano Banana Pro | 2 | `assets/images/android-icon-*.png`, `icon.png`, `favicon.png` |
 | D1~D3 deco-leaf-flag·word-sign·acorn-basket | 홈 디오라마·곳간 낱말 | 곳간 장식(나뭇잎 깃발·낱말 팻말·도토리 바구니). 이전엔 코드로 그린 네모+글자 | 1:1 1k → Higgsfield 배경 제거 → 투명 320px | GPT Image 2.6 (A1·barn-2 참조) | 0.75×3 + 배경 제거 | `deco-*.webp` (16·14·25KB) |
@@ -49,7 +49,7 @@ V2·V3은 처음 판에서 곳간 벽이 비어 보였다(위 3번의 배경 제
 
 ## 대체 그림·실패 대응
 
-- 영상: 첫 프레임을 그리기 전, 그리고 '애니메이션 제거' 설정에서는 영상 첫 프레임을 뽑은 정지 그림(`hero-N.webp`, `levelup.webp`)을 보인다. 영상이 재생되지 않아도 같은 장면이 보인다.
+- 영상: 첫 프레임을 그리기 전, 그리고 '애니메이션 제거' 설정에서는 영상 첫 프레임을 뽑은 정지 그림(`levelup.webp`)을 보인다. 영상이 재생되지 않아도 같은 장면이 보인다.
 - 글꼴: 불러오기에 실패하면 시스템 글꼴로 연다(`_layout.tsx`).
 - 자산을 다시 만들 때: 같은 프롬프트에 A1 참조를 넣는다. 배경 제거는 `rembg` 후 구멍 메우기, 합성은 바닥선(GROUND)을 맞춘다.
 

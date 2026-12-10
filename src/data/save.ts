@@ -1,13 +1,13 @@
 // 기기 안 저장(계정 없음). 나중에 계정 동기화를 붙일 때도 문제 key 기준 기록을 그대로 올린다.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { bumpStreak, localDay, type Streak } from '../core/growth';
-import { marksFor, type ChallengeRecord } from '../core/challenge';
+import type { ChallengeRecord } from '../core/challenge';
 import { earnChance, spendChance, type ChanceState, type CrosswordProgress } from '../core/crossword';
-import { bumpDaily, type Daily } from '../core/goals';
+import type { Daily } from '../core/goals';
 import { validCrossword } from '../core/pack';
 import type { AppCrossword } from '../core/types';
 import { emptyProgress, normalizeStat, recordResults, toggleStar, type Progress } from '../core/progress';
-import type { Round, RoundResult } from '../core/round';
+import type { RoundResult } from '../core/round';
 import { parseSession, type SessionSnapshot } from '../core/session';
 import type { SessionOutcome } from '../core/session-commit';
 import { applyActivity, type ActivityState, type Discovery, type LearningActivity } from '../core/activity';
@@ -471,24 +471,9 @@ export function writeSave(d: SaveData): Promise<void> {
   return createSaveWriter()(d);
 }
 export type { RoundMode } from '../core/session';
-import type { RoundMode } from '../core/session';
 export function toggleStarSave(d: SaveData, key: string): SaveData {
   return {
     ...d,
     progress: toggleStar(d.progress, key)
-  };
-}
-export function finishRound(d: SaveData, round: Round, now: Date, mode: RoundMode = 'normal'): SaveData {
-  return {
-    ...d,
-    challenge: mode === 'challenge' ? {
-      day: localDay(now),
-      marks: marksFor(round.results)
-    } : d.challenge,
-    totalGrains: d.totalGrains + round.grains,
-    rounds: d.rounds + 1,
-    progress: recordResults(d.progress, round.results, now.getTime()),
-    streak: bumpStreak(d.streak, localDay(now)),
-    daily: bumpDaily(d.daily, localDay(now))
   };
 }

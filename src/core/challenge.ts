@@ -8,7 +8,6 @@ export const CHALLENGE_SIZE = 5;
 export const CHALLENGE_EPOCH = '2026-11-19';
 export const SHARE_URL = 'https://woorimal-contest.co.kr';
 
-export type Mark = 'o' | 'x' | 't';
 export type ChallengeRecord = { day: string | null; marks: string };
 
 // 문자열 해시(FNV-1a)와 mulberry32: 기기·엔진과 관계없이 같은 수열.

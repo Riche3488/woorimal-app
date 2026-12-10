@@ -9,7 +9,6 @@ export const ART = {
   },
   barn: [require('./barn-1.webp'), require('./barn-2.webp'), require('./barn-3.webp')],
   levelUp: require('./levelup.webp'),
-  acorn: require('./acorn.webp'),
   grain: require('./grain.webp'),
   decoration: {
     'leaf-flag': require('./deco-leaf-flag.webp'),

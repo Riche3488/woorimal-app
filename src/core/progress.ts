@@ -199,9 +199,6 @@ export function newlyMastered(before: Progress, after: Progress): number {
 }
 
 // 오답노트 key(복습 날 빠른 순).
-export function reviewKeys(p: Progress, questions: AppQuestion[], today = localDay(new Date())): string[] {
-  return notebook(p, questions, 'review', today).map(q => q.key);
-}
 export function recordRecentAttempt(p: Progress, q: Pick<AppQuestion, 'key' | 'type' | 'kind'>, r: RoundResult, assisted = false): Progress {
   if (assisted || r.timedOut || r.gaveUp || !Number.isFinite(r.elapsedMs) || r.elapsedMs < 0) return p;
   const id = `${q.type}:${q.kind}`,

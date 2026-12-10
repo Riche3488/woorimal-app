@@ -15,7 +15,6 @@ import { QuizFeedback } from './QuizFeedback';
 import { spacingGaps } from '../core/grading';
 import { spacingFeedback } from '../core/spacing-feedback';
 import { recordExperienceEvent } from '../data/experience-events';
-export const FEEDBACK_MS = 3000;
 type Props = {
   questions: AppQuestion[];
   onFinish(round: Round): void | Promise<void>;
