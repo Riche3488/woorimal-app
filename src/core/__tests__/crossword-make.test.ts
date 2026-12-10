@@ -1,6 +1,6 @@
 import { seededRng } from '../challenge';
 import { buildGrid, entryCells } from '../crossword';
-import { makeCrossword, MAKE_SIZE, puzzlePool } from '../crossword-make';
+import { canMakeCrossword, makeCrossword, MAKE_SIZE, puzzlePool } from '../crossword-make';
 import { validCrossword } from '../pack';
 import type { AppCrossword, AppQuestion } from '../types';
 
@@ -86,4 +86,42 @@ test('makeCrossword: 같은 씨앗이면 같은 판, 피할 낱말은 되도록 
 
 test('makeCrossword: 낱말이 모자라면 null', () => {
   expect(makeCrossword(questions.slice(0, 3), { level: 'easy', id: 'z', num: 1, rng: seededRng('z') })).toBeNull();
+});
+
+const hardBoards = (pack.crosswords as AppCrossword[]).filter(b => b.level === 'hard');
+
+test('puzzlePool hard: 묶음 어려움 판의 낱말·힌트만, 2~5글자, 같은 낱말은 하나', () => {
+  const dup = { ...hardBoards[0], id: 'cw-dup' }; // 같은 낱말이 두 판에
+  const pool = puzzlePool(questions, 'hard', [...hardBoards, dup]);
+  const answers = pool.map(w => w.answer);
+  expect(pool.length).toBeGreaterThan(0);
+  expect(new Set(answers).size).toBe(answers.length);
+  expect(pool.every(w => /^[가-힣]{2,5}$/.test(w.answer) && !w.clue.includes(w.answer))).toBe(true);
+  const e = hardBoards[0].entries.find(x => /^[가-힣]{2,5}$/.test(x.answer))!;
+  expect(pool).toContainEqual({ key: `${hardBoards[0].id}:${e.answer}`, answer: e.answer, clue: e.clue });
+  expect(puzzlePool(questions, 'hard', (pack.crosswords as AppCrossword[]).filter(b => b.level !== 'hard'))).toEqual([]);
+  expect(puzzlePool(questions, 'hard')).toEqual([]);
+});
+
+test('canMakeCrossword: 어려움 풀이 8개 미만이면 false', () => {
+  expect(canMakeCrossword(questions, 'hard', hardBoards)).toBe(true);
+  expect(canMakeCrossword(questions, 'hard', [])).toBe(false);
+  const tiny = { ...hardBoards[0], entries: hardBoards[0].entries.slice(0, 7) };
+  expect(canMakeCrossword(questions, 'hard', [tiny])).toBe(false);
+  expect(canMakeCrossword(questions, 'normal')).toBe(true);
+});
+
+test('makeCrossword hard: 어려움 판 낱말로 9×9 안에 이어진 판, level hard', () => {
+  const pool = new Set(hardBoards.flatMap(b => b.entries.map(e => e.answer)));
+  for (let n = 1; n <= 5; n++) {
+    const b = makeCrossword(questions, { level: 'hard', id: `made-${n}`, num: n, rng: seededRng(`hard:${n}`), crosswords: hardBoards })!;
+    expect(b).not.toBeNull();
+    expect(b.level).toBe('hard');
+    expect(b.entries.length).toBeGreaterThanOrEqual(8);
+    expect(b.entries.every(e => pool.has(e.answer))).toBe(true);
+    expect(b.rows).toBeLessThanOrEqual(MAKE_SIZE);
+    expect(b.cols).toBeLessThanOrEqual(MAKE_SIZE);
+    expect(validCrossword(b)).toBe(true);
+    noStrayWords(b); connected(b);
+  }
 });

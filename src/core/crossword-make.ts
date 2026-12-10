@@ -1,4 +1,5 @@
 // 조합 퍼즐: 묶음의 뜻 문제(뜻풀이 → 낱말)를 엮어 가로세로 판을 새로 만든다.
+// 어려움은 묶음에 든 어려움 주제 판(사람이 고른 어려운 낱말)의 낱말과 힌트를 쓴다.
 // 문제 내용은 바꾸지 않고 낱말과 뜻풀이만 가져온다. 만든 판은 저장 데이터에 통째로 남겨, 묶음이 바뀌어도 진행이 깨지지 않게 한다.
 import type { AppCrossword, AppQuestion, CrosswordEntry } from './types';
 
@@ -7,15 +8,27 @@ const TARGET = 12; // 이만큼 낱말을 놓으면 멈춘다
 const MIN_WORDS = 8; // 이보다 적게 놓이면 판을 만들지 못한 것으로 본다
 const ATTEMPTS = 6;
 
-export type MadeLevel = 'easy' | 'normal';
+export type MadeLevel = 'easy' | 'normal' | 'hard';
 export type PoolWord = { key: string; answer: string; clue: string };
 type Dir = 'across' | 'down';
 type Cell = { ch: string; across?: true; down?: true };
 
-// 쓸 수 있는 낱말: 뜻 문제 중 한글 2~5글자, 뜻풀이에 답이 드러나지 않는 것. 쉬움은 easy 문제, 보통은 나머지.
-export function puzzlePool(questions: AppQuestion[], level: MadeLevel): PoolWord[] {
+// 쓸 수 있는 낱말: 한글 2~5글자, 힌트에 답이 드러나지 않는 것. 쉬움은 easy 뜻 문제, 보통은 나머지 뜻 문제,
+// 어려움은 묶음의 어려움 판 낱말(키는 판id:낱말).
+export function puzzlePool(questions: AppQuestion[], level: MadeLevel, crosswords: AppCrossword[] = []): PoolWord[] {
   const seen = new Set<string>();
   const out: PoolWord[] = [];
+  if (level === 'hard') {
+    for (const b of crosswords) {
+      if (b.level !== 'hard') continue;
+      for (const e of b.entries) {
+        if (!/^[가-힣]{2,5}$/.test(e.answer) || e.clue.includes(e.answer) || seen.has(e.answer)) continue;
+        seen.add(e.answer);
+        out.push({ key: `${b.id}:${e.answer}`, answer: e.answer, clue: e.clue });
+      }
+    }
+    return out;
+  }
   for (const q of questions) {
     if (q.type !== 'meaning' || !/^[가-힣]{2,5}$/.test(q.answer) || q.prompt.includes(q.answer)) continue;
     if ((level === 'easy') !== q.easy || seen.has(q.answer)) continue;
@@ -34,13 +47,18 @@ function shuffle<T>(list: T[], rng: () => number): T[] {
   return out;
 }
 
-type Opts = { level: MadeLevel; id: string; num: number; rng: () => number; avoid?: Set<string> };
+// 이 단계로 판을 만들 만큼 낱말이 있는가(어려움은 묶음에 어려움 판이 있어야 한다).
+export function canMakeCrossword(questions: AppQuestion[], level: MadeLevel, crosswords: AppCrossword[] = []): boolean {
+  return puzzlePool(questions, level, crosswords).length >= MIN_WORDS;
+}
+
+type Opts = { level: MadeLevel; id: string; num: number; rng: () => number; avoid?: Set<string>; crosswords?: AppCrossword[] };
 
 // 첫 낱말을 가로로 놓고, 놓인 글자와 엇갈리게 낱말을 하나씩 더한다.
 // 새 칸은 옆(낱말과 수직 방향)이 비어 있어야 하고, 낱말 앞뒤 칸도 비어 있어야 한다: 판에 엉뚱한 낱말이 생기지 않는다.
 // 첫 낱말에 따라 막힐 수 있으므로 첫 낱말을 바꿔 몇 번 다시 해 보고 가장 많이 놓인 판을 쓴다.
-export function makeCrossword(questions: AppQuestion[], { level, id, num, rng, avoid = new Set() }: Opts): AppCrossword | null {
-  const pool = puzzlePool(questions, level);
+export function makeCrossword(questions: AppQuestion[], { level, id, num, rng, avoid = new Set(), crosswords = [] }: Opts): AppCrossword | null {
+  const pool = puzzlePool(questions, level, crosswords);
   let best: AppCrossword | null = null;
   for (let tries = 0; tries < ATTEMPTS && (best?.entries.length ?? 0) < TARGET; tries++) {
     const b = attempt(pool, { level, id, num, rng, avoid });
