@@ -373,6 +373,22 @@ describe('조합 퍼즐', () => {
       }
     });
   });
+  test('어려움 새 판: 묶음에 어려움 판이 있으면 보이고 누르면 hard로 만든다', async () => {
+    const realPack = require('../../../assets/pack.json');
+    const hard = (realPack.crosswords as AppCrossword[]).filter(b => b.level === 'hard');
+    const makePuzzle = jest.fn(async () => 'made-2');
+    await show(<Puzzles />, game({}, jest.fn(), {
+      makePuzzle,
+      pack: { questions: [], crosswords: hard } as unknown as AppPack
+    }));
+    await fireEvent.press(screen.getByText('어려움 새 판'));
+    expect(makePuzzle).toHaveBeenCalledWith('hard');
+  });
+  test('어려움 판이 없는 묶음이면 어려움 새 판을 감춘다', async () => {
+    await show(<Puzzles />, game({}));
+    expect(screen.queryByText('어려움 새 판')).toBeNull();
+    expect(screen.getByText('쉬움 새 판')).toBeTruthy();
+  });
   test('못 만들면 알린다', async () => {
     await show(<Puzzles />, game({}, jest.fn(), {
       makePuzzle: jest.fn(async () => null)

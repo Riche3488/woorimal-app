@@ -457,7 +457,8 @@ export function GameProvider({
       id: `made-${num}`,
       num,
       rng: Math.random,
-      avoid
+      avoid,
+      crosswords: pack.crosswords
     });
     if (!board) return null;
     try {
