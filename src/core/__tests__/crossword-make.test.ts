@@ -125,3 +125,25 @@ test('makeCrossword hard: 어려움 판 낱말로 9×9 안에 이어진 판, lev
     noStrayWords(b); connected(b);
   }
 });
+
+test('makeCrossword: 한 낱말의 힌트에 같은 판 다른 낱말의 답이 들어가지 않는다(답이 드러나지 않게)', () => {
+  // 어려움 판에는 고름 힌트에 저고리가 들어 있는 짝처럼 서로를 가리키는 힌트가 있다.
+  // 한 번 만든 판의 첫 낱말 A를 다른 모든 힌트가 가리키게 바꿔 같은 씨앗으로 다시 만들면, 막지 않을 때 반드시 드러난다.
+  for (let n = 1; n <= 5; n++) {
+    const first = makeCrossword(questions, { level: 'hard', id: 'made-1', num: 1, rng: seededRng(`leak:${n}`), crosswords: hardBoards })!;
+    const a = first.entries[0].answer;
+    const leaky = hardBoards.map(b => ({ ...b, entries: b.entries.map(e => e.answer === a ? e : { ...e, clue: `${a}와 함께 쓰는 ${e.clue}` }) }));
+    const b = makeCrossword(questions, { level: 'hard', id: 'made-1', num: 1, rng: seededRng(`leak:${n}`), crosswords: leaky });
+    expect(b).not.toBeNull();
+    for (const e of b!.entries) for (const o of b!.entries) {
+      if (e !== o) expect(e.clue.includes(o.answer)).toBe(false);
+    }
+  }
+});
+
+test('canMakeCrossword: 낱말이 8개 넘어도 서로 엇갈리지 않아 판을 못 만들면 false', () => {
+  const words = ['가나', '다라', '마바', '사아', '자차', '카타', '파하', '거너', '더러', '머버', '서어', '저처'];
+  const board: AppCrossword = { ...hardBoards[0], id: 'cw-x', entries: words.map((w, i) => ({ num: i + 1, dir: 'across' as const, row: i, col: 0, answer: w, clue: `${i}번 힌트` })) };
+  expect(puzzlePool(questions, 'hard', [board]).length).toBe(12);
+  expect(canMakeCrossword(questions, 'hard', [board])).toBe(false);
+});

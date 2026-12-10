@@ -1,6 +1,7 @@
 // 조합 퍼즐: 묶음의 뜻 문제(뜻풀이 → 낱말)를 엮어 가로세로 판을 새로 만든다.
 // 어려움은 묶음에 든 어려움 주제 판(사람이 고른 어려운 낱말)의 낱말과 힌트를 쓴다.
 // 문제 내용은 바꾸지 않고 낱말과 뜻풀이만 가져온다. 만든 판은 저장 데이터에 통째로 남겨, 묶음이 바뀌어도 진행이 깨지지 않게 한다.
+import { seededRng } from './challenge';
 import type { AppCrossword, AppQuestion, CrosswordEntry } from './types';
 
 export const MAKE_SIZE = 9; // 판 크기 한도(가로·세로 칸 수). 휴대폰 화면에 칸이 너무 작아지지 않게.
@@ -47,9 +48,11 @@ function shuffle<T>(list: T[], rng: () => number): T[] {
   return out;
 }
 
-// 이 단계로 판을 만들 만큼 낱말이 있는가(어려움은 묶음에 어려움 판이 있어야 한다).
+// 이 단계로 판을 만들 수 있는가(어려움은 묶음에 어려움 판이 있어야 한다).
+// 낱말 수만 세면 서로 엇갈리지 않는 풀에서도 버튼이 보이므로, 정해진 씨앗으로 실제로 한 판 만들어 본다.
 export function canMakeCrossword(questions: AppQuestion[], level: MadeLevel, crosswords: AppCrossword[] = []): boolean {
-  return puzzlePool(questions, level, crosswords).length >= MIN_WORDS;
+  if (puzzlePool(questions, level, crosswords).length < MIN_WORDS) return false;
+  return makeCrossword(questions, { level, id: 'probe', num: 0, rng: seededRng('can-make'), crosswords }) !== null;
 }
 
 type Opts = { level: MadeLevel; id: string; num: number; rng: () => number; avoid?: Set<string>; crosswords?: AppCrossword[] };
@@ -127,7 +130,8 @@ function attempt(pool: PoolWord[], { level, id, num, rng, avoid = new Set() }: O
       const dir: Dir = cell.across ? 'down' : 'across';
       const [r, c] = k.split(',').map(Number);
       for (const w of bySyllable.get(cell.ch) ?? []) {
-        if (used.has(w.answer)) continue;
+        // 힌트끼리 답을 알려 주면 안 된다(예: 고름 힌트에 '저고리'). 놓인 낱말과 서로의 힌트에 답이 있으면 건너뛴다.
+        if (used.has(w.answer) || placed.some(p => w.clue.includes(p.answer) || p.clue.includes(w.answer))) continue;
         Array.from(w.answer).forEach((ch, i) => {
           if (ch !== cell.ch) return;
           const row = dir === 'down' ? r - i : r;
