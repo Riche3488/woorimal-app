@@ -1,5 +1,5 @@
 // 하루 목표와 결과 화면의 "다음 목표" 안내. 목표를 채우면 마무리 인사를 하고 더 권하지 않는다.
-import { barnFor, levelFor } from './growth';
+import { barnFor, freezesUsed, levelFor, type Streak } from './growth';
 import { dailyProgress } from './activity';
 import { notebookCounts } from './progress';
 import type { SaveData } from '../data/save';
@@ -34,6 +34,12 @@ export type NudgeInput = {
   goalComplete?: boolean;
   includeGoal?:boolean;
 };
+// 판 전 연속 기록(before)과 지금(after)을 견주어 이번 판에서 쓴 도토리·새로 모은 도토리를 센다.
+export function streakNudge(before: Streak | undefined, after: Streak, today: string): { freezesUsed: number; freezeEarned: boolean } {
+  if (!before) return { freezesUsed: 0, freezeEarned: false };
+  const used = freezesUsed(before, today);
+  return { freezesUsed: used, freezeEarned: (after.freezes ?? 0) > (before.freezes ?? 0) - used };
+}
 export function resultNudges(i: NudgeInput): string[] {
   const out: string[] = [];
   if (i.mastered && i.mastered > 0) out.push(`📒 ${i.mastered}문제를 외웠어요`);

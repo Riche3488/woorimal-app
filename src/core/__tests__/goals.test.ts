@@ -54,3 +54,11 @@ describe('외운 문제 안내', () => {
     expect(resultNudges(base).some(t => t.includes('외웠어요'))).toBe(false);
   });
 });
+
+test('streakNudge: 판 전 연속 기록과 견주어 쓴 도토리·새로 모은 도토리를 센다', () => {
+  const { streakNudge } = require('../goals');
+  expect(streakNudge({ days: 5, lastDay: '2026-11-20', freezes: 1 }, { days: 6, lastDay: '2026-11-22', freezes: 0 }, '2026-11-22')).toEqual({ freezesUsed: 1, freezeEarned: false });
+  expect(streakNudge({ days: 6, lastDay: '2026-11-21', freezes: 0 }, { days: 7, lastDay: '2026-11-22', freezes: 1 }, '2026-11-22')).toEqual({ freezesUsed: 0, freezeEarned: true });
+  expect(streakNudge({ days: 7, lastDay: '2026-11-22', freezes: 1 }, { days: 7, lastDay: '2026-11-22', freezes: 1 }, '2026-11-22')).toEqual({ freezesUsed: 0, freezeEarned: false });
+  expect(streakNudge(undefined, { days: 7, lastDay: '2026-11-22', freezes: 1 }, '2026-11-22')).toEqual({ freezesUsed: 0, freezeEarned: false });
+});

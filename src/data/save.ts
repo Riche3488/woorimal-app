@@ -13,7 +13,7 @@ import type { SessionOutcome } from '../core/session-commit';
 import { applyActivity, type ActivityState, type Discovery, type LearningActivity } from '../core/activity';
 import { creditReward, type RewardLedger } from '../core/rewards';
 import { normalizeAnswer } from '../core/grading';
-import { emptyCrossword, isComplete } from '../core/crossword';
+import { boardProgress, boardSig, emptyCrossword, isComplete } from '../core/crossword';
 import { readLearningState } from './save-activity';
 import { normalizeRecentAttempts } from '../core/progress';
 import type { DecorationState } from '../core/decorations';
@@ -139,7 +139,8 @@ export const MADE_KEEP = 20; // 조합 퍼즐은 이만큼만 남긴다
 // 만든 판을 맨 앞에 넣는다. 넘치면 오래된 판부터 지우고 그 진행도 지운다.
 export function addMadeCrossword(d: SaveData, board: AppCrossword): SaveData {
   const kept = [board, ...d.madeCrosswords.filter(b => b.id !== board.id)];
-  const dropped = new Set(kept.slice(MADE_KEEP).map(b => b.id));
+  // 넘친 판과, 같은 id로 바뀐 새 판의 진행을 지운다(새 판은 처음부터).
+  const dropped = new Set([board.id, ...kept.slice(MADE_KEEP).map(b => b.id)]);
   const crosswords = Object.fromEntries(Object.entries(d.crosswords).filter(([id]) => !dropped.has(id)));
   const retired = Object.entries(d.crosswords).filter(([id]) => dropped.has(id)).reduce((n, [, c]) => n + new Set(c.solved).size, 0);
   return {
@@ -165,6 +166,7 @@ function readCrosswords(raw: unknown): Record<string, CrosswordProgress> {
       helps: Number.isFinite(v.helps) ? v.helps : 0
     };
     if (Array.isArray(v.chosung)) out[id].chosung = v.chosung.filter(Number.isInteger);
+    if (typeof v.sig === 'string') out[id].sig = v.sig;
   }
   return out;
 }
@@ -208,9 +210,16 @@ export function finishCard(d: SaveData, result: RoundResult, now: Date, word?: s
   };
 }
 export function finishCrosswordEntry(d: SaveData, board: AppCrossword, proposal: CrosswordProgress, index: number | null, now: Date): SaveData {
-  const old = d.crosswords[board.id] ?? emptyCrossword();
+  const stored = d.crosswords[board.id];
+  const old = boardProgress(stored, board);
+  // 낱말이 바뀐 판의 예전 진행은 버리되, 그때 푼 낱말 수는 꾸미기 몫으로 남긴다.
+  if (stored && old !== stored) d = {
+    ...d,
+    puzzleWordsRetired: (d.puzzleWordsRetired ?? 0) + new Set(stored.solved).size
+  };
   const progress = {
     ...proposal,
+    sig: boardSig(board),
     solved: [...new Set([...old.solved, ...proposal.solved])],
     chosung: [...new Set([...(old.chosung ?? []), ...(proposal.chosung ?? [])])],
     helps: Math.max(old.helps, proposal.helps),

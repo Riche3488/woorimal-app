@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CROSSWORD_LEVELS as LEVEL_LABELS, emptyCrossword, isComplete } from '../core/crossword';
+import { boardProgress, CROSSWORD_LEVELS as LEVEL_LABELS, isComplete } from '../core/crossword';
 import { canMakeCrossword, type MadeLevel } from '../core/crossword-make';
 import type { AppCrossword } from '../core/types';
 import { useGame } from '../state/GameProvider';
@@ -33,7 +33,7 @@ export default function Puzzles() {
     }
   };
   const row = (b: AppCrossword) => {
-    const p = save.crosswords[b.id] ?? emptyCrossword();
+    const p = boardProgress(save.crosswords[b.id], b);
     const done = isComplete(b, p);
     return (
       <Pressable key={b.id} onPress={() => open(b.id)}

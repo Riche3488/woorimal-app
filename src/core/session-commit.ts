@@ -1,6 +1,6 @@
 import { marksFor } from './challenge';
 import { bumpDaily } from './goals';
-import { bumpStreak, localDay } from './growth';
+import { bumpStreak, localDay, type Streak } from './growth';
 import { newlyMastered, recordResults, recordRecentAttempt } from './progress';
 import type { SaveData } from '../data/save';
 import type { SessionSnapshot } from './session';
@@ -13,6 +13,7 @@ export type SessionOutcome = {
   beforeGrains: number;
   afterGrains: number;
   mastered: number;
+  streakBefore?: Streak; // 판 전 연속 기록: 결과 화면의 도토리 안내용
 };
 export function checkpointSession(save: SaveData, session: SessionSnapshot): SaveData {
   const old = save.activeSession;
@@ -60,6 +61,7 @@ export function checkpointSession(save: SaveData, session: SessionSnapshot): Sav
       grains: results.reduce((sum, r) => sum + r.grains, 0)
     },
     recordedCount: results.length,
+    streakBefore: old.streakBefore ?? save.streak,
     masteredCount: (old.masteredCount ?? 0) + newlyMastered(save.progress, next.progress)
   };
   return {
@@ -100,7 +102,8 @@ export function commitSession(save: SaveData, sessionId: string, completedAt: nu
       completedAt,
       beforeGrains: save.totalGrains,
       afterGrains,
-      mastered: session.masteredCount ?? 0
+      mastered: session.masteredCount ?? 0,
+      streakBefore: session.streakBefore ?? save.streak
     }
   };
 }

@@ -7,7 +7,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Shake } from '../components/art';
-import { boardChosung, boardLetters, buildGrid, cellKey, CHANCE_BONUS_MAX, chanceCount, CROSSWORD_LEVELS as LEVEL_LABELS, emptyCrossword, entryCells, entryPattern, isComplete, showChosung, solveEntry } from '../core/crossword';
+import { boardChosung, boardProgress, boardLetters, buildGrid, cellKey, CHANCE_BONUS_MAX, chanceCount, CROSSWORD_LEVELS as LEVEL_LABELS, emptyCrossword, entryCells, entryPattern, isComplete, showChosung, solveEntry } from '../core/crossword';
 import { localDay } from '../core/growth';
 import { normalizeAnswer } from '../core/grading';
 import { useGame } from '../state/GameProvider';
@@ -29,7 +29,7 @@ export default function Puzzle() {
     width
   } = useWindowDimensions();
   const grid = useMemo(() => board ? buildGrid(board) : null, [board]);
-  const progress = board && save.crosswords[board.id] || emptyCrossword();
+  const progress = board ? boardProgress(save.crosswords[board.id], board) : emptyCrossword();
   const firstOpen = board ? board.entries.findIndex((_, i) => !progress.solved.includes(i)) : -1;
   const [selected, setSelected] = useState(Math.max(0, firstOpen));
   const [text, setText] = useState('');

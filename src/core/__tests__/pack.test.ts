@@ -186,6 +186,14 @@ describe('parsePack: 가로세로 퍼즐(선택 필드)', () => {
     expect(out({ ...board, entries: [board.entries[0], { ...board.entries[1], answer: '가동장' }] })).toEqual([]);
     expect(out({ ...board, level: 'x' })).toEqual([]);
   });
+  test('해설(notes)이 제목·내용 글자가 아닌 판은 뺀다(다 푼 뒤 화면이 멈추지 않게)', () => {
+    const out = (b: unknown) => parsePack({ ...base(), crosswords: [b] })!.crosswords;
+    const ok = { ...board, notes: [{ title: '운동화', text: '신' }] };
+    expect(out(ok)).toEqual([ok]);
+    expect(out({ ...board, notes: [null] })).toEqual([]);
+    expect(out({ ...board, notes: [{ text: 1 }] })).toEqual([]);
+    expect(out({ ...board, notes: [{ title: 'a' }] })).toEqual([]);
+  });
 });
 
 test('내장 묶음: 카드·퍼즐이 하나도 빠지지 않고 검사를 통과한다', () => {

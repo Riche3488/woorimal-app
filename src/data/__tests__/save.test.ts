@@ -527,3 +527,29 @@ test('예전 저장에는 하루 목표·연속 기록 얼림 기본값을 채�
   expect(loaded.daily).toEqual({ day: null, rounds: 0 });
   expect(loaded.streak).toEqual({ days: 2, lastDay: '2026-11-18', freezes: 0 });
 });
+
+test('finishCrosswordEntry: 낱말이 바뀐 판의 예전 진행은 버리고, 푼 낱말 수는 꾸미기 몫으로 남긴다', () => {
+  const now = new Date('2026-12-11T10:00:00');
+  const oldBoard = made(7);
+  let d = addMadeCrossword(defaultSave(), oldBoard);
+  d = finishCrosswordEntry(d, oldBoard, { solved: [0], revealed: {}, helps: 0 }, 0, now);
+  expect(d.crosswords['made-7'].solved).toEqual([0]);
+  const newBoard = { ...oldBoard, entries: [{ ...oldBoard.entries[0], answer: '가볍다' }] };
+  const next = finishCrosswordEntry(d, newBoard, { solved: [], revealed: {}, helps: 0 }, null, now);
+  expect(next.crosswords['made-7'].solved).toEqual([]);
+  expect(next.puzzleWordsRetired).toBe(1);
+});
+
+test('loadSave: 퍼즐 진행의 판 지문을 지킨다', async () => {
+  const d = saveCrossword(defaultSave(), 'cw-1', { solved: [0], revealed: {}, helps: 0, sig: 'abc' }, 0, new Date());
+  await writeSave(d);
+  expect((await loadSave()).crosswords['cw-1'].sig).toBe('abc');
+});
+
+test('addMadeCrossword: 같은 id로 새 판이 들어오면 그 id의 예전 진행을 지운다', () => {
+  let d = addMadeCrossword(defaultSave(), made(5));
+  d = saveCrossword(d, 'made-5', { solved: [0], revealed: {}, helps: 0 }, 0, new Date());
+  d = addMadeCrossword(d, { ...made(5), theme: '다른 판' });
+  expect(d.madeCrosswords.filter(b => b.id === 'made-5').length).toBe(1);
+  expect(d.crosswords['made-5']).toBeUndefined();
+});

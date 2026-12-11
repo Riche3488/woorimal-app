@@ -136,3 +136,23 @@ test('learning_v2_uses_canonical_reward_on_acknowledgement_and_never_replays_it'
   expect(d.rewardLedger['2026-11-22']['q:meaning:1'].paid).toBe(true);
   expect(commitSession(d, 'v2', 200)).toBe(d);
 });
+test('learning-v2: 첫 답 전의 연속 기록을 결과(lastOutcome)까지 남긴다(도토리 안내용)', () => {
+  let session = createSession([q, { ...q, key: 'meaning:2' }], {
+    mode: 'normal',
+    day: '2026-11-22',
+    packVersion: 'p',
+    rulesVersion: '1'
+  }, new Date('2026-11-22T10:00:00').getTime(), 's', policyFor('normal', { rewardPolicy: 'learning-v2' }));
+  const before = { days: 5, lastDay: '2026-11-20', freezes: 1 };
+  let save: SaveData = { ...defaultSave(), streak: before, activeSession: session };
+  const at = new Date('2026-11-22T10:00:05').getTime();
+  session = reduceSession(session, { kind: 'answer', input: '가', answeredAt: at });
+  save = checkpointSession(save, session);
+  expect(save.streak.lastDay).toBe('2026-11-22');
+  session = reduceSession(save.activeSession!, { kind: 'next' });
+  session = reduceSession(session, { kind: 'answer', input: '가', answeredAt: at + 1000 });
+  save = checkpointSession(save, session);
+  session = reduceSession(save.activeSession!, { kind: 'next' });
+  save = commitSession(checkpointSession(save, session), 's', at + 2000);
+  expect(save.lastOutcome?.streakBefore).toEqual(before);
+});

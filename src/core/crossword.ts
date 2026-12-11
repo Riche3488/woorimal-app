@@ -9,11 +9,26 @@ export const CROSSWORD_HINT_GRAINS = 3; // 초성 보기 찬스를 쓰고 맞힌
 
 // chosung: 초성을 보여 준 낱말 번호(entries의 순서). 예전 저장에는 없으므로 선택 필드.
 // revealed: 예전 '글자 보기'로 연 칸(기능은 없앴고, 이미 연 칸은 그대로 보여 준다).
-export type CrosswordProgress = { solved: number[]; revealed: Record<string, string>; helps: number; chosung?: number[] };
+// sig: 진행을 저장할 때의 판 지문(boardSig). 같은 id로 판을 다시 만들면 지문이 달라져 예전 진행을 쓰지 않는다.
+export type CrosswordProgress = { solved: number[]; revealed: Record<string, string>; helps: number; chosung?: number[]; sig?: string };
 export type GridCell = { answer: string; across?: number; down?: number; num?: number };
 
 export const emptyCrossword = (): CrosswordProgress => ({ solved: [], revealed: {}, helps: 0 });
 export const cellKey = (r: number, c: number) => `${r},${c}`;
+
+// 판 지문: 낱말의 자리·방향·답. 진행 기록(푼 낱말 번호·글자 칸)이 가리키는 것만 담는다.
+export function boardSig(board: AppCrossword): string {
+  const text = board.entries.map(e => `${e.dir === 'across' ? 'a' : 'd'}${e.row},${e.col}:${e.answer}`).join('|');
+  let h = 5381;
+  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+  return `${board.entries.length}-${h.toString(36)}`;
+}
+
+// 이 판의 저장된 진행. 지문이 다르면(판이 바뀌었으면) 빈 진행. 지문이 없는 예전 기록은 그대로 받는다.
+export function boardProgress(saved: CrosswordProgress | undefined, board: AppCrossword): CrosswordProgress {
+  if (!saved || (saved.sig !== undefined && saved.sig !== boardSig(board))) return emptyCrossword();
+  return saved;
+}
 
 export function entryCells(e: CrosswordEntry): [number, number][] {
   return Array.from(e.answer).map((_, i) => (e.dir === 'across' ? [e.row, e.col + i] : [e.row + i, e.col]));

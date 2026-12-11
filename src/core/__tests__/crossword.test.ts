@@ -1,5 +1,5 @@
 import {
-  boardChosung, boardLetters, buildGrid, CROSSWORD_GRAINS, CROSSWORD_HINT_GRAINS, entryCells, entryPattern, isComplete, CHANCE_BONUS_MAX, chanceCount, earnChance, spendChance, showChosung, solveEntry, emptyCrossword,
+  boardChosung, boardLetters, buildGrid, CROSSWORD_GRAINS, CROSSWORD_HINT_GRAINS, entryCells, entryPattern, isComplete, CHANCE_BONUS_MAX, chanceCount, earnChance, spendChance, showChosung, solveEntry, emptyCrossword, boardSig, boardProgress,
 } from '../crossword';
 import type { AppCrossword } from '../types';
 
@@ -93,4 +93,18 @@ test('showChosung: 예전에 저장된 진행(chosung 없음)도 그대로 쓴�
   expect(entryPattern(board, 0, {}, old)).toBe('○○○');
   expect(solveEntry(board, old, 0, '운동화').grains).toBe(CROSSWORD_GRAINS);
   expect(showChosung(board, old, 2).chosung).toEqual([2]);
+});
+
+test('boardProgress: 같은 id라도 낱말이 바뀐 판이면 예전 진행을 쓰지 않는다', () => {
+  const saved = { solved: [0, 1], revealed: {}, helps: 0, sig: boardSig(board) };
+  expect(boardProgress(saved, board)).toBe(saved);
+  const regenerated: AppCrossword = { ...board, entries: [{ ...board.entries[0], answer: '운동복' }, ...board.entries.slice(1)] };
+  expect(boardSig(regenerated)).not.toBe(boardSig(board));
+  expect(boardProgress(saved, regenerated)).toEqual(emptyCrossword());
+  expect(boardProgress(undefined, board)).toEqual(emptyCrossword());
+});
+
+test('boardProgress: 지문이 없는 예전 기록은 지금 판의 것으로 받아들인다', () => {
+  const legacy = { solved: [0], revealed: {}, helps: 0 };
+  expect(boardProgress(legacy, board)).toBe(legacy);
 });

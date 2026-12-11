@@ -1,6 +1,7 @@
 import { grade } from './grading';
 import { validQuestion } from './pack';
 import { answer, beginQuestion, canSubmit, giveUp, isOver, startRound, timeout, type Round } from './round';
+import type { Streak } from './growth';
 import { timeLimitMs } from './timing';
 import type { AnswerInput, AppQuestion, QuestionType } from './types';
 export type RoundMode = 'normal' | 'review' | 'challenge' | 'starred' | 'practice' | 'quick';
@@ -36,6 +37,7 @@ export type SessionSnapshot = {
   recordedCount: number;
   retryCorrect?: boolean;
   masteredCount?: number;
+  streakBefore?: Streak; // 첫 답을 기록하기 전의 연속 기록(learning-v2는 답마다 연속 기록을 바꾼다)
 };
 export type SessionAction = {
   kind: 'draft';

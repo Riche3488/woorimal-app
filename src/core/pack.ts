@@ -43,6 +43,7 @@ export function validCrossword(b: any): b is AppCrossword {
   const size = (v: unknown) => Number.isInteger(v) && (v as number) >= 4 && (v as number) <= 15;
   if (!b || !isStr(b.id) || !LEVELS.has(b.level) || !isStr(b.theme) || !size(b.rows) || !size(b.cols)) return false;
   if (!Array.isArray(b.entries) || !b.entries.length || !Array.isArray(b.notes) || !isStr(b.intro)) return false;
+  if (!b.notes.every((n: any) => !!n && isStr(n.title) && isStr(n.text))) return false;
   const letters = new Map<string, string>();
   for (const e of b.entries) {
     if (!e || (e.dir !== 'across' && e.dir !== 'down') || !Number.isInteger(e.row) || !Number.isInteger(e.col) || !Number.isInteger(e.num)) return false;

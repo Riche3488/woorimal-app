@@ -7,8 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LevelUpScene, Pop, PressableScale } from '../components/art';
 import { Barn, Float, GrainIcon, Squirrel, type SquirrelPose } from '../components/bits';
 import { challengeNumber, marksToEmoji, shareText } from '../core/challenge';
-import { resultNudges, todayRounds } from '../core/goals';
-import { barnFor, currentStreak, freezesUsed, levelFor, localDay } from '../core/growth';
+import { resultNudges, streakNudge, todayRounds } from '../core/goals';
+import { barnFor, currentStreak, levelFor, localDay } from '../core/growth';
 import { sourceNote, TYPE_LABELS } from '../core/labels';
 import { newlyMastered } from '../core/progress';
 import { useGame } from '../state/GameProvider';
@@ -71,14 +71,13 @@ export default function Result() {
   const action = resultAction(context, game.counts);
   const daily = dailyProgress(save.activity, today);
   const tomorrow = Object.values(save.progress.stats).filter(s => s.box > 0 && s.dueDay === addDays(today, 1)).length;
-  const used = previousSave ? freezesUsed(previousSave.streak, today) : 0;
+  const streak = streakNudge(save.lastOutcome?.streakBefore ?? previousSave?.streak, save.streak, today);
   const nudges = resultNudges({
     beforeGrains,
     afterGrains,
     roundGrains: lastRound.grains,
     todayRounds: todayRounds(save.daily, today),
-    freezesUsed: used,
-    freezeEarned: (save.streak.freezes ?? 0) > (previousSave?.streak.freezes ?? 0) - used,
+    ...streak,
     mastered: save.lastOutcome?.mastered ?? (previousSave ? newlyMastered(previousSave.progress, save.progress) : 0),
     learnedToday: daily.learned,
     goalComplete: daily.complete,
