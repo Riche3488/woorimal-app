@@ -15,6 +15,7 @@ import { pickAdaptiveRound } from '../core/adaptive-picker';
 import { TEST_MODE_OK } from '../data/build';
 import { dailyProgress } from '../core/activity';
 import { pickChallenge } from '../core/challenge';
+import { pickStageRound } from '../core/stages';
 import { withChoiceMode, choiceAvailability } from '../core/choices';
 import { localDay } from '../core/growth';
 import { pickReviewRound, pickRound, pickStarredRound, pickTypeRound } from '../core/picker';
@@ -297,7 +298,7 @@ export function GameProvider({
         } : {})
       };
       const adaptive = TEST_MODE_OK && latest.settings.adaptivePractice === true;
-      let qs = mode === 'challenge' ? pickChallenge(p.questions, localDay(new Date(now))) : mode === 'review' ? pickReviewRound(p.questions, latest.progress, opts) : mode === 'starred' ? pickStarredRound(p.questions, latest.progress, opts) : mode === 'practice' && type ? pickTypeRound(p.questions, latest.progress, type, opts) : mode === 'quick' ? adaptive ? pickAdaptiveRound(p.questions.filter(choiceAvailability(p.questions)), latest.progress, {
+      let qs = mode === 'challenge' ? pickChallenge(p.questions, localDay(new Date(now))) : mode === 'stages' ? pickStageRound(p.questions, latest.progress, { now }) : mode === 'review' ? pickReviewRound(p.questions, latest.progress, opts) : mode === 'starred' ? pickStarredRound(p.questions, latest.progress, opts) : mode === 'practice' && type ? pickTypeRound(p.questions, latest.progress, type, opts) : mode === 'quick' ? adaptive ? pickAdaptiveRound(p.questions.filter(choiceAvailability(p.questions)), latest.progress, {
         now,
         rng: Math.random,
         count: 5,
