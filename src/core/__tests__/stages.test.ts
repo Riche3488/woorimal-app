@@ -1,4 +1,4 @@
-import { pickStageRound, stageOf, stageSummary, STAGE_TYPES } from '../stages';
+import { pickStageRound, stageOf, stagesPlayable, stageSummary, STAGE_TYPES } from '../stages';
 import { emptyProgress } from '../progress';
 import { normalizeAnswer } from '../grading';
 import type { AppQuestion, QuestionType } from '../types';
@@ -50,4 +50,17 @@ test('stageSummary', () => {
   const done = stageSummary([T, T, F, T, T, T, F, T, T, T].map(correct => ({ correct })), 10);
   expect(done).toMatchObject({ reached: 5, cleared: true });
   expect(stageSummary([], 10)).toEqual({ reached: 1, cleared: false, marks: [] });
+});
+
+test('stagesPlayable: 유형마다 서로 다른 정답이 10개 이상이면 문제 순서와 상관없이 시작할 수 있다', () => {
+  const ten = STAGE_TYPES.flatMap(t => Array.from({ length: 10 }, (_, n) => mk(t, n, n % 2 === 0)));
+  expect(stagesPlayable(ten)).toBe(true);
+  // 어떤 순서로 섞여도 실제 고르기가 성공한다.
+  for (const seed of [0, 0.2, 0.5, 0.99]) expect(pickStageRound(ten, emptyProgress(), { rng: () => seed })).toHaveLength(10);
+});
+test('stagesPlayable: 앞 단계와 정답이 겹쳐 순서에 따라 모자랄 수 있으면 false', () => {
+  // 띄어쓰기 정답 두 개가 모두 맞춤법 정답과 같다: 맞춤법 단계가 먼저 가져가면 띄어쓰기를 못 채운다.
+  const qs = [...STAGE_TYPES.filter(t => t !== 'spacing').flatMap(t => Array.from({ length: 10 }, (_, n) => mk(t, n, true))),
+    mk('spacing', 1, true, 'spelling쉬0'), mk('spacing', 2, true, 'spelling쉬1')];
+  expect(stagesPlayable(qs)).toBe(false);
 });

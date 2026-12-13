@@ -15,7 +15,7 @@ import { barnFor, barnStage, currentStreak, levelFor, localDay } from '../core/g
 import { homeTodayAction } from '../core/home-today';
 import { emptyProgress } from '../core/progress';
 import { pickQuickRound } from '../core/quick-play';
-import { pickStageRound } from '../core/stages';
+import { stagesPlayable } from '../core/stages';
 import { useGame } from '../state/GameProvider';
 import { enterUp } from '../ui/motion';
 import { C, elevation, paperCard, R, T } from '../ui/theme';
@@ -38,9 +38,13 @@ export default function Home() {
     now: Date.now(), rng: seededRng('availability'),
   }).length > 0, [pack.questions]);
   const todo = homeTodayAction(save, pack, today, quickAvailable);
-  // 단계 겨루기는 다섯 유형이 모두 두 문제 이상 있어야 한다.
-  const stagesAvailable = useMemo(() => pickStageRound(pack.questions, emptyProgress(), { rng: () => 0 }).length > 0, [pack.questions]);
-  const startGame = () => router.push({ pathname: '/play', params: { mode: session ? 'resume' : 'normal' } });
+  // 단계 겨루기는 어떤 순서로 골라도 다섯 유형을 다 채울 수 있어야 카드를 보인다.
+  const stagesAvailable = useMemo(() => stagesPlayable(pack.questions), [pack.questions]);
+  // 단계 겨루기 판은 단계 겨루기 카드로만 이어 한다. 다른 판은 지금처럼 기본 게임 버튼으로 이어 한다.
+  const stageSession = session?.context.mode === 'stages';
+  const gameSession = !!session && !stageSession;
+  const startGame = () => router.push({ pathname: '/play', params: { mode: gameSession ? 'resume' : 'normal' } });
+  const startStages = () => router.push({ pathname: '/play', params: { mode: stageSession ? 'resume' : 'stages' } });
   const streakText = streak > 0 ? `🔥 ${streak}일 연속` : '오늘 첫 학습을 시작해요';
   const goalText = daily.complete ? '오늘 목표 달성 ✓' : `오늘 ${Math.min(5, daily.learned)}/5 ${[0, 1, 2].map(i => i < daily.milestones ? '●' : '○').join('')}`;
   const statusLabel = [streak > 0 ? `${streak}일 연속` : '오늘 첫 학습을 시작해요',
@@ -102,19 +106,19 @@ export default function Home() {
 
       <View style={s.games}>
         <PressableScale onPress={startGame} haptic={haptic} style={[s.game, s.gameDark]} accessibilityRole="button"
-          accessibilityLabel={`기본 게임 · ${session ? '이어 하기' : '10문제 · 끝까지'}`}>
+          accessibilityLabel={`기본 게임 · ${gameSession ? '이어 하기' : '10문제 · 끝까지'}`}>
           <Text style={[s.gameText, { color: C.grainLight }]} maxFontSizeMultiplier={1.4}>기본 게임</Text>
-          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{session ? '이어 하기' : '10문제 · 끝까지'}</Text>
+          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{gameSession ? '이어 하기' : '10문제 · 끝까지'}</Text>
         </PressableScale>
         {/* 주제 퍼즐이 없어도 조합 퍼즐을 만들 수 있으므로 항상 표시한다. */}
         <PressableScale onPress={() => router.push('/puzzles')} haptic={haptic} style={[s.game, s.gameLight]} accessibilityRole="button">
           <Text style={s.gameText} maxFontSizeMultiplier={1.4}>가로세로 퍼즐</Text>
           <Text style={s.gameSub}>낱말을 이어요</Text>
         </PressableScale>
-        {stagesAvailable && <PressableScale onPress={() => router.push({ pathname: '/play', params: { mode: session ? 'resume' : 'stages' } })} haptic={haptic} style={[s.game, s.gameStage]} accessibilityRole="button"
-          accessibilityLabel={`단계 겨루기 · ${session ? '진행 중인 판 이어 하기' : '5단계 10문제 · 3번 틀리면 끝'}`}>
+        {stagesAvailable && <PressableScale onPress={startStages} haptic={haptic} style={[s.game, s.gameStage]} accessibilityRole="button"
+          accessibilityLabel={`단계 겨루기 · ${stageSession ? '이어 하기' : '5단계 10문제 · 3번 틀리면 끝'}`}>
           <Text style={[s.gameText, { color: C.paper }]} maxFontSizeMultiplier={1.4}>단계 겨루기</Text>
-          <Text style={[s.gameSub, { color: '#F6DCCB' }]}>5단계 10문제 · 3번 틀리면 끝</Text>
+          <Text style={[s.gameSub, { color: '#F6DCCB' }]}>{stageSession ? '이어 하기' : '5단계 10문제 · 3번 틀리면 끝'}</Text>
         </PressableScale>}
       </View>
 

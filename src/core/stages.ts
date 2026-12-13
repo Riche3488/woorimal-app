@@ -60,3 +60,10 @@ export function stageSummary(results: { correct: boolean }[], total: number): St
     marks
   };
 }
+
+// 홈 카드용: 문제 순서·진행 기록과 상관없이 판을 시작할 수 있는가.
+// 앞 단계들이 가져갈 수 있는 정답은 많아야 8개이므로, 유형마다 서로 다른 정답이 10개면 어떤 순서로도 2문제를 채운다.
+export function stagesPlayable(questions: AppQuestion[]): boolean {
+  const need = STAGE_SIZE * STAGE_TYPES.length;
+  return STAGE_TYPES.every(type => new Set(questions.filter(q => q.type === type).map(answerId)).size >= need);
+}
