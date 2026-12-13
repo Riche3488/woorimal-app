@@ -7,7 +7,7 @@ import type { AppQuestion, QuestionType } from '../../core/types';
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 const TYPES: QuestionType[] = ['chosung', 'meaning', 'spelling', 'proverb', 'spacing'];
 const mk = (type: QuestionType, n: number): AppQuestion => ({
-  key: `${type}:${n}`, type, prompt: 'p', explain: '', source: 'original', easy: n % 2 === 0,
+  key: `${type}:${n}`, type, prompt: `${type} 뜻 ${n}`, explain: '', source: 'original', easy: n % 2 === 0,
   ...(type === 'spacing' ? { kind: 'spacing', answer: `가 ${'나다라마바사'[n - 1]}`, answers: [`가 ${'나다라마바사'[n - 1]}`], syllables: ['가', '나다라마바사'[n - 1]] }
     : type === 'spelling' ? { kind: 'choice', answer: `맞${n}`, choices: [`맞${n}`, `틀${n}`] }
     : { kind: 'typed', answer: `${type}답${n}` })
@@ -38,6 +38,9 @@ test("begin('stages')는 단계 순서의 10문제·하트 3으로 시작한다"
   expect(s.round.questions.map(q => q.type)).toEqual(order);
   expect(s.context.mode).toBe('stages');
   expect(s.policy).toMatchObject({ hearts: 3, retry: false, timed: true });
+  // 보기로 풀기가 켜져도 1단계 첫소리 문제는 직접 입력한다.
+  expect(s.round.questions.slice(0, 2).map(q => q.kind)).toEqual(['typed', 'typed']);
+  expect(s.round.questions.slice(2, 4).map(q => q.kind)).toEqual(['choice', 'choice']);
 });
 test('보기로 풀기가 꺼져도 단계 순서는 그대로', async () => {
   await start(false);

@@ -10,7 +10,7 @@ export function pickQuickRound(bank: AppQuestion[], progress: Progress, {
   now: number;
   rng: () => number;
 }): AppQuestion[] {
-  const eligible = bank.filter(q => q.kind === 'choice' || q.kind === 'typed' && ['meaning', 'chosung', 'proverb'].includes(q.type));
+  const eligible = bank.filter(q => q.kind === 'choice' || q.kind === 'typed' && ['meaning', 'proverb'].includes(q.type));
   const today = localDay(new Date(now));
   const isDue = (q: AppQuestion) => !!progress.stats[q.key]?.box && !!progress.stats[q.key]?.dueDay && progress.stats[q.key].dueDay! <= today;
   const due = eligible.filter(isDue).sort((a, b) => progress.stats[a.key].dueDay!.localeCompare(progress.stats[b.key].dueDay!));

@@ -1,4 +1,4 @@
-import { asChoice, CHOICE_COUNT, withChoiceMode } from '../choices';
+import { asChoice, CHOICE_COUNT, choiceAvailability, withChoiceMode } from '../choices';
 import { gradeItem } from '../grading';
 import type { AppQuestion, QuestionType } from '../types';
 
@@ -49,6 +49,16 @@ describe('asChoice: 입력형을 보기 고르기로', () => {
     expect(asChoice(bank[7], bank.slice(7, 9), seeded())).toEqual(bank[7]);
     expect(asChoice(bank[11], bank, seeded())).toBe(bank[11]);
   });
+  test('첫소리 문제는 보기로 바꾸지 않는다(보기가 주어진 첫소리와 맞지 않을 수 있다)', () => {
+    expect(asChoice(bank[1], bank, seeded())).toBe(bank[1]);
+    expect(choiceAvailability(bank)(bank[1])).toBe(false);
+    expect(withChoiceMode([bank[1]], bank, true, seeded())[0].kind).toBe('typed');
+  });
+  test('첫소리 문제의 정답 낱말은 뜻 문제의 오답 보기로는 쓸 수 있다', () => {
+    const words = [typed('meaning:a', 'meaning', '가렵다'), typed('chosung:b', 'chosung', '고요하다', 'ㄱㅇㅎㄷ — 고요의 뜻'),
+      typed('chosung:c', 'chosung', '구슬프다', 'ㄱㅅㅍㄷ — 슬픔의 뜻'), typed('chosung:d', 'chosung', '나무', 'ㄴㅁ — 나무의 뜻')];
+    expect([...asChoice(words[0], words, seeded()).choices!].sort()).toEqual(['가렵다', '고요하다', '구슬프다', '나무'].sort());
+  });
   test('원본은 바꾸지 않는다', () => {
     const before = JSON.stringify(bank);
     asChoice(bank[0], bank, seeded());
@@ -64,9 +74,9 @@ test('withChoiceMode: 켜면 한 판의 입력형 문제를 모두 바꾸고, �
   expect(on[2]).toBe(bank[11]);
 });
 
-test('내장 묶음: 입력형 문제는 모두 보기 4개(서로 다르고 정답 하나)로 바뀌고 정답으로 맞는다', () => {
+test('내장 묶음: 첫소리가 아닌 입력형 문제는 모두 보기 4개(서로 다르고 정답 하나)로 바뀌고 정답으로 맞는다', () => {
   const pack: { questions: AppQuestion[] } = require('../../../assets/pack.json');
-  const typedQs = pack.questions.filter(x => x.kind === 'typed');
+  const typedQs = pack.questions.filter(x => x.kind === 'typed' && x.type !== 'chosung');
   const rng = seeded(7);
   const bad = typedQs.filter(x => {
     const c = asChoice(x, pack.questions, rng);

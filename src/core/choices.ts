@@ -1,4 +1,4 @@
-// 보기로 풀기: 직접 입력하는 문제(첫소리·뜻·속담)를 보기 4개 고르기로 바꾼다. 묶음 형식은 그대로 두고 출제할 때 바꾼다.
+// 보기로 풀기: 직접 입력하는 문제(뜻·속담)를 보기 4개 고르기로 바꾼다. 묶음 형식은 그대로 두고 출제할 때 바꾼다.
 // 오답 보기는 같은 갈래(낱말 문제끼리, 속담끼리)의 다른 정답에서 글자 수·첫소리가 비슷한 것을 먼저 쓴다.
 import { getChosung, normalizeAnswer } from './grading';
 import type { AppQuestion, QuestionType } from './types';
@@ -9,6 +9,10 @@ const FAMILY: Partial<Record<QuestionType, string>> = {
   chosung: 'word',
   proverb: 'proverb'
 };
+
+// 첫소리 문제는 보기로 바꾸지 않는다: 보기가 주어진 첫소리와 맞지 않으면 문제가 어긋난다.
+// 그래도 정답 낱말은 같은 갈래(word)의 오답 보기로 쓴다.
+const TYPED_ONLY: Partial<Record<QuestionType, true>> = { chosung: true };
 
 // 첫소리 문제의 "ㄱㄴㄷ — 뜻" 앞부분을 떼어 뜻풀이만 비교한다.
 const meaningOf = (q: AppQuestion) => q.prompt.replace(/^[ㄱ-ㅎ\s]+—\s*/, '').trim();
@@ -31,7 +35,7 @@ export function choiceAvailability(bank: AppQuestion[]): (q: AppQuestion) => boo
     if (q.kind === 'choice') return true;
     const family = FAMILY[q.type],
       pool = family ? families.get(family) : undefined;
-    if (q.kind !== 'typed' || !family || !pool) return false;
+    if (q.kind !== 'typed' || !family || !pool || TYPED_ONLY[q.type]) return false;
     const banned = new Set([normalizeAnswer(q.answer), ...(q.synonyms ?? []).map(normalizeAnswer), ...(meanings.get(`${family}\0${meaningOf(q)}`) ?? [])]);
     return pool.size - [...banned].filter(id => pool.has(id)).length >= CHOICE_COUNT - 1;
   };
@@ -57,7 +61,7 @@ function similarity(answer: string, other: string): number {
 }
 export function asChoice(q: AppQuestion, bank: AppQuestion[], rng: Rng = Math.random): AppQuestion {
   const family = FAMILY[q.type];
-  if (q.kind !== 'typed' || !family) return q;
+  if (q.kind !== 'typed' || !family || TYPED_ONLY[q.type]) return q;
   const own = normalizeAnswer(q.answer);
   const banned = new Set([own, ...(q.synonyms ?? []).map(normalizeAnswer)]);
   const meaning = meaningOf(q);
