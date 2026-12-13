@@ -26,6 +26,7 @@ jest.mock('../answers', () => {
       pick = onPick;
       return <Text>{choices.join('|')}</Text>;
     },
+    ChoiceReview: () => null,
     TypedAnswer: () => null,
     SpacingAnswer: () => null
   };

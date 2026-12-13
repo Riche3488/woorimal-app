@@ -9,7 +9,7 @@ import { timeLimitMs } from '../core/timing';
 import type { AnswerInput, AppQuestion } from '../core/types';
 import { usePlaySession } from '../state/usePlaySession';
 import { C, paperCard, R, T } from '../ui/theme';
-import { ChoiceAnswer, SpacingAnswer, TypedAnswer } from './answers';
+import { ChoiceAnswer, ChoiceReview, SpacingAnswer, TypedAnswer } from './answers';
 import { Hearts, SourceNote, TimerBar } from './bits';
 import { QuizFeedback } from './QuizFeedback';
 import { spacingGaps } from '../core/grading';
@@ -178,6 +178,7 @@ export function PlayScreen({
           answeredAt: Date.now()
         })}><Text style={s.link}>{phase === 'retry' ? '정답 보기' : '모르겠어요'}</Text></Pressable>
       </View>}
+      {(phase === 'feedback' || phase === 'ready-to-finish') && last && q.kind === 'choice' && !last.correct && <ChoiceReview choices={q.choices ?? []} answer={q.answer} picked={last.timedOut || last.gaveUp ? null : last.userAnswer} />}
       {(phase === 'feedback' || phase === 'ready-to-finish') && last && <QuizFeedback key={q.key} question={q} result={last} retryCorrect={session.retryCorrect} disabled={saveStatus !== 'saved' || phase === 'ready-to-finish'} onNext={() => dispatch({
         kind: 'next'
       })} onExpand={() => {

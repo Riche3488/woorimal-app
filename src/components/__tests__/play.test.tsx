@@ -234,3 +234,29 @@ test('신고 기능을 넘기지 않으면 신고 버튼이 없다', async () =>
   await fireEvent.press(screen.getByText('오똑이'));
   expect(screen.queryByText('문제가 이상해요')).toBeNull();
 });
+describe('오답 때 보기 다시 보기', () => {
+  test('보기 문제를 틀리면 보기를 다시 보여 주고 고른 답과 정답을 표시한다', async () => {
+    await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} />);
+    await fireEvent.press(screen.getByText('오똑이'));
+    expect(screen.getByLabelText('오똑이 · 내가 고른 답')).toBeTruthy();
+    expect(screen.getByLabelText('오뚝이 · 정답')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('오뚝이 · 정답'));
+    expect(screen.getByText('다음 문제')).toBeTruthy(); // 눌러도 아무 일 없다
+  });
+  test('시간 초과면 정답만 표시한다', async () => {
+    await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} />);
+    await advance(timeLimitMs(originalChoice) + 200);
+    expect(screen.getByLabelText('오뚝이 · 정답')).toBeTruthy();
+    expect(screen.queryByLabelText(/내가 고른 답$/)).toBeNull();
+  });
+  test('맞히면 보기 목록을 다시 보여 주지 않는다', async () => {
+    await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} />);
+    await fireEvent.press(screen.getByText('오뚝이'));
+    expect(screen.queryByLabelText('오뚝이 · 정답')).toBeNull();
+  });
+  test('고른 답과 보기 글자가 공백만 달라도 찾는다', async () => {
+    const { ChoiceReview } = require('../answers');
+    await render(<ChoiceReview choices={['오뚝이', '오똑이']} answer="오뚝이" picked=" 오똑이 " />);
+    expect(screen.getByLabelText('오똑이 · 내가 고른 답')).toBeTruthy();
+  });
+});

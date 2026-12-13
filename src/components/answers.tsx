@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { C, elevation, R, T } from '../ui/theme';
 import { undoGaps } from '../core/input-history';
+import { normalizeAnswer } from '../core/grading';
 export function ChoiceAnswer({
   choices,
   onPick,
@@ -18,6 +19,27 @@ export function ChoiceAnswer({
     }) => [s.choice, pressed && s.pressed]} accessibilityRole="button">
           <Text style={s.choiceText}>{c}</Text>
         </Pressable>)}
+    </View>;
+}
+// 틀린 뒤 보기를 다시 보여 준다(누를 수 없음): 고른 오답 ✕, 정답 ✓, 나머지는 흐리게.
+export function ChoiceReview({
+  choices,
+  answer,
+  picked
+}: {
+  choices: string[];
+  answer: string;
+  picked: string | null;
+}) {
+  const pickedId = picked === null ? null : normalizeAnswer(picked);
+  return <View style={s.choices}>
+      {choices.map(c => {
+      const isAnswer = normalizeAnswer(c) === normalizeAnswer(answer);
+      const isPicked = !isAnswer && pickedId !== null && normalizeAnswer(c) === pickedId;
+      return <View key={c} accessible accessibilityLabel={isAnswer ? `${c} · 정답` : isPicked ? `${c} · 내가 고른 답` : c} style={[s.choice, isAnswer ? s.reviewGood : isPicked ? s.reviewBad : s.reviewDim]}>
+            <Text style={[s.choiceText, isAnswer && { color: C.good, fontWeight: '800' }, isPicked && { color: C.bad, fontWeight: '800' }]}>{isAnswer ? '✓ ' : isPicked ? '✕ ' : ''}{c}</Text>
+          </View>;
+    })}
     </View>;
 }
 export function TypedAnswer({
@@ -194,6 +216,19 @@ const s = StyleSheet.create({
   },
   choices: {
     gap: 10
+  },
+  reviewGood: {
+    backgroundColor: C.goodSoft,
+    borderColor: C.good,
+    borderBottomColor: C.good
+  },
+  reviewBad: {
+    backgroundColor: C.badSoft,
+    borderColor: C.bad,
+    borderBottomColor: C.bad
+  },
+  reviewDim: {
+    opacity: 0.45
   },
   choice: {
     backgroundColor: C.paper,
