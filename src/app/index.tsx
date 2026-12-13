@@ -15,6 +15,7 @@ import { barnFor, barnStage, currentStreak, levelFor, localDay } from '../core/g
 import { homeTodayAction } from '../core/home-today';
 import { emptyProgress } from '../core/progress';
 import { pickQuickRound } from '../core/quick-play';
+import { pickStageRound } from '../core/stages';
 import { useGame } from '../state/GameProvider';
 import { enterUp } from '../ui/motion';
 import { C, elevation, paperCard, R, T } from '../ui/theme';
@@ -37,6 +38,8 @@ export default function Home() {
     now: Date.now(), rng: seededRng('availability'),
   }).length > 0, [pack.questions]);
   const todo = homeTodayAction(save, pack, today, quickAvailable);
+  // 단계 겨루기는 다섯 유형이 모두 두 문제 이상 있어야 한다.
+  const stagesAvailable = useMemo(() => pickStageRound(pack.questions, emptyProgress(), { rng: () => 0 }).length > 0, [pack.questions]);
   const startGame = () => router.push({ pathname: '/play', params: { mode: session ? 'resume' : 'normal' } });
   const streakText = streak > 0 ? `🔥 ${streak}일 연속` : '오늘 첫 학습을 시작해요';
   const goalText = daily.complete ? '오늘 목표 달성 ✓' : `오늘 ${Math.min(5, daily.learned)}/5 ${[0, 1, 2].map(i => i < daily.milestones ? '●' : '○').join('')}`;
@@ -108,6 +111,11 @@ export default function Home() {
           <Text style={s.gameText} maxFontSizeMultiplier={1.4}>가로세로 퍼즐</Text>
           <Text style={s.gameSub}>낱말을 이어요</Text>
         </PressableScale>
+        {stagesAvailable && <PressableScale onPress={() => router.push({ pathname: '/play', params: { mode: session ? 'resume' : 'stages' } })} haptic={haptic} style={[s.game, s.gameStage]} accessibilityRole="button"
+          accessibilityLabel={`단계 겨루기 · ${session ? '진행 중인 판 이어 하기' : '5단계 10문제 · 3번 틀리면 끝'}`}>
+          <Text style={[s.gameText, { color: C.paper }]} maxFontSizeMultiplier={1.4}>단계 겨루기</Text>
+          <Text style={[s.gameSub, { color: '#F6DCCB' }]}>5단계 10문제 · 3번 틀리면 끝</Text>
+        </PressableScale>}
       </View>
 
       <View style={s.moreActions}>
@@ -156,6 +164,7 @@ const s = StyleSheet.create({
   games: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingTop: 12, paddingBottom: 12 },
   game: { flexGrow: 1, flexBasis: 140, borderRadius: R.card, paddingVertical: 14, paddingHorizontal: 12, alignItems: 'center', borderBottomWidth: 4 },
   gameDark: { backgroundColor: C.ink, borderBottomColor: '#120D09', ...elevation(2) },
+  gameStage: { flexBasis: '100%', backgroundColor: C.accent, borderBottomColor: '#7E3A1B', ...elevation(2) },
   gameLight: { ...paperCard, backgroundColor: C.grainSoft, borderColor: C.grain, borderBottomWidth: 4 },
   gameText: { fontFamily: T.num.fontFamily, color: C.ink, fontSize: 19, textAlign: 'center' },
   gameSub: { color: C.sub, fontSize: 12, marginTop: 3, fontWeight: '600', textAlign: 'center' },

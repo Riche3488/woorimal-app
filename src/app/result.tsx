@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LevelUpScene, Pop, PressableScale } from '../components/art';
 import { Barn, Float, GrainIcon, Squirrel, type SquirrelPose } from '../components/bits';
 import { challengeNumber, marksToEmoji, shareText } from '../core/challenge';
+import { stageSummary } from '../core/stages';
 import { resultNudges, streakNudge, todayRounds } from '../core/goals';
 import { barnFor, currentStreak, levelFor, localDay } from '../core/growth';
 import { sourceNote, TYPE_LABELS } from '../core/labels';
@@ -94,6 +95,7 @@ export default function Result() {
   };
   const rate = total ? correct / total : 0;
   const pose: SquirrelPose = rate >= 0.8 ? 'cheer' : rate < 0.4 ? 'think' : 'idle';
+  const stages = lastMode === 'stages' ? stageSummary(lastRound.results, lastRound.questions.length) : null;
   const wrong = lastRound.results.map((r, i) => ({
     r,
     q: lastRound.questions[i]
@@ -101,8 +103,11 @@ export default function Result() {
   return <SafeAreaView style={s.screen}>
       <ScrollView contentContainerStyle={s.content}>
         <Animated.Text entering={enterUp(0)} style={s.heading}>
-          {lastMode === 'challenge' ? `오늘의 문제 #${challengeNumber(context.day)}` : lastRound.hearts === 0 ? '하트를 다 썼어요' : lastMode === 'review' ? '복습 끝!' : lastMode === 'practice' && lastPracticeType ? `${TYPE_LABELS[lastPracticeType]} 연습 끝!` : '한 판 끝!'}
+          {stages ? stages.cleared ? '5단계 완주!' : `${stages.reached}단계에서 멈췄어요` : lastMode === 'challenge' ? `오늘의 문제 #${challengeNumber(context.day)}` : lastRound.hearts === 0 ? '하트를 다 썼어요' : lastMode === 'review' ? '복습 끝!' : lastMode === 'practice' && lastPracticeType ? `${TYPE_LABELS[lastPracticeType]} 연습 끝!` : '한 판 끝!'}
         </Animated.Text>
+        {stages && <View style={s.share}>
+            <Text style={s.marks} accessibilityLabel={stages.marks.map((m, i) => `${i + 1}단계 ${m.map(ok => ok ? '○' : '✕').join('')}`).join(', ')}>{stages.marks.map((m, i) => `${i + 1} ${m.map(ok => ok ? '○' : '✕').join('')}`).join('  ')}</Text>
+          </View>}
         {lastMode === 'challenge' && <View style={s.share}>
             <Text style={s.marks} accessibilityLabel="오늘의 문제 결과">{marksToEmoji(save.challengeHistory[context.day] ?? save.challenge.marks)}</Text>
           </View>}

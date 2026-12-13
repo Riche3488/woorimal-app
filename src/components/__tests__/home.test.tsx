@@ -92,3 +92,24 @@ test('an_unfinished_round_can_be_resumed_from_the_main_game_button', async () =>
   await fireEvent.press(screen.getByRole('button', { name: /가로세로 퍼즐/ }));
   expect(router.push).toHaveBeenLastCalledWith('/puzzles');
 });
+
+describe('단계 겨루기 카드', () => {
+  const types = ['chosung', 'meaning', 'spelling', 'proverb', 'spacing'] as const;
+  const many = (skip?: string): AppQuestion[] => types.filter(t => t !== skip).flatMap(t => [1, 2].map(n => ({
+    ...question, key: `${t}:${n}`, type: t, answer: `${t}${n}`,
+    ...(t === 'spacing' ? { kind: 'spacing' as const, answers: [`${t}${n}`], syllables: ['가', '나'] } : {})
+  })));
+  test('문제가 넉넉하면 카드를 보이고 누르면 단계 겨루기를 시작한다', async () => {
+    mockGame = { ...mockGame, pack: { ...mockGame.pack, questions: many() } };
+    await render(<Home />);
+    expect(screen.getByText('단계 겨루기')).toBeTruthy();
+    expect(screen.getByText('5단계 10문제 · 3번 틀리면 끝')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /^단계 겨루기/ }));
+    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'stages' } });
+  });
+  test('띄어쓰기 문제가 없으면 카드를 숨긴다', async () => {
+    mockGame = { ...mockGame, pack: { ...mockGame.pack, questions: many('spacing') } };
+    await render(<Home />);
+    expect(screen.queryByText('단계 겨루기')).toBeNull();
+  });
+});

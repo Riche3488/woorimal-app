@@ -10,6 +10,7 @@ import type { AnswerInput, AppQuestion } from '../core/types';
 import { usePlaySession } from '../state/usePlaySession';
 import { C, paperCard, R, T } from '../ui/theme';
 import { ChoiceAnswer, ChoiceReview, SpacingAnswer, TypedAnswer } from './answers';
+import { stageOf, STAGE_SIZE } from '../core/stages';
 import { Hearts, SourceNote, TimerBar } from './bits';
 import { QuizFeedback } from './QuizFeedback';
 import { spacingGaps } from '../core/grading';
@@ -71,7 +72,9 @@ export function PlayScreen({
   const finished = useRef(false),
     lastHaptic = useRef(initial.round.results.length);
   const [finishError, setFinishError] = useState(false);
-  const q = round.questions[phase === 'question' ? round.index : Math.max(0, round.index - 1)];
+  const qIndex = phase === 'question' ? round.index : Math.max(0, round.index - 1);
+  const q = round.questions[qIndex];
+  const mode = session.context.mode;
   const last = round.results.at(-1);
   const wrongPositions = q?.kind === 'spacing' && last && phase !== 'question' ? spacingFeedback(spacingGaps(last.userAnswer).gaps, q.answers ?? [q.answer]).wrongIndices : [];
   useEffect(() => {
@@ -127,10 +130,11 @@ export function PlayScreen({
   if (!q) return null;
   return <View style={s.screen}>
     <View style={s.top}>
-      {showHearts && round.hearts !== null ? <Hearts hearts={round.hearts} /> : <Text style={s.progress}>{session.context.mode === 'challenge' ? '오늘의 문제' : '차근차근 학습'}</Text>}
+      {mode === 'stages' && round.hearts !== null ? <Text style={s.chances} accessibilityLabel={`남은 기회 ${round.hearts}번`}>{'●'.repeat(round.hearts)}{'○'.repeat(Math.max(0, (session.policy.hearts ?? 0) - round.hearts))}</Text> : showHearts && round.hearts !== null ? <Hearts hearts={round.hearts} /> : <Text style={s.progress}>{mode === 'challenge' ? '오늘의 문제' : mode === 'normal' ? '기본 게임' : '차근차근 학습'}</Text>}
       <Text style={s.progress}>{Math.min(round.index + (phase === 'question' ? 1 : 0), questions.length)} / {questions.length}</Text>
       <Text style={s.progress}>예상 낱알 {round.grains}</Text>
     </View>
+    {mode === 'stages' && <Text style={[s.stage, qIndex % STAGE_SIZE === 0 && phase === 'question' && s.stageNew]}>{stageOf(qIndex)}단계 · {TYPE_LABELS[q.type]}</Text>}
     {session.policy.timed && phase === 'question' && !session.paused && <><TimerBar ratio={Math.max(0, 1 - session.questionElapsedMs / timeLimitMs(q))} remainingSeconds={Math.ceil(Math.max(0,timeLimitMs(q)-session.questionElapsedMs)/1000)} /><Text accessibilityLiveRegion="none" style={s.time}>{Math.ceil(Math.max(0, timeLimitMs(q) - session.questionElapsedMs) / 1000)}초 남음</Text></>}
     {onExit && <Pressable accessibilityRole="button" onPress={exit} style={s.small}><Text style={s.link}>잠시 멈추기</Text></Pressable>}
     {saveStatus === 'error' && <View accessibilityRole="alert" style={s.notice}><Text>저장하지 못했어요</Text><Pressable accessibilityRole="button" onPress={() => {
@@ -217,6 +221,26 @@ const s = StyleSheet.create({
     ...T.num,
     fontSize: 14,
     color: C.sub
+  },
+  chances: {
+    fontSize: 16,
+    letterSpacing: 2,
+    color: C.accent
+  },
+  stage: {
+    alignSelf: 'center',
+    marginTop: 4,
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: R.pill,
+    backgroundColor: C.grainSoft,
+    color: C.ink,
+    fontSize: 15,
+    fontWeight: '800'
+  },
+  stageNew: {
+    backgroundColor: C.accent,
+    color: C.paper
   },
   time: {
     fontSize: 12,
