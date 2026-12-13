@@ -20,7 +20,7 @@ export function resultAction(context: SessionContext, available: {
     target: 'home'
   };
   return {
-    label: context.mode === 'review' ? '복습 더 하기' : context.mode === 'practice' ? '같은 유형 더 풀기' : context.mode === 'starred' ? '담은 문제 더 풀기' : context.mode === 'quick' ? '가볍게 한 번 더' : '다음 판',
+    label: context.mode === 'review' ? '복습 더 하기' : context.mode === 'practice' ? '같은 유형 더 풀기' : context.mode === 'starred' ? '담은 문제 더 풀기' : context.mode === 'quick' ? '가볍게 한 번 더' : context.mode === 'stages' ? '다시 도전' : '다음 판',
     target: 'play',
     mode: context.mode,
     ...(context.practiceType ? {

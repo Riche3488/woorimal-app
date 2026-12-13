@@ -4,7 +4,7 @@ import { answer, beginQuestion, canSubmit, giveUp, isOver, startRound, timeout, 
 import type { Streak } from './growth';
 import { timeLimitMs } from './timing';
 import type { AnswerInput, AppQuestion, QuestionType } from './types';
-export type RoundMode = 'normal' | 'review' | 'challenge' | 'starred' | 'practice' | 'quick';
+export type RoundMode = 'normal' | 'review' | 'challenge' | 'starred' | 'practice' | 'quick' | 'stages';
 export type RewardPolicy = 'legacy-v1' | 'learning-v2';
 export type RoundPolicy = {
   hearts: number | null;
@@ -65,7 +65,8 @@ export function policyFor(mode: RoundMode, opts: {
 } = {}): RoundPolicy {
   const study = mode === 'review' || mode === 'practice' || mode === 'starred';
   return {
-    hearts: study || mode === 'quick' ? null : mode === 'challenge' ? 5 : 3,
+    // 기본 게임은 하트 없이 10문제를 다 푼다. 단계 겨루기는 3번 틀리면 끝.
+    hearts: mode === 'challenge' ? 5 : mode === 'stages' ? 3 : null,
     timed: !study && mode !== 'quick',
     retry: study,
     autoAdvanceCorrectMs: opts.autoAdvanceCorrect ? 3000 : null,
@@ -210,7 +211,7 @@ export function parseSession(raw: unknown): SessionSnapshot | null {
   const r = s.round,
     p = s.policy,
     c = s.context;
-  if (s.schema !== 1 || typeof s.id !== 'string' || !s.id || !integer(s.revision) || !object(c) || !['normal', 'review', 'challenge', 'starred', 'practice', 'quick'].includes(c.mode) || !/^\d{4}-\d{2}-\d{2}$/.test(c.day) || typeof c.packVersion !== 'string' || typeof c.rulesVersion !== 'string') return null;
+  if (s.schema !== 1 || typeof s.id !== 'string' || !s.id || !integer(s.revision) || !object(c) || !['normal', 'review', 'challenge', 'starred', 'practice', 'quick', 'stages'].includes(c.mode) || !/^\d{4}-\d{2}-\d{2}$/.test(c.day) || typeof c.packVersion !== 'string' || typeof c.rulesVersion !== 'string') return null;
   if (c.practiceType !== undefined && !types.includes(c.practiceType)) return null;
   if (c.count !== undefined && (!integer(c.count) || c.count < 1 || c.count > 10)) return null;
   if (!object(p) || typeof p.timed !== 'boolean' || typeof p.retry !== 'boolean' || !(p.hearts === null || integer(p.hearts) && p.hearts > 0) || ![null, 3000].includes(p.autoAdvanceCorrectMs) || !['legacy-v1', 'learning-v2'].includes(p.rewardPolicy)) return null;

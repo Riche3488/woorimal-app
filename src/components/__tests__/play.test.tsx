@@ -95,7 +95,7 @@ test('오답 3번이면 판이 끝난다', async () => {
     ...originalChoice,
     key: 'spelling:6'
   }];
-  await render(<PlayScreen questions={qs} onFinish={onFinish} />);
+  await render(<PlayScreen questions={qs} onFinish={onFinish} hearts={3} />);
   for (let i = 0; i < 3; i++) {
     await fireEvent.press(screen.getByText('오똑이'));
     await fireEvent.press(screen.getByText('다음 문제'));
@@ -106,7 +106,7 @@ test('오답 3번이면 판이 끝난다', async () => {
   expect(round.results).toHaveLength(3);
 });
 test('제한 시간이 지나면 하트가 하나 줄어든다', async () => {
-  await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} />);
+  await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} hearts={3} />);
   expect(screen.getAllByLabelText('남은 하트')).toHaveLength(3);
   await advance(timeLimitMs(originalChoice) + 200);
   expect(screen.getAllByLabelText('남은 하트')).toHaveLength(2);
@@ -169,7 +169,7 @@ test('오늘의 문제: 하트를 숨기고 세 번 틀려도 끝까지 푼다',
 });
 describe('모르겠어요', () => {
   test('누르면 하트가 줄고 정답과 모르겠어요가 보인다', async () => {
-    await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} />);
+    await render(<PlayScreen questions={[originalChoice, kbsChoice]} onFinish={jest.fn()} hearts={3} />);
     await fireEvent.press(screen.getByText('모르겠어요'));
     expect(screen.getAllByLabelText('남은 하트')).toHaveLength(2);
     expect(screen.getByText('정답: 오뚝이')).toBeTruthy();
@@ -178,7 +178,7 @@ describe('모르겠어요', () => {
   });
   test('두 번 눌러도 결과는 하나', async () => {
     const onFinish = jest.fn();
-    await render(<PlayScreen questions={[originalChoice]} onFinish={onFinish} />);
+    await render(<PlayScreen questions={[originalChoice]} onFinish={onFinish} hearts={3} />);
     const btn = screen.getByText('모르겠어요');
     await fireEvent.press(btn);
     await fireEvent.press(btn);

@@ -133,3 +133,34 @@ test('snapshot_preserves_choices_and_feedback_and_pause_cancels_auto', () => {
   expect(s.phase).toBe('feedback');
   expect(parseSession(JSON.parse(JSON.stringify(s)))?.round.questions).toEqual([q(1), q(2)]);
 });
+
+const ten = () => Array.from({ length: 10 }, (_, i) => q(i + 1));
+const begin = (mode: 'normal' | 'stages', policy = policyFor(mode)) => createSession(ten(), { mode, day: '2026-12-13', packVersion: 'p', rulesVersion: '1' }, 100, 's', policy);
+const wrong = (s: ReturnType<typeof begin>) => reduceSession(reduceSession(s, { kind: 'answer', input: '나', answeredAt: 200 }), { kind: 'next' });
+test('policyFor: 기본 게임은 하트 없이, 단계 겨루기는 하트 3·다시 풀기 없음', () => {
+  expect(policyFor('normal')).toMatchObject({ hearts: null, timed: true, retry: false });
+  expect(policyFor('stages')).toMatchObject({ hearts: 3, timed: true, retry: false });
+  expect(policyFor('challenge').hearts).toBe(5);
+});
+test('기본 게임은 4번 틀려도 10문제를 다 푼다', () => {
+  let s = begin('normal');
+  for (let i = 0; i < 4; i++) s = wrong(s);
+  expect(s.phase).toBe('question');
+  expect(s.round.index).toBe(4);
+});
+test('단계 겨루기는 세 번째 틀림(시간 초과 포함)에서 끝난다', () => {
+  let s = wrong(wrong(begin('stages')));
+  s = reduceSession(s, { kind: 'tick', deltaMs: 600000 });
+  expect(s.round.hearts).toBe(0);
+  s = reduceSession(s, { kind: 'next' });
+  expect(s.phase).toBe('ready-to-finish');
+  expect(s.round.results.at(-1)?.timedOut).toBe(true);
+});
+test('예전 기본 게임 세션(하트 3)은 저장된 하트대로 끝난다', () => {
+  let s = begin('normal', { ...policyFor('normal'), hearts: 3 });
+  s = wrong(wrong(s));
+  s = reduceSession(s, { kind: 'answer', input: '나', answeredAt: 300 });
+  s = reduceSession(s, { kind: 'next' });
+  expect(s.phase).toBe('ready-to-finish');
+  expect(parseSession(begin('stages'))).not.toBeNull();
+});

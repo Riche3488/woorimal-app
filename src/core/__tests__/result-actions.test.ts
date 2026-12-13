@@ -28,3 +28,4 @@ test('quick_result_restarts_quick', () => expect(resultAction({
   ...context,
   mode: 'quick'
 }, available).mode).toBe('quick'));
+test('단계 겨루기 결과 버튼은 다시 도전', () => expect(resultAction({ ...context, mode: 'stages', practiceType: undefined }, available)).toEqual({ label: '다시 도전', target: 'play', mode: 'stages' }));

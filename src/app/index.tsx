@@ -99,9 +99,9 @@ export default function Home() {
 
       <View style={s.games}>
         <PressableScale onPress={startGame} haptic={haptic} style={[s.game, s.gameDark]} accessibilityRole="button"
-          accessibilityLabel={`기본 게임 · ${session ? '이어 하기' : '10문제 · 하트 3개'}`}>
+          accessibilityLabel={`기본 게임 · ${session ? '이어 하기' : '10문제 · 끝까지'}`}>
           <Text style={[s.gameText, { color: C.grainLight }]} maxFontSizeMultiplier={1.4}>기본 게임</Text>
-          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{session ? '이어 하기' : '10문제 · 하트 3개'}</Text>
+          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{session ? '이어 하기' : '10문제 · 끝까지'}</Text>
         </PressableScale>
         {/* 주제 퍼즐이 없어도 조합 퍼즐을 만들 수 있으므로 항상 표시한다. */}
         <PressableScale onPress={() => router.push('/puzzles')} haptic={haptic} style={[s.game, s.gameLight]} accessibilityRole="button">

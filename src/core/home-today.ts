@@ -11,10 +11,10 @@ export type HomeTodayAction = {
 };
 
 export const MODE_NAMES: Record<RoundMode, string> = {
-  normal: '기본 게임', review: '복습', starred: '담은 문제', practice: '유형 연습', challenge: '오늘의 문제', quick: '가볍게',
+  normal: '기본 게임', review: '복습', starred: '담은 문제', practice: '유형 연습', challenge: '오늘의 문제', quick: '가볍게', stages: '단계 겨루기',
 };
 
-const NORMAL: HomeTodayAction = { title: '한 판 시작', sub: '10문제 · 하트 3개', params: { mode: 'normal' } };
+const NORMAL: HomeTodayAction = { title: '한 판 시작', sub: '10문제 · 끝까지', params: { mode: 'normal' } };
 
 export function homeTodayAction(save: SaveData, pack: AppPack, day: string, quickAvailable: boolean): HomeTodayAction {
   const next = nextLearningAction(save, pack, day);

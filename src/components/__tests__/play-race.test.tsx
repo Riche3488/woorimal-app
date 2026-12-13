@@ -48,7 +48,7 @@ const advance = (ms: number) => act(async () => {
 });
 test('같은 문제에 답이 두 번 들어와도 한 번만 처리하고, 남은 해설 타이머가 다음 문제를 되돌리지 않는다', async () => {
   const onFinish = jest.fn();
-  await render(<PlayScreen questions={[q('a'), q('b'), q('c')]} onFinish={onFinish} />);
+  await render(<PlayScreen questions={[q('a'), q('b'), q('c')]} onFinish={onFinish} hearts={3} />);
   const stalePick = pick!;
   await act(async () => {
     stalePick('오똑이');
