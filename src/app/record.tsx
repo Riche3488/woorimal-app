@@ -13,8 +13,10 @@ import { Image } from 'expo-image';
 import Animated from 'react-native-reanimated';
 import { ART } from '../../assets/art';
 import { enterUp } from '../ui/motion';
+import { useOpenScreen } from '../ui/navigation';
 import { C, paperCard, R, T } from '../ui/theme';
 export default function Record() {
+  const openScreen = useOpenScreen();
   const {
     pack,
     save
@@ -38,7 +40,7 @@ export default function Record() {
           <Item label="푼 문제" value={`${solved}`} />
         </View>
 
-        <Pressable onPress={() => router.push('/words')} style={({
+        <Pressable onPress={() => openScreen('/words')} style={({
         pressed
       }) => [s.row, pressed && {
         opacity: 0.7
@@ -55,7 +57,7 @@ export default function Record() {
             <Text style={s.empty}>아직 기록이 없어요. 한 판 풀어 보세요.</Text>
           </View>}
         {rows.map((r, i) => <Animated.View key={r.type} entering={enterUp(Math.min(i, 6))}>
-          <Pressable onPress={() => router.push({
+          <Pressable onPress={() => openScreen({
           pathname: '/play',
           params: {
             mode: 'practice',

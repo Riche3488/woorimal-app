@@ -8,6 +8,7 @@ import { defaultSave } from '../../data/save';
 import type { Game } from '../../state/GameProvider';
 import type { AppQuestion } from '../../core/types';
 let mockGame: Game;
+let mockBlur: () => void = () => {};
 jest.mock('../../state/GameProvider', () => ({
   useGame: () => mockGame
 }));
@@ -17,6 +18,11 @@ jest.mock('expo-router', () => ({
     replace: jest.fn(),
     back: jest.fn(),
     canDismiss: () => false
+  },
+  // 화면이 보일 때 켜지고, mockBlur()로 다른 화면에 가려진 것처럼 정리한다.
+  useFocusEffect: (cb: () => void | (() => void)) => {
+    const { useEffect } = require('react');
+    useEffect(() => { const clean = cb(); mockBlur = () => clean?.(); return clean; }, [cb]);
   }
 }));
 jest.mock('react-native-safe-area-context', () => ({
@@ -186,6 +192,21 @@ describe('결과 화면의 알림 권유와 리뷰 요청', () => {
     await wait();
     expect(StoreReview.requestReview).toHaveBeenCalledTimes(1);
     expect(updateSettings).toHaveBeenCalledWith({ reviewAskedDay: '2026-12-16', reviewAsks: 1 });
+  });
+  test('리뷰 창을 띄우기 전에 다른 화면으로 넘어가면 요청하지 않는다', async () => {
+    await show({ reminderOffered: true });
+    await act(async () => { mockBlur(); });
+    await wait();
+    expect(StoreReview.requestReview).not.toHaveBeenCalled();
+    expect(updateSettings).not.toHaveBeenCalledWith(expect.objectContaining({ reviewAsks: 1 }));
+  });
+  test('지난 결과를 다음 날 열어도 쓰지 않은 도토리를 썼다고 하지 않는다', async () => {
+    await show({ reminderOffered: true });
+    const yesterday = new Date(2026, 11, 15, 18).getTime();
+    mockGame.save.streak = { days: 4, lastDay: '2026-12-15', freezes: 1 };
+    mockGame.save.lastOutcome = { ...mockGame.save.lastOutcome!, completedAt: yesterday, streakBefore: { days: 3, lastDay: '2026-12-14', freezes: 1 } };
+    await screen.rerender(<Result />);
+    expect(screen.queryByText(/도토리로 연속 기록을 지켰어요/)).toBeNull();
   });
   test('최근 결과를 다시 볼 때는 둘 다 나오지 않는다', async () => {
     await show({}, now - 3_600_000);

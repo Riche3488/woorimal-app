@@ -34,10 +34,11 @@ export type NudgeInput = {
   goalComplete?: boolean;
   includeGoal?:boolean;
 };
-// 판 전 연속 기록(before)과 지금(after)을 견주어 이번 판에서 쓴 도토리·새로 모은 도토리를 센다.
-export function streakNudge(before: Streak | undefined, after: Streak, today: string): { freezesUsed: number; freezeEarned: boolean } {
-  if (!before) return { freezesUsed: 0, freezeEarned: false };
-  const used = freezesUsed(before, today);
+// 판 전 연속 기록(before)과 지금(after)을 견주어 그 판에서 쓴 도토리·새로 모은 도토리를 센다.
+// day는 판을 끝낸 날이다. 그 뒤에 연속 기록이 또 바뀌었으면 그 판의 몫을 가릴 수 없어 세지 않는다.
+export function streakNudge(before: Streak | undefined, after: Streak, day: string): { freezesUsed: number; freezeEarned: boolean } {
+  if (!before || after.lastDay !== day) return { freezesUsed: 0, freezeEarned: false };
+  const used = freezesUsed(before, day);
   return { freezesUsed: used, freezeEarned: (after.freezes ?? 0) > (before.freezes ?? 0) - used };
 }
 export function resultNudges(i: NudgeInput): string[] {

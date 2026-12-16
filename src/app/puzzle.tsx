@@ -4,13 +4,14 @@
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Shake } from '../components/art';
 import { boardChosung, boardProgress, boardLetters, buildGrid, cellKey, CHANCE_BONUS_MAX, chanceCount, CROSSWORD_LEVELS as LEVEL_LABELS, emptyCrossword, entryCells, entryPattern, isComplete, showChosung, solveEntry } from '../core/crossword';
 import { localDay } from '../core/growth';
 import { normalizeAnswer } from '../core/grading';
 import { useGame } from '../state/GameProvider';
+import { useRevealAnswer } from '../ui/keyboard';
 import { C, paperCard, R, T } from '../ui/theme';
 const GUTTER = 18;
 export default function Puzzle() {
@@ -42,6 +43,7 @@ export default function Puzzle() {
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'error'>('idle');
   const pendingSave = useRef<(() => Promise<void>) | null>(null);
   const busy = useRef(false);
+  const { scrollRef, onScrollLayout, onAnswerLayout } = useRevealAnswer();
   const runSave = async (operation: () => Promise<void>) => {
     if (busy.current) return;
     busy.current = true;
@@ -143,7 +145,8 @@ export default function Puzzle() {
         <Text style={s.title} numberOfLines={1}>{board.theme}</Text>
         <Text style={s.level}>{LEVEL_LABELS[board.level]}</Text>
       </View>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+      <KeyboardAvoidingView behavior="padding" testID="keyboard-area" style={s.area}>
+      <ScrollView ref={scrollRef} onLayout={onScrollLayout} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         {saveStatus === 'saving' && <Text>저장 중…</Text>}
         {saveStatus === 'error' && <View accessibilityRole="alert"><Text>아직 저장하지 못했어요</Text><Pressable accessibilityRole="button" onPress={() => {
           if (pendingSave.current) void runSave(pendingSave.current);
@@ -188,7 +191,7 @@ export default function Puzzle() {
                 <Text style={s.noteTitle}>{n.title}</Text>
                 <Text style={s.body}>{n.text}</Text>
               </View>)}
-          </View> : <Shake trigger={feedback && !feedback.ok ? feedback.n : 0}>
+          </View> : <View onLayout={onAnswerLayout}><Shake trigger={feedback && !feedback.ok ? feedback.n : 0}>
             <View style={s.input}>
               <Text style={s.clueHead}>{entry.num} {entry.dir === 'across' ? '가로' : '세로'} · {Array.from(entry.answer).length}글자</Text>
               <Text style={s.clue}>{entry.clue}</Text>
@@ -210,7 +213,7 @@ export default function Puzzle() {
                   </View>
                 </>}
             </View>
-          </Shake>}
+          </Shake></View>}
 
         {(['across', 'down'] as const).map(dir => <View key={dir} style={s.clues}>
             <Text style={s.cluesTitle}>{dir === 'across' ? '가로' : '세로'}</Text>
@@ -228,9 +231,13 @@ export default function Puzzle() {
         })}
           </View>)}
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>;
 }
 const s = StyleSheet.create({
+  area: {
+    flex: 1
+  },
   screen: {
     flex: 1,
     backgroundColor: C.bg

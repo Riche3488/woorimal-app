@@ -12,7 +12,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 jest.mock('../../data/pack-store', () => ({ loadPack: jest.fn(), refreshPack: jest.fn() }));
 
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ router: { push: (...a: unknown[]) => mockPush(...a), back: jest.fn() } }));
+// push하면 그 화면에 다녀온 것으로 친다.
+const mockFocus = new Set<() => void>();
+jest.mock('expo-router', () => ({ useFocusEffect: (cb: () => void) => { mockFocus.add(cb); }, router: { push: (...a: unknown[]) => { mockPush(...a); mockFocus.forEach(cb => cb()); }, back: jest.fn() } }));
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: ({ children }: { children: unknown }) => children }));
 
 const DAY = 86_400_000;

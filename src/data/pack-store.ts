@@ -8,6 +8,9 @@ export type PackCache = { read(): Promise<string | null>; write(text: string): P
 
 type FetchFn = (url: string) => Promise<Response>;
 const WEB_CACHE_KEY = 'woorimal.pack.v1';
+// 받아 보니 쓸 수 없던(지금 것보다 오래됐거나 문제 수가 크게 준) 묶음. 앱을 켤 때마다 같은 묶음을 다시 받지 않게 적어 둔다.
+// 판단은 지금 묶음에 달렸으므로 두 버전을 함께 적는다: 앱 업데이트로 내장 묶음이 바뀌면 다시 판단한다.
+const REJECTED_KEY = 'woorimal.pack.rejected.v1';
 
 // 임시 파일에 다 쓴 뒤 이름을 바꿔, 쓰다 끊겨도 기존 캐시가 깨지지 않게 한다.
 export const fileCache: PackCache = {
@@ -53,11 +56,18 @@ export async function refreshPack(current: AppPack, fetchFn: FetchFn = fetch, ca
     const info = await head.json();
     if (info?.schema !== 1 || typeof info.version !== 'string' || info.version === current.version) return null;
     if (typeof info.minApp === 'number' && info.minApp > APP_PACK_COMPAT) return null;
+    const pair = `${current.version}:${info.version}`;
+    if (await AsyncStorage.getItem(REJECTED_KEY) === pair) return null;
     const res = await fetchFn(`${PACK_BASE_URL}pack.json`);
     if (!res.ok) return null;
     const text = await res.text();
     const next = parsePack(JSON.parse(text));
-    if (!next || !acceptUpdate(current, next)) return null;
+    if (!next) return null;
+    if (!acceptUpdate(current, next)) {
+      // 배포가 막 바뀌는 중이면 version.json과 다른 묶음이 올 수 있다. 그때는 적지 않고 다음에 다시 본다.
+      if (next.version === info.version) await AsyncStorage.setItem(REJECTED_KEY, pair);
+      return null;
+    }
     await cache.write(text);
     return next;
   } catch {

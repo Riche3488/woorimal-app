@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, BackHandler, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { TYPE_LABELS } from '../core/labels';
 import type { Round } from '../core/round';
 import { createSession, policyFor, type SessionSnapshot } from '../core/session';
@@ -8,6 +8,7 @@ import { correctInput, wrongInput } from '../core/testmode';
 import { timeLimitMs } from '../core/timing';
 import type { AnswerInput, AppQuestion } from '../core/types';
 import { usePlaySession } from '../state/usePlaySession';
+import { useRevealAnswer } from '../ui/keyboard';
 import { C, paperCard, R, T } from '../ui/theme';
 import { ChoiceAnswer, ChoiceReview, SpacingAnswer, TypedAnswer } from './answers';
 import { stageOf, STAGE_SIZE } from '../core/stages';
@@ -22,6 +23,7 @@ type Props = {
   initialSession?: SessionSnapshot;
   onCheckpoint?(s: SessionSnapshot): Promise<SessionSnapshot | void>;
   onExit?(): void;
+  focused?: boolean; // 다른 화면에 가려지면 false. 보이지 않는 동안 시간이 흐르지 않게 멈춘다
   haptics?: boolean;
   testMode?: boolean;
   hearts?: number;
@@ -37,6 +39,7 @@ export function PlayScreen({
   initialSession,
   onCheckpoint,
   onExit,
+  focused = true,
   haptics = true,
   testMode = false,
   hearts,
@@ -92,6 +95,27 @@ export function PlayScreen({
       });
     }
   }, [phase, saveStatus, session.paused, onFinish, round, finishError]);
+  useEffect(() => {
+    if (!focused) dispatch({
+      kind: 'pause'
+    });
+  }, [focused, dispatch]);
+  const { scrollRef, onScrollLayout, onAnswerLayout, onInputLayout } = useRevealAnswer();
+  // 저장이 안 되면(저장 공간 부족 등) 알리고, 다시 저장하거나 그냥 나갈 수 있게 한다.
+  const saveAndExit = useCallback(() => {
+    control.pauseAndSave().then(() => onExit?.(), () => Alert.alert('아직 저장하지 못했어요', '지금 나가면 마지막으로 저장한 곳부터 이어 풀어요. 휴대폰 저장 공간을 확인해 주세요.', [{
+      text: '머무르기',
+      style: 'cancel'
+    }, {
+      text: '저장하지 않고 나가기',
+      onPress: () => onExit?.()
+    }, {
+      text: '다시 저장',
+      onPress: () => saveAndExit()
+    }], {
+      cancelable: false
+    }));
+  }, [control.pauseAndSave, onExit]);
   const exit = useCallback(() => {
     dispatch({
       kind: 'pause'
@@ -104,13 +128,11 @@ export function PlayScreen({
       })
     }, {
       text: '멈추고 홈으로',
-      onPress: () => {
-        void control.pauseAndSave().then(onExit).catch(() => {});
-      }
+      onPress: saveAndExit
     }], {
       cancelable: false
     });
-  }, [dispatch, control.pauseAndSave, onExit]);
+  }, [dispatch, saveAndExit]);
   useEffect(() => {
     if (!onExit) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -128,7 +150,7 @@ export function PlayScreen({
     answeredAt: Date.now()
   });
   if (!q) return null;
-  return <View style={s.screen}>
+  return <KeyboardAvoidingView behavior="padding" testID="keyboard-area" style={s.area}><View style={s.screen}>
     <View style={s.top}>
       {mode === 'stages' && round.hearts !== null ? <Text style={s.chances} accessibilityLabel={`남은 기회 ${round.hearts}번`}>{'●'.repeat(round.hearts)}{'○'.repeat(Math.max(0, (session.policy.hearts ?? 0) - round.hearts))}</Text> : showHearts && round.hearts !== null ? <Hearts hearts={round.hearts} /> : <Text style={s.progress}>{mode === 'challenge' ? '오늘의 문제' : mode === 'normal' ? '기본 게임' : '차근차근 학습'}</Text>}
       <Text style={s.progress}>{Math.min(round.index + (phase === 'question' ? 1 : 0), questions.length)} / {questions.length}</Text>
@@ -143,7 +165,7 @@ export function PlayScreen({
     {finishError && <View accessibilityRole="alert" style={s.notice}><Text>결과를 저장하지 못했어요</Text><Pressable onPress={() => setFinishError(false)} accessibilityRole="button"><Text>다시 시도</Text></Pressable></View>}
     {session.paused ? <View style={s.paused}><Text style={s.prompt}>잠시 멈췄어요</Text><Text>입력과 남은 시간을 이어갈 수 있어요.</Text><Pressable accessibilityRole="button" onPress={() => dispatch({
         kind: 'resume'
-      })} style={s.button}><Text style={s.buttonText}>이어서 풀기</Text></Pressable></View> : <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
+      })} style={s.button}><Text style={s.buttonText}>이어서 풀기</Text></Pressable></View> : <ScrollView ref={scrollRef} onLayout={onScrollLayout} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
       {round.streak>=3&&phase==='question'&&<Text style={s.link}>🔥 {round.streak}연속 정답</Text>}
       <Text style={s.link}>{TYPE_LABELS[q.type]}{q.label ? ` · ${q.label}` : ''}</Text>
       <View style={s.card}><Text style={s.prompt}>{q.prompt}</Text><SourceNote source={q.source} /></View>
@@ -155,19 +177,19 @@ export function PlayScreen({
           deltaMs: timeLimitMs(q) + 1,
           answeredAt: Date.now()
         })}><Text>시간 초과로 넘기기</Text></Pressable></View>}
-      {(phase === 'question' || phase === 'retry') && <View key={`${q.key}-${phase}`}>
+      {(phase === 'question' || phase === 'retry') && <View key={`${q.key}-${phase}`} onLayout={q.kind === 'typed' ? onAnswerLayout : undefined}>
         {phase === 'retry' && <Text style={s.prompt}>아쉬워요. 한 번 더 생각해 볼까요?</Text>}
         {q.kind === 'choice' && <ChoiceAnswer choices={q.choices ?? []} disabled={saveStatus === 'error'} onPick={input => phase === 'retry' ? dispatch({
           kind: 'retry',
           input
         }) : submit(input)} />}
-        {q.kind === 'typed' && <TypedAnswer chosung={q.hint?.chosung} value={typeof session.draft === 'string' ? session.draft : ''} onChange={input => dispatch({
+        {q.kind === 'typed' && <View onLayout={onInputLayout}><TypedAnswer chosung={q.hint?.chosung} value={typeof session.draft === 'string' ? session.draft : ''} onChange={input => dispatch({
           kind: 'draft',
           input
         })} disabled={saveStatus === 'error'} onSubmit={input => phase === 'retry' ? dispatch({
           kind: 'retry',
           input
-        }) : submit(input)} />}
+        }) : submit(input)} /></View>}
         {q.kind === 'spacing' && <SpacingAnswer syllables={q.syllables ?? []} value={Array.isArray(session.draft) ? session.draft : undefined} onChange={input => dispatch({
           kind: 'draft',
           input
@@ -203,9 +225,12 @@ export function PlayScreen({
       } : undefined} />}
       {saveStatus === 'saving' && <Text style={s.time}>저장 중…</Text>}
     </ScrollView>}
-  </View>;
+  </View></KeyboardAvoidingView>;
 }
 const s = StyleSheet.create({
+  area: {
+    flex: 1
+  },
   screen: {
     flex: 1,
     backgroundColor: C.bg,

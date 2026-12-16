@@ -12,6 +12,7 @@ import { Image } from 'expo-image';
 import Animated from 'react-native-reanimated';
 import { ART } from '../../assets/art';
 import { enterUp } from '../ui/motion';
+import { useOpenScreen } from '../ui/navigation';
 import { C, paperCard, R, T } from '../ui/theme';
 const EMPTY: Record<NotebookFilter, string> = {
   review: '틀린 문제가 여기에 모여요',
@@ -35,6 +36,7 @@ export default function Notebook() {
     counts,
     toggleStar
   } = useGame();
+  const openScreen = useOpenScreen();
   const [tab, setTab] = useState<NotebookFilter>('review');
   const [open, setOpen] = useState<string | null>(null);
   const today = localDay(new Date());
@@ -73,7 +75,7 @@ export default function Notebook() {
       paddingHorizontal: 20,
       paddingVertical: 8
     }}>하트와 시간제한 없이 풀어요. 예정일 전에 맞히면 기억 단계는 유지돼요.</Text>
-      {play && <Pressable disabled={!play.on} onPress={() => router.push({
+      {play && <Pressable disabled={!play.on} onPress={() => openScreen({
       pathname: '/play',
       params: {
         mode: play.mode

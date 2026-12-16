@@ -1,6 +1,7 @@
 import { parsePack, choosePack, acceptUpdate, APP_PACK_COMPAT } from '../pack';
 import { refreshPack, type PackCache } from '../../data/pack-store';
 import type { AppPack } from '../types';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const makePack = (version = 'aaaaaaaaaaaa'): AppPack => ({
   schema: 1, version, generatedAt: '2026-11-19T00:00:00.000Z', counts: { total: 2 },
@@ -102,6 +103,7 @@ describe('acceptUpdate', () => {
 });
 
 describe('refreshPack', () => {
+  beforeEach(() => AsyncStorage.clear());
   const memoryCache = (): PackCache & { saved: string | null } => {
     const c = { saved: null as string | null, read: async () => c.saved, write: async (t: string) => { c.saved = t; } };
     return c;
@@ -142,6 +144,28 @@ describe('refreshPack', () => {
       .mockResolvedValueOnce(respond(next));
     await expect(refreshPack(makePack(), fetchFn, cache)).resolves.toBeNull();
     expect(cache.saved).toBeNull();
+  });
+  test('한 번 거절한 묶음은 다음 실행에서 다시 내려받지 않고, 다른 버전이 나오면 받는다', async () => {
+    const cache = memoryCache();
+    let remote = { ...makePack('bbbbbbbbbbbb'), generatedAt: '2020-01-01T00:00:00.000Z' };
+    const downloads: string[] = [];
+    const fetchFn = async (url: string) => {
+      if (url.endsWith('version.json')) return respond({ schema: 1, version: remote.version, url: 'pack.json' });
+      downloads.push(remote.version);
+      return respond(remote);
+    };
+    await refreshPack(makePack(), fetchFn, cache);
+    await refreshPack(makePack(), fetchFn, cache);
+    expect(downloads).toEqual(['bbbbbbbbbbbb']);
+    remote = { ...makePack('cccccccccccc'), generatedAt: '2026-11-20T00:00:00.000Z' };
+    await expect(refreshPack(makePack(), fetchFn, cache)).resolves.toEqual(remote);
+  });
+  test('내장 묶음이 바뀌면 전에 거절한 묶음도 다시 판단한다', async () => {
+    const cache = memoryCache();
+    const remote = { ...makePack('bbbbbbbbbbbb'), generatedAt: '2026-11-18T00:00:00.000Z' };
+    const fetchFn = async (url: string) => respond(url.endsWith('version.json') ? { schema: 1, version: remote.version, url: 'pack.json' } : remote);
+    await expect(refreshPack(makePack(), fetchFn, cache)).resolves.toBeNull();
+    await expect(refreshPack({ ...makePack('dddddddddddd'), generatedAt: '2026-11-01T00:00:00.000Z' }, fetchFn, cache)).resolves.toEqual(remote);
   });
   test('새 버전이 유효하면 캐시에 쓰고 돌려준다', async () => {
     const cache = memoryCache();
@@ -202,4 +226,9 @@ test('내장 묶음: 카드·퍼즐이 하나도 빠지지 않고 검사를 통�
   expect(parsed.cards!.length).toBe(bundled.cards.length);
   expect(parsed.crosswords!.length).toBe(bundled.crosswords.length);
   expect(parsed.crosswords!.length).toBeGreaterThan(0);
+});
+
+test('내장 묶음: 직접 입력하는 정답에 괄호 병기가 없다(적힌 그대로 쳐야 맞는 답이 되지 않게)', () => {
+  const bundled: AppPack = require('../../../assets/pack.json');
+  expect(bundled.questions.filter(q => q.kind === 'typed' && /[()]/.test(q.answer)).map(q => q.key)).toEqual([]);
 });

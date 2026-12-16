@@ -62,3 +62,12 @@ test('streakNudge: 판 전 연속 기록과 견주어 쓴 도토리·새로 모�
   expect(streakNudge({ days: 7, lastDay: '2026-11-22', freezes: 1 }, { days: 7, lastDay: '2026-11-22', freezes: 1 }, '2026-11-22')).toEqual({ freezesUsed: 0, freezeEarned: false });
   expect(streakNudge(undefined, { days: 7, lastDay: '2026-11-22', freezes: 1 }, '2026-11-22')).toEqual({ freezesUsed: 0, freezeEarned: false });
 });
+
+test('streakNudge: 판을 끝낸 날 뒤에 연속 기록이 바뀌었으면 그 판의 도토리로 세지 않는다', () => {
+  const { streakNudge } = require('../goals');
+  const before = { days: 3, lastDay: '2026-12-13', freezes: 1 };
+  // 14일에 끝낸 판: 빠진 날이 없으니 도토리를 쓰지 않았다.
+  expect(streakNudge(before, { days: 4, lastDay: '2026-12-14', freezes: 1 }, '2026-12-14')).toEqual({ freezesUsed: 0, freezeEarned: false });
+  // 그 뒤 퍼즐 등으로 15일 연속 기록에서 도토리를 받았어도 14일 판의 것이 아니다.
+  expect(streakNudge(before, { days: 7, lastDay: '2026-12-17', freezes: 2 }, '2026-12-14')).toEqual({ freezesUsed: 0, freezeEarned: false });
+});

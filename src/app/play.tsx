@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,6 +23,7 @@ export default function Play() {
     count?: string;
   }>();
   const game = useGame();
+  const focused = useIsFocused();
   const started = useRef(false);
   const [accepted, setAccepted] = useState(mode === 'resume');
   const [message, setMessage] = useState('문제를 준비하고 있어요');
@@ -50,7 +51,7 @@ export default function Play() {
   }}>
     {session && accepted ? <PlayScreen key={session.id} questions={session.round.questions} initialSession={session} onCheckpoint={s => game.sessions!.checkpoint(s)} onFinish={async () => {
       await game.sessions!.finish(session.id);
-    }} onExit={home} haptics={game.save.settings.haptics} testMode={TEST_MODE_OK && game.save.settings.testMode} showHearts={session.context.mode !== 'challenge'} starred={key => !!game.save.progress.stats[key]?.starred} onToggleStar={game.toggleStar} onReport={report} /> : <View style={{
+    }} onExit={home} focused={focused} haptics={game.save.settings.haptics} testMode={TEST_MODE_OK && game.save.settings.testMode} showHearts={session.context.mode !== 'challenge'} starred={key => !!game.save.progress.stats[key]?.starred} onToggleStar={game.toggleStar} onReport={report} /> : <View style={{
       flex: 1,
       padding: 24,
       justifyContent: 'center',

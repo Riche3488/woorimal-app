@@ -1,6 +1,6 @@
 // 결과: 정답 수·정답률·얻은 낱알, 경험치 바, 레벨업·곳간 변화 연출, 다음 목표·외운 문제 안내, 틀린 문제 보기(⭐ 담기).
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -77,8 +77,12 @@ export default function Result() {
   const { updateSettings } = game;
   useEffect(() => {
     if (prompt === 'reminder') updateSettings({ reminderOffered: true });
-    if (prompt !== 'review') return;
-    // 결과(레벨업이면 연출까지)를 본 뒤에 요청한다. 그 전에 화면을 떠나면 다음 기회로 미룬다.
+    // 처음 열 때 정한 값으로 한 번만 돈다.
+  }, []);
+  const reviewDone = useRef(prompt !== 'review');
+  useFocusEffect(useCallback(() => {
+    if (reviewDone.current) return;
+    // 결과(레벨업이면 연출까지)를 본 뒤에 요청한다. 그 전에 다른 화면으로 넘어가면(곳간 꾸미기 등) 다음 기회로 미룬다.
     const timer = setTimeout(() => {
       updateSettings({
         reviewAskedDay: localDay(new Date()),
@@ -86,9 +90,12 @@ export default function Result() {
       });
       void requestStoreReview();
     }, leveledUp ? 5000 : 2000);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      reviewDone.current = true;
+    };
     // 처음 열 때 정한 값으로 한 번만 돈다.
-  }, []);
+  }, []));
   if (!lastRound) {
     return <SafeAreaView style={s.screen}><Pressable onPress={goHome}><Text style={s.link}>홈으로</Text></Pressable></SafeAreaView>;
   }
@@ -105,7 +112,7 @@ export default function Result() {
   const action = resultAction(context, game.counts);
   const daily = dailyProgress(save.activity, today);
   const tomorrow = Object.values(save.progress.stats).filter(s => s.box > 0 && s.dueDay === addDays(today, 1)).length;
-  const streak = streakNudge(save.lastOutcome?.streakBefore ?? previousSave?.streak, save.streak, today);
+  const streak = streakNudge(save.lastOutcome?.streakBefore ?? previousSave?.streak, save.streak, outcome ? localDay(new Date(outcome.completedAt)) : today);
   const nudges = resultNudges({
     beforeGrains,
     afterGrains,

@@ -1,6 +1,5 @@
 // 홈: 디오라마(오른쪽에 곳간 꾸미기·낱말 도감) → 상태 한 줄(연속·오늘 목표·도토리) → 지금 할 일
 // → 기본 게임·퍼즐 → 오답노트. 누를 곳을 늘리지 않고 매일 할 일을 첫 화면에 둔다.
-import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -18,10 +17,12 @@ import { pickQuickRound } from '../core/quick-play';
 import { stagesPlayable } from '../core/stages';
 import { useGame } from '../state/GameProvider';
 import { enterUp } from '../ui/motion';
+import { useOpenScreen } from '../ui/navigation';
 import { C, elevation, paperCard, R, T } from '../ui/theme';
 
 export default function Home() {
   const game = useGame();
+  const open = useOpenScreen();
   const { pack, save, counts } = game;
   const lv = levelFor(save.totalGrains);
   const newDecos = newDecorations(save).length;
@@ -43,8 +44,8 @@ export default function Home() {
   // 단계 겨루기 판은 단계 겨루기 카드로만 이어 한다. 다른 판은 지금처럼 기본 게임 버튼으로 이어 한다.
   const stageSession = session?.context.mode === 'stages';
   const gameSession = !!session && !stageSession;
-  const startGame = () => router.push({ pathname: '/play', params: { mode: gameSession ? 'resume' : 'normal' } });
-  const startStages = () => router.push({ pathname: '/play', params: { mode: stageSession ? 'resume' : 'stages' } });
+  const startGame = () => open({ pathname: '/play', params: { mode: gameSession ? 'resume' : 'normal' } });
+  const startStages = () => open({ pathname: '/play', params: { mode: stageSession ? 'resume' : 'stages' } });
   const streakText = streak > 0 ? `🔥 ${streak}일 연속` : '오늘 첫 학습을 시작해요';
   const goalText = daily.complete ? '오늘 목표 달성 ✓' : `오늘 ${Math.min(5, daily.learned)}/5 ${[0, 1, 2].map(i => i < daily.milestones ? '●' : '○').join('')}`;
   const statusLabel = [streak > 0 ? `${streak}일 연속` : '오늘 첫 학습을 시작해요',
@@ -56,8 +57,8 @@ export default function Home() {
       <View style={s.header}>
         <Text style={s.title}>우리말 곳간</Text>
         <View style={s.links}>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/record')} hitSlop={8} style={s.link}><Text style={s.linkText}>기록</Text></Pressable>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/settings')} hitSlop={8} style={s.link}><Text style={s.linkText}>설정</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => open('/record')} hitSlop={8} style={s.link}><Text style={s.linkText}>기록</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => open('/settings')} hitSlop={8} style={s.link}><Text style={s.linkText}>설정</Text></Pressable>
         </View>
       </View>
 
@@ -75,13 +76,13 @@ export default function Home() {
           </Animated.View>
         </View>
         <View style={s.side}>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/collection')} style={s.sideButton}
+          <Pressable accessibilityRole="button" onPress={() => open('/collection')} style={s.sideButton}
             accessibilityLabel={`곳간 꾸미기, 장식 ${save.decorations.unlocked.length}/${DECORATION_IDS.length}${newDecos > 0 ? `, 새 장식 ${newDecos}개` : ''}`}>
             <Text style={s.sideTitle} maxFontSizeMultiplier={1.3}>곳간{'\n'}꾸미기</Text>
             <Text style={s.sideSub} maxFontSizeMultiplier={1.3}>{save.decorations.unlocked.length}/{DECORATION_IDS.length}</Text>
             {newDecos > 0 && <View style={s.newBadge}><Text style={s.newBadgeText}>NEW</Text></View>}
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/words')} style={s.sideButton}
+          <Pressable accessibilityRole="button" onPress={() => open('/words')} style={s.sideButton}
             accessibilityLabel={`낱말 도감, 낱말 ${words.total}개 중 ${words.discovered}개 · ${wordsPercent}`}>
             <Text style={s.sideTitle} maxFontSizeMultiplier={1.3}>낱말{'\n'}도감</Text>
             <Text style={s.sideSub} maxFontSizeMultiplier={1.3}>{wordsPercent}</Text>
@@ -97,7 +98,7 @@ export default function Home() {
       </View>
 
       <Animated.View entering={enterUp(1)} style={s.today}>
-        <PressableScale onPress={() => router.push({ pathname: '/play', params: todo.params })} haptic={haptic} style={s.primary}
+        <PressableScale onPress={() => open({ pathname: '/play', params: todo.params })} haptic={haptic} style={s.primary}
           accessibilityRole="button" accessibilityLabel={`${todo.title} · ${todo.sub}`}>
           <Text style={s.primaryText}>{todo.title}</Text>
           <Text style={s.primarySub}>{todo.sub}</Text>
@@ -111,7 +112,7 @@ export default function Home() {
           <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{gameSession ? '이어 하기' : '10문제 · 끝까지'}</Text>
         </PressableScale>
         {/* 주제 퍼즐이 없어도 조합 퍼즐을 만들 수 있으므로 항상 표시한다. */}
-        <PressableScale onPress={() => router.push('/puzzles')} haptic={haptic} style={[s.game, s.gameLight]} accessibilityRole="button">
+        <PressableScale onPress={() => open('/puzzles')} haptic={haptic} style={[s.game, s.gameLight]} accessibilityRole="button">
           <Text style={s.gameText} maxFontSizeMultiplier={1.4}>가로세로 퍼즐</Text>
           <Text style={s.gameSub}>낱말을 이어요</Text>
         </PressableScale>
@@ -123,7 +124,7 @@ export default function Home() {
       </View>
 
       <View style={s.moreActions}>
-        <Pressable accessibilityRole="button" onPress={() => router.push('/notebook')} style={s.row}>
+        <Pressable accessibilityRole="button" onPress={() => open('/notebook')} style={s.row}>
           <Text style={s.rowTitle}>오답노트</Text>
           <Text style={[s.rowSub, counts.due > 0 && { color: C.accent }]}>오늘 복습 {counts.due}개</Text>
           <Text style={s.chev}>›</Text>
@@ -133,7 +134,7 @@ export default function Home() {
         '이 판을 끝낼까요?', '푼 문제 기록은 남고, 완료하지 않은 판의 낱알은 받지 않아요.',
         [{ text: '취소', style: 'cancel' }, { text: '이 판 끝내기', onPress: () => { void game.sessions?.discard(session.id).catch(() => {}); } }],
       )}><Text style={s.rowSub}>진행 중인 판 끝내기</Text></Pressable>}
-      {!session && save.lastOutcome && <Pressable accessibilityRole="button" onPress={() => router.push('/result')} style={s.footerLink}>
+      {!session && save.lastOutcome && <Pressable accessibilityRole="button" onPress={() => open('/result')} style={s.footerLink}>
         <Text style={s.rowSub}>최근 결과 보기</Text>
       </Pressable>}
     </ScrollView>

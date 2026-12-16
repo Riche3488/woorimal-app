@@ -7,10 +7,12 @@ import { defaultSave } from '../../data/save';
 import type { Game } from '../../state/GameProvider';
 
 let mockGame: Game;
+const mockFocus = new Set<() => void>();
 jest.mock('../../state/GameProvider', () => ({ useGame: () => mockGame }));
 jest.mock('expo-router', () => ({
-  router: { push: jest.fn() },
-  useFocusEffect: jest.fn(),
+  // push하면 그 화면에 다녀온 것으로 친다(홈이 다시 보여 다음 버튼을 누를 수 있다).
+  router: { push: jest.fn(() => mockFocus.forEach(cb => cb())) },
+  useFocusEffect: (cb: () => void) => { mockFocus.add(cb); },
 }));
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaView: ({ children }: { children: React.ReactNode }) => children,
@@ -27,6 +29,7 @@ const question: AppQuestion = {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFocus.clear();
   mockGame = {
     pack: {
       schema: 1, version: 'test', generatedAt: '', counts: {}, questions: [question],

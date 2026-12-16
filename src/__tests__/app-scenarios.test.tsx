@@ -2,7 +2,8 @@
 // 사용자가 겪는 흐름(메뉴 이동, 한 판, 하트 소진·담기, 껐다 켜고 이어 하기, 판 끝내기, 레벨업 결과 왕복,
 // 깨진 저장, 설정 유지, 퍼즐, 연속 학습)이 끝까지 정상인지 본다. 도구는 src/test-utils/app-harness.tsx.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { Alert } from 'react-native';
 import { addDays, localDay, xpForLevel } from '../core/growth';
 import { SAVE_KEY } from '../data/save';
@@ -248,4 +249,31 @@ test('어제 학습했다면 오늘 한 판으로 연속 학습이 2일이 되�
   await playRound([true]);
   await pressRole('홈');
   await screen.findByText('🔥 1일 연속');
+});
+
+test('게임 버튼을 빠르게 두 번 눌러도 판은 하나만 열리고, 홈에 돌아오면 다시 열 수 있다', async () => {
+  await testMode();
+  await openApp();
+  await waitForHome();
+  const button = await screen.findByRole('button', { name: /^기본 게임/ });
+  await act(async () => { fireEvent.press(button); fireEvent.press(button); });
+  await screen.findAllByText(/정답 제출/);
+  expect(screen.getAllByText('정답 제출')).toHaveLength(1);
+  await playRound([true]);
+  await pressRole('홈');
+  await waitForHome();
+  await pressRole(/^기본 게임/);
+  await screen.findByText(/정답 제출/);
+});
+
+test('다른 화면에 가려진 판은 멈춘다(보이지 않는 동안 시간이 흐르지 않는다)', async () => {
+  await testMode();
+  await openApp();
+  await waitForHome();
+  await pressRole(/^기본 게임/);
+  await screen.findByText(/정답 제출/);
+  // 판을 다시 읽으면 늘 멈춘 상태로 바뀌므로 paused 대신, 멈춤이 저장되며 오르는 revision을 본다.
+  const before = (await storedSave()).activeSession!.revision;
+  await act(async () => { router.push('/settings'); });
+  await waitFor(async () => expect((await storedSave()).activeSession!.revision).toBeGreaterThan(before));
 });
