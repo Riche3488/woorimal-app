@@ -12,6 +12,11 @@ import { resultNudges, streakNudge, todayRounds } from '../core/goals';
 import { barnFor, currentStreak, levelFor, localDay } from '../core/growth';
 import { sourceNote, TYPE_LABELS } from '../core/labels';
 import { newlyMastered } from '../core/progress';
+import { ReminderOffer } from '../components/ReminderOffer';
+import { shouldOfferReminder } from '../core/reminder';
+import { justFinished, shouldAskReview } from '../core/review';
+import { Notifications } from '../data/reminder';
+import { requestStoreReview } from '../data/review';
 import { useGame } from '../state/GameProvider';
 import { resultAction } from '../core/result-actions';
 import { dailyProgress } from '../core/activity';
@@ -56,6 +61,34 @@ export default function Result() {
   const barStyle = useAnimatedStyle(() => ({
     width: `${Math.max(0.02, bar.value) * 100}%`
   }));
+  // 알림 권유와 리뷰 요청은 이 화면을 연 순간에 한 번만 정한다. 한 화면에서 둘 다 하지 않는다.
+  const [prompt] = useState<'reminder' | 'review' | null>(() => {
+    const day = game.today ?? localDay(new Date());
+    const fresh = justFinished(save.lastOutcome?.completedAt, Date.now());
+    const reminder = shouldOfferReminder({
+      settings: save.settings,
+      goalComplete: dailyProgress(save.activity, day).complete,
+      justFinished: fresh,
+      supported: Notifications !== null
+    });
+    if (reminder) return 'reminder';
+    return shouldAskReview({ save, today: day, justFinished: fresh, offeringReminder: reminder }) ? 'review' : null;
+  });
+  const { updateSettings } = game;
+  useEffect(() => {
+    if (prompt === 'reminder') updateSettings({ reminderOffered: true });
+    if (prompt !== 'review') return;
+    // 결과(레벨업이면 연출까지)를 본 뒤에 요청한다. 그 전에 화면을 떠나면 다음 기회로 미룬다.
+    const timer = setTimeout(() => {
+      updateSettings({
+        reviewAskedDay: localDay(new Date()),
+        reviewAsks: (save.settings.reviewAsks ?? 0) + 1
+      });
+      void requestStoreReview();
+    }, leveledUp ? 5000 : 2000);
+    return () => clearTimeout(timer);
+    // 처음 열 때 정한 값으로 한 번만 돈다.
+  }, []);
   if (!lastRound) {
     return <SafeAreaView style={s.screen}><Pressable onPress={goHome}><Text style={s.link}>홈으로</Text></Pressable></SafeAreaView>;
   }
@@ -173,7 +206,8 @@ export default function Result() {
           </View>)}
       </ScrollView>
 
-      {nudges.length > 0 && <View style={s.nudges}>
+      {prompt === 'reminder' && <ReminderOffer updateSettings={updateSettings} />}
+      {prompt !== 'reminder' && nudges.length > 0 && <View style={s.nudges}>
           {nudges.map(t => <Text key={t} style={s.nudge}>{t}</Text>)}
         </View>}
       <View style={s.actions}>

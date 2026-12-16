@@ -194,6 +194,13 @@ export function notebookCounts(p: Progress, questions: AppQuestion[], today: str
   }
   return c;
 }
+// 오답노트 문제마다 복습할 날(이른 순). 학습 알림이 날짜별 복습 수를 셀 때 쓴다.
+export function reviewDueDays(p: Progress, questions: AppQuestion[]): string[] {
+  return questions.flatMap(q => {
+    const s = p.stats[q.key];
+    return s && s.box > 0 && s.dueDay ? [s.dueDay] : [];
+  }).sort();
+}
 export function newlyMastered(before: Progress, after: Progress): number {
   return Object.entries(after.stats).filter(([k, s]) => s.mastered && !before.stats[k]?.mastered).length;
 }

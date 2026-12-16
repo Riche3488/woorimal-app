@@ -130,6 +130,13 @@ describe('학습 알림 설정', () => {
     });
   });
 });
+test('설정의 리뷰 남기기는 앱 안 리뷰 창이 아니라 Play 스토어 화면을 연다', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await show(<Settings />, game({}));
+  await fireEvent.press(screen.getByText('Play 스토어에 리뷰 남기기'));
+  expect(open).toHaveBeenCalledWith(expect.stringContaining('play.google.com/store/apps/details?id=kr.co.woorimalcontest.app'));
+  open.mockRestore();
+});
 describe('의견 보내기', () => {
   test('누르면 버전 정보를 채운 메일을 연다', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);

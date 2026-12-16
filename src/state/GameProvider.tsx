@@ -19,7 +19,7 @@ import { pickStageRound } from '../core/stages';
 import { withChoiceMode, choiceAvailability } from '../core/choices';
 import { localDay } from '../core/growth';
 import { pickReviewRound, pickRound, pickStarredRound, pickTypeRound } from '../core/picker';
-import { notebookCounts } from '../core/progress';
+import { notebookCounts, reviewDueDays } from '../core/progress';
 import { reminderPlans, type ReminderSettings } from '../core/reminder';
 import type { Round, RoundResult } from '../core/round';
 import type { AppPack, QuestionType } from '../core/types';
@@ -480,13 +480,20 @@ export function GameProvider({
     reminderHour,
     reminderFrequency
   } = save.settings;
+  // 값이 같으면 예약을 다시 계산하지 않도록 글자로 만들어 견준다.
+  const reminderFacts = useMemo(() => JSON.stringify({
+    streak: save.streak,
+    dueDays: pack && reminder ? reviewDueDays(save.progress, pack.questions) : []
+  }), [pack, reminder, save.streak, save.progress]);
   useEffect(() => {
     if (!ready) return;
     let alive = true;
     const refresh = () => {
       void replaceOwnedReminders(reminderPlans({
         frequency: reminder ? reminderFrequency ?? 'daily' : 'off',
-        hour: reminderHour as ReminderSettings['hour']
+        hour: reminderHour as ReminderSettings['hour'],
+        now: new Date(),
+        ...JSON.parse(reminderFacts)
       })).then(() => {
         if (alive) setReminderError(false);
       }).catch(() => {
@@ -501,7 +508,7 @@ export function GameProvider({
       alive = false;
       sub.remove();
     };
-  }, [ready, reminder, reminderHour, reminderFrequency, reminderAttempt]);
+  }, [ready, reminder, reminderHour, reminderFrequency, reminderFacts, today, reminderAttempt]);
   if (loadError) return <LoadErrorScreen kind={loadError.kind} resetError={resetError} onRetry={() => setLoadAttempt(n => n + 1)} onReset={() => {
     if (loadError.kind !== 'broken') return;
     void backupBrokenSave(loadError.raw).then(() => {

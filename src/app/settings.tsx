@@ -2,9 +2,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL } from '../core/app-info';
+import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL, STORE_REVIEW_URL } from '../core/app-info';
 import { creditLines } from '../core/labels';
-import { REMINDER_HOURS } from '../core/reminder';
+import { hourLabel, REMINDER_HOURS } from '../core/reminder';
 import { APP_VERSION, TEST_MODE_OK } from '../data/build';
 import { requestReminderPermission } from '../data/reminder';
 import { useGame } from '../state/GameProvider';
@@ -13,7 +13,6 @@ import { DiagnosticsSettings } from '../components/DiagnosticsSettings';
 
 // 묶음 정보 줄을 이만큼 연달아 누르면 테스트 모드 스위치가 나타난다(개발·preview 빌드만, src/data/build.ts).
 const UNLOCK_TAPS = 7;
-const hourLabel = (h: number) => h < 12 ? `오전 ${h}시` : `오후 ${h === 12 ? 12 : h - 12}시`;
 export default function Settings() {
   const {
     pack,
@@ -41,6 +40,7 @@ export default function Settings() {
     os: Platform.OS === 'android' ? `Android API ${Platform.Version}` : `${Platform.OS} ${Platform.Version}`
   })).catch(() => Alert.alert('메일 앱을 열 수 없어요', `${FEEDBACK_EMAIL}로 보내 주세요.`));
   const openPrivacy = () => Linking.openURL(PRIVACY_URL).catch(() => Alert.alert('개인정보처리방침을 열 수 없어요', '인터넷 연결을 확인해 주세요.'));
+  const openStoreReview = () => Linking.openURL(STORE_REVIEW_URL).catch(() => Alert.alert('Play 스토어를 열 수 없어요', '인터넷 연결을 확인해 주세요.'));
   const confirmReset = () => Alert.alert('기록 초기화', '낱알·레벨·문제 기록을 모두 지웁니다.', [{
     text: '취소',
     style: 'cancel'
@@ -90,7 +90,7 @@ export default function Settings() {
             flexShrink: 1
           }}>
               <Text style={s.label}>학습 알림</Text>
-              <Text style={s.desc}>복습과 오늘의 목표를 알려 드려요. 알림은 하루 한 번까지만 와요.</Text>
+              <Text style={s.desc}>복습과 연속 기록을 하루 한 번까지만 알려 드려요. 오늘 공부했으면 쉬고, 오래 안 열면 뜸해져요.</Text>
             </View>
             <Switch value={save.settings.reminder} onValueChange={toggleReminder} trackColor={{
             true: C.grain,
@@ -156,6 +156,10 @@ export default function Settings() {
           <View style={{
           flex: 1
         }}><Text style={s.label}>의견 보내기</Text><Text style={s.desc}>불편한 점·바라는 점을 메일로 알려 주세요</Text></View>
+          <Text style={s.chevron}>›</Text>
+        </Pressable>
+        <Pressable style={s.row} onPress={openStoreReview} accessibilityRole="link">
+          <Text style={s.label}>Play 스토어에 리뷰 남기기</Text>
           <Text style={s.chevron}>›</Text>
         </Pressable>
         <Pressable style={s.row} onPress={openPrivacy} accessibilityRole="link">

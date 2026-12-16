@@ -4,6 +4,9 @@ import { SHARE_URL } from './challenge';
 // 웹 저장소 public/app/privacy.html. 앱은 개인정보를 모으지 않는다는 안내(Play Console에도 이 주소를 적는다).
 export const PRIVACY_URL = `${SHARE_URL}/app/privacy.html`;
 
+// 설정의 'Play 스토어에 리뷰 남기기'. 앱 안 리뷰 창은 버튼으로 띄우지 않는 것이 Google 지침이라 스토어 화면을 연다.
+export const STORE_REVIEW_URL = 'https://play.google.com/store/apps/details?id=kr.co.woorimalcontest.app&showAllReviews=true';
+
 // 테스트 모드(정답 보기)는 개발 실행과 preview 빌드(eas.json의 EXPO_PUBLIC_TEST_MODE=1)에서만 연다. Play 빌드에서는 열리지 않는다.
 export function testModeAllowed(isDev: boolean, flag: string | undefined): boolean {
   return isDev || flag === '1';

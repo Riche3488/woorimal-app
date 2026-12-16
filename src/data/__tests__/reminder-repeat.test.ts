@@ -19,47 +19,38 @@ beforeEach(() => {
     return request.identifier;
   });
 });
-test('daily_is_one_repeating_trigger_and_refresh_does_not_duplicate_owned_ids', async () => {
-  const plans = reminderPlans({
-    frequency: 'daily',
-    hour: 19
-  });
-  await replaceOwnedReminders(plans);
-  await replaceOwnedReminders(plans);
-  const owned = [...requests.values()].filter(r => r.identifier !== 'unrelated');
-  expect(owned).toHaveLength(1);
-  expect(owned[0].trigger).toMatchObject({
-    type: 'daily',
-    hour: 19,
-    minute: 0
-  });
+const plans = (frequency: 'daily' | 'three-per-week', hour: 8 | 19) => reminderPlans({
+  frequency, hour, now: new Date(2026, 11, 16, 5), streak: { days: 0, lastDay: null, freezes: 0 }, dueDays: []
 });
-test('three_per_week_has_only_mon_wed_fri_and_disable_preserves_other_requests', async () => {
-  await replaceOwnedReminders(reminderPlans({
-    frequency: 'three-per-week',
-    hour: 8
-  }));
-  expect([...requests.values()].filter(r => r.identifier !== 'unrelated').map(r => r.trigger.weekday)).toEqual([2, 4, 6]);
+const owned = () => [...requests.values()].filter(r => r.identifier !== 'unrelated');
+test('dated_one_shot_triggers_and_refresh_reschedules_only_what_changed', async () => {
+  const first = plans('daily', 19);
+  await replaceOwnedReminders(first);
+  expect(owned()).toHaveLength(first.length);
+  expect(owned()[0].trigger).toMatchObject({ type: 'date', date: first[0].at, channelId: 'reminder' });
+  (Notifications.scheduleNotificationAsync as jest.Mock).mockClear();
+  await replaceOwnedReminders(first);
+  expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+  await replaceOwnedReminders([{ ...first[0], body: '바뀐 글' }, ...first.slice(1)]);
+  expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+  expect(owned()).toHaveLength(first.length);
+});
+test('old_repeating_reminders_are_replaced_and_disable_preserves_other_requests', async () => {
+  requests.set('woorimal.reminder.daily', { identifier: 'woorimal.reminder.daily', content: { title: '우리말 곳간', data: { owner: 'woorimal.reminder', reminderPlan: 'daily:19' } }, trigger: { type: 'daily' } });
+  await replaceOwnedReminders(plans('three-per-week', 8));
+  expect(requests.has('woorimal.reminder.daily')).toBe(false);
+  expect(owned().length).toBeGreaterThan(0);
   await replaceOwnedReminders([]);
   expect([...requests.keys()]).toEqual(['unrelated']);
 });
 test('permission_denial_removes_only_owned_requests_and_queued_disable_wins', async () => {
-  await replaceOwnedReminders(reminderPlans({
-    frequency: 'daily',
-    hour: 19
-  }));
+  await replaceOwnedReminders(plans('daily', 19));
   (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValueOnce({
     granted: false
   });
-  await replaceOwnedReminders(reminderPlans({
-    frequency: 'daily',
-    hour: 19
-  }));
+  await replaceOwnedReminders(plans('daily', 19));
   expect([...requests.keys()]).toEqual(['unrelated']);
-  await Promise.all([replaceOwnedReminders(reminderPlans({
-    frequency: 'daily',
-    hour: 8
-  })), replaceOwnedReminders([])]);
+  await Promise.all([replaceOwnedReminders(plans('daily', 8)), replaceOwnedReminders([])]);
   expect([...requests.keys()]).toEqual(['unrelated']);
 });
 test('notification_opens_existing_session_then_due_review_or_home', () => {

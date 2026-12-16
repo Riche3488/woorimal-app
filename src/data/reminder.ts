@@ -1,4 +1,4 @@
-// 기기 알림 예약(expo-notifications). 앱 소유의 반복 예약을 유지하며 서버 푸시는 쓰지 않는다.
+// 기기 알림 예약(expo-notifications). 날짜를 정한 예약(src/core/reminder.ts)만 두며 서버 푸시는 쓰지 않는다.
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
 import { REMINDER_OWNER, REMINDER_TITLE, type ReminderPlan } from '../core/reminder';
@@ -44,12 +44,14 @@ export function replaceOwnedReminders(plans: ReminderPlan[]): Promise<void> {
     const wanted = allowed ? plans : [];
     const requests = await Notifications.getAllScheduledNotificationsAsync();
     const owned = requests.filter(r => r.identifier.startsWith(REMINDER_OWNER + '.') || r.content.data?.owner === REMINDER_OWNER || r.content.title === REMINDER_TITLE && r.trigger && 'channelId' in r.trigger && r.trigger.channelId === CHANNEL);
-    const key = (p: ReminderPlan) => `${p.weekday ?? 'daily'}:${p.hour}`;
-    if (owned.length === wanted.length && wanted.every(p => owned.some(r => r.identifier === p.id && r.content.data?.reminderPlan === key(p)))) return;
-    for (const request of owned) await Notifications.cancelScheduledNotificationAsync(request.identifier);
-    if (!wanted.length) return;
+    // 날짜·글이 그대로인 예약은 두고 바뀐 것만 다시 잡는다.
+    const key = (p: ReminderPlan) => `${p.at}:${p.body}`;
+    const keep = new Set(owned.filter(r => wanted.some(p => r.identifier === p.id && r.content.data?.reminderPlan === key(p))).map(r => r.identifier));
+    for (const request of owned) if (!keep.has(request.identifier)) await Notifications.cancelScheduledNotificationAsync(request.identifier);
+    const missing = wanted.filter(p => !keep.has(p.id));
+    if (!missing.length) return;
     await ensureChannel();
-    for (const p of wanted) await Notifications.scheduleNotificationAsync({
+    for (const p of missing) await Notifications.scheduleNotificationAsync({
       identifier: p.id,
       content: {
         title: p.title,
@@ -59,16 +61,9 @@ export function replaceOwnedReminders(plans: ReminderPlan[]): Promise<void> {
           reminderPlan: key(p)
         }
       },
-      trigger: p.weekday === undefined ? {
-        type: Notifications.SchedulableTriggerInputTypes.DAILY,
-        hour: p.hour,
-        minute: 0,
-        channelId: CHANNEL
-      } : {
-        type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
-        weekday: p.weekday,
-        hour: p.hour,
-        minute: 0,
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: p.at,
         channelId: CHANNEL
       }
     });

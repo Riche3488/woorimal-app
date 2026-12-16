@@ -19,6 +19,6 @@ jest.mock('../../state/GameProvider', () => ({
 test('Expo_Go_mount_and_all_reminder_entry_points_skip_the_unavailable_native_module', async () => {
   await render(<ReminderNavigation />);
   await expect(requestReminderPermission()).resolves.toBe(false);
-  await expect(replaceOwnedReminders(reminderPlans({ frequency: 'daily', hour: 19 }))).resolves.toBeUndefined();
+  await expect(replaceOwnedReminders(reminderPlans({ frequency: 'daily', hour: 19, now: new Date(), streak: { days: 0, lastDay: null, freezes: 0 }, dueDays: [] }))).resolves.toBeUndefined();
   await expect(replaceOwnedReminders([])).resolves.toBeUndefined();
 });

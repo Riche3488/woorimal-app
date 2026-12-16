@@ -33,3 +33,9 @@ jest.mock('expo-notifications', () => ({
     WEEKLY: 'weekly'
   }
 }));
+
+// Play 리뷰 창: 네이티브 모듈 대신 빈 모의 함수.
+jest.mock('expo-store-review', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  requestReview: jest.fn(async () => {})
+}));

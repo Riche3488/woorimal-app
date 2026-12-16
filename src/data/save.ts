@@ -32,6 +32,9 @@ export type Settings = {
   autoAdvanceCorrect?: boolean;
   reminderFrequency?: 'off' | 'daily' | 'three-per-week';
   adaptivePractice?: boolean;
+  reminderOffered?: boolean; // 결과 화면에서 알림을 권한 적이 있다(한 번만 권한다)
+  reviewAskedDay?: string; // Play 리뷰 창을 마지막으로 요청한 날
+  reviewAsks?: number; // 요청한 횟수(src/core/review.ts)
 };
 // card.day: 오늘의 낱말 확인 문제를 푼 날. chance: 퍼즐 초성 보기 찬스(src/core/crossword.ts ChanceState). crosswords: 퍼즐 판 id별 진행.
 // madeCrosswords: 기기에서 문제를 엮어 만든 조합 퍼즐 판(src/core/crossword-make.ts). 새 판이 앞.
