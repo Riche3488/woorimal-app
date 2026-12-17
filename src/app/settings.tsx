@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL, STORE_REVIEW_URL } from '../core/app-info';
-import { creditLines } from '../core/labels';
+import { CREDIT_LINES } from '../core/labels';
 import { hourLabel, REMINDER_HOURS } from '../core/reminder';
 import { APP_VERSION, TEST_MODE_OK } from '../data/build';
 import { requestReminderPermission } from '../data/reminder';
@@ -168,7 +168,7 @@ export default function Settings() {
         </Pressable>
         <Pressable style={s.info} onPress={() => setTaps(t => t + 1)}>
           <Text style={s.infoText}>앱 {APP_VERSION} · 문제 {pack.questions.length.toLocaleString()}개 · 묶음 {pack.version}</Text>
-          {creditLines(pack.questions).map(line => <Text key={line} style={s.infoText}>{line}</Text>)}
+          {CREDIT_LINES.map(line => <Text key={line} style={s.infoText}>{line}</Text>)}
         </Pressable>
       </ScrollView>
     </SafeAreaView>;

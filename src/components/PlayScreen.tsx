@@ -12,7 +12,7 @@ import { useRevealAnswer } from '../ui/keyboard';
 import { C, paperCard, R, T } from '../ui/theme';
 import { ChoiceAnswer, ChoiceReview, SpacingAnswer, TypedAnswer } from './answers';
 import { stageOf, STAGE_SIZE } from '../core/stages';
-import { Hearts, SourceNote, TimerBar } from './bits';
+import { Hearts, TimerBar } from './bits';
 import { QuizFeedback } from './QuizFeedback';
 import { spacingGaps } from '../core/grading';
 import { spacingFeedback } from '../core/spacing-feedback';
@@ -168,7 +168,7 @@ export function PlayScreen({
       })} style={s.button}><Text style={s.buttonText}>이어서 풀기</Text></Pressable></View> : <ScrollView ref={scrollRef} onLayout={onScrollLayout} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
       {round.streak>=3&&phase==='question'&&<Text style={s.link}>🔥 {round.streak}연속 정답</Text>}
       <Text style={s.link}>{TYPE_LABELS[q.type]}{q.label ? ` · ${q.label}` : ''}</Text>
-      <View style={s.card}><Text style={s.prompt}>{q.prompt}</Text><SourceNote source={q.source} /></View>
+      <View style={s.card}><Text style={s.prompt}>{q.prompt}</Text></View>
       {!!wrongPositions.length && <View style={s.notice}><Text>틀린 자리: {wrongPositions.map(i => `${i + 1}번째 글자 뒤`).join(', ')}</Text><Text>표시한 자리의 띄어쓰기를 다시 확인해 보세요.</Text></View>}
       {testMode && phase === 'question' && <View style={s.notice}><Text>테스트 · 정답: {q.answer}</Text>
         <Pressable onPress={() => submit(correctInput(q))}><Text>정답 제출</Text></Pressable><Pressable onPress={() => submit(wrongInput(q))}><Text>오답 제출</Text></Pressable>

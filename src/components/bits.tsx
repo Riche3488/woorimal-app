@@ -8,8 +8,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import { ART } from '../../assets/art';
 import { barnFor, barnStage } from '../core/growth';
-import { sourceNote } from '../core/labels';
-import type { Source } from '../core/types';
 import { DUR, EASE } from '../ui/motion';
 import { C } from '../ui/theme';
 
@@ -59,11 +57,6 @@ export function TimerBar({ ratio,remainingSeconds }: { ratio: number;remainingSe
       <Animated.View style={[s.fill, { width: `${r * 100}%`, backgroundColor: color }, pulseStyle]} />
     </View>
   );
-}
-
-export function SourceNote({ source }: { source: Source }) {
-  const note = sourceNote(source);
-  return note ? <Text style={s.source}>{note}</Text> : null;
 }
 
 // 천천히 위아래로 떠다니는 래퍼(장식용). 시스템 설정이면 멈춘다.
@@ -117,7 +110,6 @@ const s = StyleSheet.create({
   heart: { fontSize: 22, lineHeight: 26 },
   track: { height: 8, borderRadius: 4, backgroundColor: C.line, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4 },
-  source: { marginTop: 10, fontSize: 11, color: C.faint, textAlign: 'right' },
   barn: { alignItems: 'center' },
   barnName: { fontSize: 12, color: C.sub, marginTop: 2, fontWeight: '600' },
 });

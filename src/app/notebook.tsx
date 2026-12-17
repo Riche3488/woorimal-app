@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { dayDiff, localDay } from '../core/growth';
-import { sourceNote, TYPE_LABELS } from '../core/labels';
+import { TYPE_LABELS } from '../core/labels';
 import { notebook, type NotebookFilter, type QuestionStat } from '../core/progress';
 import type { AppQuestion } from '../core/types';
 import { useGame } from '../state/GameProvider';
@@ -109,7 +109,6 @@ function Row({
   onPress(): void;
   onStar(): void;
 }) {
-  const note = sourceNote(q.source);
   return <Pressable onPress={onPress} style={s.row} accessibilityRole="button">
       <View style={s.rowTop}>
         <Text style={s.rowType}>{TYPE_LABELS[q.type] ?? q.type}</Text>
@@ -123,7 +122,6 @@ function Row({
           <Text style={s.answer}>정답: {q.answer}</Text>
           {stat.wrong > 0 && <Text style={s.mine}>{myAnswer(stat)}</Text>}
           {q.explain ? <Text style={s.explain}>{q.explain}</Text> : null}
-          {note && <Text style={s.source}>{note}</Text>}
         </View>}
     </Pressable>;
 }
@@ -268,10 +266,5 @@ const s = StyleSheet.create({
     fontSize: 13,
     color: C.sub,
     lineHeight: 19
-  },
-  source: {
-    fontSize: 11,
-    color: C.faint,
-    textAlign: 'right'
   }
 });

@@ -10,7 +10,7 @@ import { challengeNumber, marksToEmoji, shareText } from '../core/challenge';
 import { stageSummary } from '../core/stages';
 import { resultNudges, streakNudge, todayRounds } from '../core/goals';
 import { barnFor, currentStreak, levelFor, localDay } from '../core/growth';
-import { sourceNote, TYPE_LABELS } from '../core/labels';
+import { TYPE_LABELS } from '../core/labels';
 import { newlyMastered } from '../core/progress';
 import { ReminderOffer } from '../components/ReminderOffer';
 import { shouldOfferReminder } from '../core/reminder';
@@ -209,7 +209,6 @@ export default function Result() {
             <Text style={s.wrongAnswer}>정답: {q.answer}</Text>
             <Text style={s.wrongMine}>{r.timedOut ? '시간 초과' : r.gaveUp ? '모르겠어요' : `내 답: ${r.userAnswer || '(없음)'}`}</Text>
             {q.explain ? <Text style={s.wrongExplain}>{q.explain}</Text> : null}
-            {sourceNote(q.source) && <Text style={s.source}>{sourceNote(q.source)}</Text>}
           </View>)}
       </ScrollView>
 
@@ -451,11 +450,6 @@ const s = StyleSheet.create({
     fontSize: 13,
     color: C.sub,
     lineHeight: 19
-  },
-  source: {
-    fontSize: 11,
-    color: C.faint,
-    textAlign: 'right'
   },
   nudges: {
     paddingHorizontal: 20,

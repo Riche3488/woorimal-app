@@ -35,7 +35,7 @@
 문제마다 출처 라벨(`kbs` / `original` / `blog` / `adapted`)이 있다.
 
 - **저작권 대응(KBS 문제 재가공)**: 웹 저장소 `config/app-pack.json`의 `adaptKbs: true`(현재 켜짐)면 앱 묶음에는 방송 문장이 들어가지 않는다. 방송 문제에서는 정답 낱말만 가져오고, 문제 문장은 표준국어대사전 뜻풀이(`data/app-adapted/dict.json`)나 새로 쓴 띄어쓰기 문장(`data/app-adapted/spacing.json`)으로 다시 만든다(`adapted`). 다시 만들 수 없는 형식(번호 고르기, 대화문, 음절 조합, 보기 고르기 등)은 뺀다. 웹 공개 빌드는 그대로다. 규칙은 웹 `scripts/lib/app-adapt.mjs`에 있다.
-- `adapted` 문제에는 KBS 출처를 표시하지 않는다. 설정 화면에는 "뜻풀이: 국립국어원 표준국어대사전(CC BY-SA 2.0 KR)"을 늘 표시하고, 묶음에 `kbs` 문제가 있을 때만 KBS 출처를 함께 보인다.
+- 앱 화면에는 방송사·프로그램 이름을 보이지 않는다(2026-12-17 결정). 웹 빌드 관문(`pack-check.mjs`의 `broadcast-name`)이 그런 글이나 `kbs` 문제가 든 묶음을 막고, 문제 신고 글에서는 번호의 `kbs-`를 뺀다. 설정 화면에는 "뜻풀이: 국립국어원 표준국어대사전(CC BY-SA 2.0 KR)"을 늘 표시한다.
 - 원격 묶음 안전장치(`src/core/pack.ts`): 형식·유형·출처·키 중복 검사, `minApp`(새 앱이 필요한 묶음) 거절, 지금 묶음보다 오래된 묶음 거절, 문제 수가 절반 아래로 줄면 거절(웹 `config/app-pack.json`의 `shrink: true`로 일부러 줄인 경우는 허용). 앱 업데이트로 내장 묶음이 더 새것이면 내려받아 둔 묶음 대신 내장 묶음을 쓴다.
 - 웹 쪽 배포 관문(웹 `scripts/lib/pack-check.mjs`): 웹 빌드가 정답·보기·힌트·채점 불일치, 문제 수 급감을 막고 지난 묶음과의 차이를 보고한다.
 - 앱 시나리오 검사(`src/__tests__/app-scenarios.test.tsx`): 실제 `_layout`·화면·`GameProvider`·내장 묶음으로 앱 전체를 메모리 안에서 띄우고, 테스트 모드 버튼으로 문제를 풀며 메뉴 이동·한 판·하트 소진·껐다 켜고 이어 하기·판 끝내기·레벨업 결과 왕복·깨진 저장·설정 유지·퍼즐·연속 학습을 확인한다. 도구는 `src/test-utils/app-harness.tsx`(expo-router의 `renderRouter`는 부를 때마다 가짜 타이머를 새로 깔아 재시작 시나리오가 멈추므로 쓰지 않는다).

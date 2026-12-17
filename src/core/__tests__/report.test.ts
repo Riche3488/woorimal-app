@@ -11,6 +11,12 @@ test('reportUrl: 웹 제보 화면을 잘못된 데이터 종류로, 문제 키�
   expect(url.searchParams.has('from')).toBe(false);
 });
 
+test('reportUrl: 문제 번호의 kbs 표기는 신고 화면에 보이지 않게 뺀다', () => {
+  const target = new URL(reportUrl({ ...q, key: 'meaning:kbs-1073-3-1' }, 'v', '1.0.0')).searchParams.get('target')!;
+  expect(target).toContain('[앱] meaning:1073-3-1 · ');
+  expect(target).not.toMatch(/kbs/i);
+});
+
 test('reportUrl: 대상 글은 웹 상한(200자)을 넘지 않고, 줄바꿈은 한 칸 띄움으로', () => {
   const long = { ...q, prompt: '가'.repeat(500) + '\n둘째 줄' };
   const target = new URL(reportUrl(long, 'v', '1.0.0')).searchParams.get('target')!;

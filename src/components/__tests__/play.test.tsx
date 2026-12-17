@@ -75,13 +75,9 @@ test('background_pause_keeps_fifteen_seconds_and_exposes_numeric_accessible_time
     AppState.addEventListener = previous;
   }
 });
-test('KBS 문제에만 출처를 작게 표시한다', async () => {
+test('문제 화면에 방송 이름을 표시하지 않는다', async () => {
   await render(<PlayScreen questions={[kbsChoice, originalChoice]} onFinish={jest.fn()} />);
-  expect(screen.getByText('출처: KBS 우리말 겨루기')).toBeTruthy();
-  await fireEvent.press(screen.getByText('설거지'));
-  await fireEvent.press(screen.getByText('다음 문제'));
-  expect(screen.getByText('맞춤법은?')).toBeTruthy();
-  expect(screen.queryByText('출처: KBS 우리말 겨루기')).toBeNull();
+  expect(screen.queryByText(/KBS|우리말 겨루기|방송/)).toBeNull();
 });
 test('오답 3번이면 판이 끝난다', async () => {
   const onFinish = jest.fn();
@@ -122,12 +118,12 @@ test('입력형에서 빈 답을 내면 다음 문제로 넘어가지 않는다'
   await fireEvent(screen.getByLabelText('답 입력'), 'submitEditing');
   expect(screen.getByText('정답!')).toBeTruthy();
 });
-test('방송 문제는 소제목(무엇을 고르는지)을 함께 보여 준다', async () => {
+test('소제목이 있는 문제는 소제목(무엇을 고르는지)을 함께 보여 준다', async () => {
   await render(<PlayScreen questions={[{
     ...kbsChoice,
     label: '한 단어 찾기(바른 말 고르기)'
   }, originalChoice]} onFinish={jest.fn()} />);
-  expect(screen.getByText('방송 문제 · 한 단어 찾기(바른 말 고르기)')).toBeTruthy();
+  expect(screen.getByText('종합 문제 · 한 단어 찾기(바른 말 고르기)')).toBeTruthy();
 });
 test('틀리면 자동으로 넘기지 않고, 해설을 끝까지 보여 준 뒤 눌러야 넘어간다', async () => {
   const longExplain = '해설 '.repeat(200);
