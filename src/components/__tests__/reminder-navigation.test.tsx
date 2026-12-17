@@ -34,6 +34,7 @@ test('recurring_schedule_routes_each_delivery_once_while_the_process_stays_alive
           subtitle: null,
           body: null,
           sound: null,
+          image: null,
           categoryIdentifier: null,
           threadIdentifier: null,
           data: {

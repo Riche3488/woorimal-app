@@ -231,7 +231,9 @@ const s = StyleSheet.create({
     color: C.accent,
     fontWeight: '700'
   },
+  // 글꼴이 크면 날짜 글이 줄을 바꾼다(별 버튼이 화면 밖으로 밀리지 않게).
   rowDue: {
+    flex: 1,
     fontSize: 12,
     color: C.sub,
     fontWeight: '600'

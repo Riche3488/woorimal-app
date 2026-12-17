@@ -172,6 +172,8 @@ const s = StyleSheet.create({
   },
   rowTop: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: 8,
     justifyContent: 'space-between'
   },
   rowLabel: {
