@@ -82,7 +82,7 @@ export function QuizFeedback({
           color: C.accent
         }}>{expanded ? '해설 접기' : '해설 더 보기'}</Text></Pressable>
     </>}
-    {onReport && <Pressable accessibilityRole="link" onPress={onReport} style={{
+    {onReport && <Pressable accessibilityRole="button" onPress={onReport} style={{
       paddingVertical: 10
     }}><Text style={{
         color: C.sub

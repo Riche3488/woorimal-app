@@ -18,7 +18,7 @@ import { pickChallenge } from '../core/challenge';
 import { pickStageRound } from '../core/stages';
 import { withChoiceMode, choiceAvailability } from '../core/choices';
 import { localDay } from '../core/growth';
-import { pickReviewRound, pickRound, pickStarredRound, pickTypeRound } from '../core/picker';
+import { basicQuestions, pickReviewRound, pickRound, pickStarredRound, pickTypeRound } from '../core/picker';
 import { notebookCounts, reviewDueDays } from '../core/progress';
 import { reminderPlans, type ReminderSettings } from '../core/reminder';
 import type { Round, RoundResult } from '../core/round';
@@ -297,8 +297,10 @@ export function GameProvider({
           count: Math.min(10, Math.max(1, count))
         } : {})
       };
+      // 긴 띄어쓰기 글은 단계 겨루기에서만 새로 낸다. 복습·담은 문제는 이용자가 만난 문제이므로 그대로 둔다.
+      const basic = basicQuestions(p.questions);
       const adaptive = TEST_MODE_OK && latest.settings.adaptivePractice === true;
-      let qs = mode === 'challenge' ? pickChallenge(p.questions, localDay(new Date(now))) : mode === 'stages' ? pickStageRound(p.questions, latest.progress, { now }) : mode === 'review' ? pickReviewRound(p.questions, latest.progress, opts) : mode === 'starred' ? pickStarredRound(p.questions, latest.progress, opts) : mode === 'practice' && type ? pickTypeRound(p.questions, latest.progress, type, opts) : mode === 'quick' ? adaptive ? pickAdaptiveRound(p.questions.filter(choiceAvailability(p.questions)), latest.progress, {
+      let qs = mode === 'challenge' ? pickChallenge(basic, localDay(new Date(now))) : mode === 'stages' ? pickStageRound(p.questions, latest.progress, { now }) : mode === 'review' ? pickReviewRound(p.questions, latest.progress, opts) : mode === 'starred' ? pickStarredRound(p.questions, latest.progress, opts) : mode === 'practice' && type ? pickTypeRound(basic, latest.progress, type, opts) : mode === 'quick' ? adaptive ? pickAdaptiveRound(p.questions.filter(choiceAvailability(p.questions)), latest.progress, {
         now,
         rng: Math.random,
         count: 5,
@@ -306,12 +308,12 @@ export function GameProvider({
       }) : pickQuickRound(p.questions, latest.progress, {
         now,
         rng: Math.random
-      }) : adaptive ? pickAdaptiveRound(p.questions, latest.progress, {
+      }) : adaptive ? pickAdaptiveRound(basic, latest.progress, {
         now,
         rng: Math.random,
         count: opts.count ?? 10,
         choiceMode: latest.settings.choiceMode
-      }) : pickRound(p.questions, latest.progress, opts);
+      }) : pickRound(basic, latest.progress, opts);
       if (mode === 'challenge' && (latest.challenge.day === localDay(new Date(now)) || latest.challengeHistory[localDay(new Date(now))])) throw new Error('오늘의 문제는 이미 풀었어요.');
       if (mode === 'quick' && qs.length < 3) qs = [];
       if (mode !== 'challenge' && mode !== 'quick' && !(adaptive && mode === 'normal')) qs = withChoiceMode(qs, p.questions, latest.settings.choiceMode);

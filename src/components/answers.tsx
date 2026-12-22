@@ -4,6 +4,12 @@ import { Animated, Easing, Pressable, StyleSheet, Text, TextInput, View } from '
 import { C, elevation, R, T } from '../ui/theme';
 import { undoGaps } from '../core/input-history';
 import { normalizeAnswer } from '../core/grading';
+import { markDifferences, type ChoicePart } from '../core/choice-diff';
+
+// 보기가 거의 같은 문장이면 서로 다른 말에 밑줄을 긋는다.
+function ChoiceLabel({ text, parts }: { text: string; parts?: ChoicePart[] }) {
+  return parts ? parts.map((p, i) => p.differs ? <Text key={i} style={s.differs}>{p.text}</Text> : p.text) : text;
+}
 export function ChoiceAnswer({
   choices,
   onPick,
@@ -13,11 +19,12 @@ export function ChoiceAnswer({
   onPick(c: string): void;
   disabled: boolean;
 }) {
+  const marked = markDifferences(choices);
   return <View style={s.choices}>
-      {choices.map(c => <Pressable key={c} disabled={disabled} onPress={() => onPick(c)} style={({
+      {choices.map((c, i) => <Pressable key={c} disabled={disabled} onPress={() => onPick(c)} style={({
       pressed
     }) => [s.choice, pressed && s.pressed]} accessibilityRole="button">
-          <Text style={s.choiceText}>{c}</Text>
+          <Text style={s.choiceText}><ChoiceLabel text={c} parts={marked?.[i]} /></Text>
         </Pressable>)}
     </View>;
 }
@@ -32,12 +39,13 @@ export function ChoiceReview({
   picked: string | null;
 }) {
   const pickedId = picked === null ? null : normalizeAnswer(picked);
+  const marked = markDifferences(choices);
   return <View style={s.choices}>
-      {choices.map(c => {
+      {choices.map((c, i) => {
       const isAnswer = normalizeAnswer(c) === normalizeAnswer(answer);
       const isPicked = !isAnswer && pickedId !== null && normalizeAnswer(c) === pickedId;
       return <View key={c} accessible accessibilityLabel={isAnswer ? `${c} · 정답` : isPicked ? `${c} · 내가 고른 답` : c} style={[s.choice, isAnswer ? s.reviewGood : isPicked ? s.reviewBad : s.reviewDim]}>
-            <Text style={[s.choiceText, isAnswer && { color: C.good, fontWeight: '800' }, isPicked && { color: C.bad, fontWeight: '800' }]}>{isAnswer ? '✓ ' : isPicked ? '✕ ' : ''}{c}</Text>
+            <Text style={[s.choiceText, isAnswer && { color: C.good, fontWeight: '800' }, isPicked && { color: C.bad, fontWeight: '800' }]}>{isAnswer ? '✓ ' : isPicked ? '✕ ' : ''}<ChoiceLabel text={c} parts={marked?.[i]} /></Text>
           </View>;
     })}
     </View>;
@@ -205,6 +213,7 @@ function Gap({
     </Pressable>;
 }
 const s = StyleSheet.create({
+  differs: { textDecorationLine: 'underline', fontWeight: '800' },
   position: {
     minHeight: 48,
     paddingHorizontal: 10,

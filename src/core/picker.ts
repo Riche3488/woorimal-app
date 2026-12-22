@@ -12,6 +12,12 @@ type Opts = { count?: number; rng?: Rng; now: number };
 
 type Rng = () => number;
 
+// 기본 문제의 띄어쓰기는 짧은 한 문장만 낸다(2026-12-22 운영자 결정). 여러 문장짜리 긴 글은 단계 겨루기에서만 나온다.
+const BASIC_SPACING_MAX = 60; // 음절
+const sentenceCount = (text: string) => text.trim().split(/[.?!]+\s+/).length;
+export const basicQuestions = (questions: AppQuestion[]): AppQuestion[] =>
+  questions.filter(q => q.kind !== 'spacing' || (sentenceCount(q.answer) === 1 && (q.syllables?.length ?? 0) <= BASIC_SPACING_MAX));
+
 function shuffle<T>(list: T[], rng: Rng): T[] {
   const out = [...list];
   for (let i = out.length - 1; i > 0; i--) {

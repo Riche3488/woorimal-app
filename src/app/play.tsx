@@ -1,12 +1,12 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Linking, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlayScreen } from '../components/PlayScreen';
-import { reportUrl } from '../core/report';
+import { ReportSheet } from '../components/ReportSheet';
 import type { RoundMode } from '../core/session';
 import type { AppQuestion, QuestionType } from '../core/types';
-import { APP_VERSION, TEST_MODE_OK } from '../data/build';
+import { TEST_MODE_OK } from '../data/build';
 import { useGame } from '../state/GameProvider';
 import { goHome } from '../ui/navigation';
 import { C } from '../ui/theme';
@@ -42,16 +42,14 @@ export default function Play() {
     void game.sessions.begin(roundMode, validType, Number.isInteger(requestedCount) && requestedCount > 0 ? Math.min(10, requestedCount) : undefined).then(() => setAccepted(true)).catch(error => setMessage(error.message));
   }, [game.sessions, session, mode, type]);
   const home = goHome;
-  const report = (q: AppQuestion) => {
-    void Linking.openURL(reportUrl(q, session?.context.packVersion ?? game.pack.version, APP_VERSION)).catch(() => Alert.alert('신고 화면을 열 수 없어요', '인터넷 연결을 확인해 주세요.'));
-  };
+  const [reporting, setReporting] = useState<AppQuestion | null>(null);
   return <SafeAreaView style={{
     flex: 1,
     backgroundColor: C.bg
   }}>
     {session && accepted ? <PlayScreen key={session.id} questions={session.round.questions} initialSession={session} onCheckpoint={s => game.sessions!.checkpoint(s)} onFinish={async () => {
       await game.sessions!.finish(session.id);
-    }} onExit={home} focused={focused} haptics={game.save.settings.haptics} testMode={TEST_MODE_OK && game.save.settings.testMode} showHearts={session.context.mode !== 'challenge'} starred={key => !!game.save.progress.stats[key]?.starred} onToggleStar={game.toggleStar} onReport={report} /> : <View style={{
+    }} onExit={home} focused={focused} haptics={game.save.settings.haptics} testMode={TEST_MODE_OK && game.save.settings.testMode} showHearts={session.context.mode !== 'challenge'} starred={key => !!game.save.progress.stats[key]?.starred} onToggleStar={game.toggleStar} onReport={setReporting} /> : <View style={{
       flex: 1,
       padding: 24,
       justifyContent: 'center',
@@ -70,5 +68,6 @@ export default function Play() {
           fontSize: 18
         }}>홈으로</Text></Pressable>
     </View>}
+    {reporting && <ReportSheet question={reporting} packVersion={session?.context.packVersion ?? game.pack.version} onClose={() => setReporting(null)} />}
   </SafeAreaView>;
 }
