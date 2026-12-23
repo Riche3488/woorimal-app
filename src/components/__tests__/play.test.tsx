@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { PlayScreen } from '../PlayScreen';
 import { timeLimitMs } from '../../core/timing';
 import type { AppQuestion } from '../../core/types';
@@ -250,10 +250,20 @@ describe('오답 때 보기 다시 보기', () => {
     await fireEvent.press(screen.getByText('오뚝이'));
     expect(screen.queryByLabelText('오뚝이 · 정답')).toBeNull();
   });
-  test('고른 답과 보기 글자가 공백만 달라도 찾는다', async () => {
+  test('고른 답의 앞뒤 공백은 무시하고 찾는다', async () => {
     const { ChoiceReview } = require('../answers');
     await render(<ChoiceReview choices={['오뚝이', '오똑이']} answer="오뚝이" picked=" 오똑이 " />);
     expect(screen.getByLabelText('오똑이 · 내가 고른 답')).toBeTruthy();
+  });
+  test('띄어쓰기만 다른 보기에서도 정답과 고른 답을 하나씩만 표시한다', async () => {
+    const choices = ['읽을수도 있다.', '읽을 수도 있다.', '읽을 수 도 있다.', '읽을수 도 있다.'];
+    const spacingChoice: AppQuestion = { ...originalChoice, key: 'usage:spacing', type: 'usage', answer: choices[1], choices };
+    await render(<PlayScreen questions={[spacingChoice, kbsChoice]} onFinish={jest.fn()} />);
+    await fireEvent.press(screen.getAllByRole('button').find(b => within(b).queryByText(choices[0]))!);
+    expect(screen.getAllByLabelText(/ · 정답$/)).toHaveLength(1);
+    expect(screen.getByLabelText(`${choices[1]} · 정답`)).toBeTruthy();
+    expect(screen.getAllByLabelText(/ · 내가 고른 답$/)).toHaveLength(1);
+    expect(screen.getByLabelText(`${choices[0]} · 내가 고른 답`)).toBeTruthy();
   });
 });
 describe('단계 겨루기 화면', () => {
