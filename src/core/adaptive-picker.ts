@@ -20,14 +20,10 @@ export function pickAdaptiveRound(bank: AppQuestion[], p: Progress, opts: {
   const isDue = (q: AppQuestion) => !!p.stats[q.key]?.box && !!p.stats[q.key]?.dueDay && p.stats[q.key].dueDay! <= today;
   const profile = (q: AppQuestion) => p.recentAttempts?.[`${q.type}:${choiceMode && available(q) ? 'choice' : q.kind}`] ?? [];
   if (!bank.some(q => profile(q).length >= 20)) {
-    const cold = {
-      ...p,
-      triesByType: Object.fromEntries(bank.map(q => [q.type, 0]))
-    };
     const firstDue = count === 5 ? bank.find(isDue) : undefined;
     const pool = count === 5 ? bank.filter(q => !isDue(q) || q === firstDue) : bank;
     const gentle = pool.filter(q => q.level !== 'hard');
-    return pickRound(gentle.length ? gentle : pool, cold, {
+    return pickRound(gentle.length ? gentle : pool, p, {
       now,
       rng,
       count

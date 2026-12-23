@@ -268,7 +268,8 @@ describe('오답 때 보기 다시 보기', () => {
 });
 describe('단계 겨루기 화면', () => {
   const { createSession, policyFor, reduceSession } = require('../../core/session');
-  const types = ['chosung', 'chosung', 'meaning', 'meaning', 'spelling', 'spelling', 'proverb', 'proverb', 'spacing', 'spacing'];
+  const lap = ['chosung', 'meaning', 'spelling', 'proverb', 'spacing'];
+  const types = [...lap, ...lap.flatMap(t => [t, t]), ...lap];
   const qs: AppQuestion[] = types.map((type, i) => ({ ...typedQ, key: `${type}:${i}`, type: type as AppQuestion['type'], answer: `답${i}` }));
   const at = (mode: 'stages' | 'normal', index: number) => {
     let s = createSession(qs, { mode, day: '2026-12-13', packVersion: 'p', rulesVersion: '1' }, Date.now(), 's', policyFor(mode));
@@ -276,8 +277,8 @@ describe('단계 겨루기 화면', () => {
     return s;
   };
   test('단계 겨루기 문제 화면에 단계 띠와 남은 기회를 보인다', async () => {
-    await render(<PlayScreen questions={qs} initialSession={at('stages', 4)} onFinish={jest.fn()} />);
-    expect(screen.getByText('3단계 · 맞춤법')).toBeTruthy();
+    await render(<PlayScreen questions={qs} initialSession={at('stages', 9)} onFinish={jest.fn()} />);
+    expect(screen.getByText('8단계 · 맞춤법')).toBeTruthy();
     expect(screen.getByLabelText('남은 기회 3번')).toBeTruthy();
     await fireEvent.press(screen.getByText('모르겠어요'));
     expect(screen.getByLabelText('남은 기회 2번')).toBeTruthy();

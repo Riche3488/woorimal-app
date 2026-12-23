@@ -98,7 +98,7 @@ test('an_unfinished_round_can_be_resumed_from_the_main_game_button', async () =>
 
 describe('단계 겨루기 카드', () => {
   const types = ['chosung', 'meaning', 'spelling', 'proverb', 'spacing'] as const;
-  const many = (skip?: string): AppQuestion[] => types.filter(t => t !== skip).flatMap(t => Array.from({ length: 10 }, (_, n) => n + 1).map(n => ({
+  const many = (skip?: string): AppQuestion[] => types.filter(t => t !== skip).flatMap(t => Array.from({ length: 20 }, (_, n) => n + 1).map(n => ({
     ...question, key: `${t}:${n}`, type: t, answer: `${t}${n}`,
     ...(t === 'spacing' ? { kind: 'spacing' as const, answers: [`${t}${n}`], syllables: ['가', '나'] } : {})
   })));
@@ -106,7 +106,7 @@ describe('단계 겨루기 카드', () => {
     mockGame = { ...mockGame, pack: { ...mockGame.pack, questions: many() } };
     await render(<Home />);
     expect(screen.getByText('단계 겨루기')).toBeTruthy();
-    expect(screen.getByText('5단계 10문제 · 3번 틀리면 끝')).toBeTruthy();
+    expect(screen.getByText('15단계 20문제 · 3번 틀리면 끝')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: /^단계 겨루기/ }));
     expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'stages' } });
   });
@@ -116,7 +116,7 @@ describe('단계 겨루기 카드', () => {
       mode: 'normal', day: '2026-12-03', packVersion: 'test', rulesVersion: '1',
     }, Date.now(), 'other-round', policyFor('normal'));
     await render(<Home />);
-    expect(screen.getByText('5단계 10문제 · 3번 틀리면 끝')).toBeTruthy();
+    expect(screen.getByText('15단계 20문제 · 3번 틀리면 끝')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: /^단계 겨루기/ }));
     expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'stages' } });
   });
@@ -128,7 +128,7 @@ describe('단계 겨루기 카드', () => {
     await render(<Home />);
     await fireEvent.press(screen.getByRole('button', { name: /^단계 겨루기 · 이어 하기/ }));
     expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'resume' } });
-    expect(screen.getByText('10문제 · 끝까지')).toBeTruthy();
+    expect(screen.getByText('5문제 · 끝까지')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: /^기본 게임/ }));
     expect(router.push).toHaveBeenLastCalledWith({ pathname: '/play', params: { mode: 'normal' } });
   });

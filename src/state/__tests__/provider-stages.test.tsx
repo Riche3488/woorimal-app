@@ -28,19 +28,19 @@ async function start(choiceMode: boolean) {
   await writeSave({ ...d, settings: { ...d.settings, choiceMode } });
   await render(<GameProvider><Probe /></GameProvider>);
 }
-const order = ['chosung', 'chosung', 'meaning', 'meaning', 'spelling', 'spelling', 'proverb', 'proverb', 'spacing', 'spacing'];
+const order = [...TYPES, ...TYPES.flatMap(t => [t, t]), ...TYPES];
 
 beforeEach(() => { mockQuestions = TYPES.flatMap(t => [1, 2, 3, 4, 5, 6].map(n => mk(t, n))); });
-test("begin('stages')는 단계 순서의 10문제·하트 3으로 시작한다", async () => {
+test("begin('stages')는 단계 순서의 20문제·하트 3으로 시작한다", async () => {
   await start(true);
   let s!: Awaited<ReturnType<NonNullable<Game['sessions']>['begin']>>;
   await act(async () => { s = await game.sessions!.begin('stages'); });
   expect(s.round.questions.map(q => q.type)).toEqual(order);
   expect(s.context.mode).toBe('stages');
   expect(s.policy).toMatchObject({ hearts: 3, retry: false, timed: true });
-  // 보기로 풀기가 켜져도 1단계 첫소리 문제는 직접 입력한다.
-  expect(s.round.questions.slice(0, 2).map(q => q.kind)).toEqual(['typed', 'typed']);
-  expect(s.round.questions.slice(2, 4).map(q => q.kind)).toEqual(['choice', 'choice']);
+  // 보기로 풀기가 켜져도 첫소리 문제는 직접 입력한다.
+  expect(s.round.questions.filter(q => q.type === 'chosung').map(q => q.kind)).toEqual(Array(4).fill('typed'));
+  expect(s.round.questions.filter(q => q.type === 'meaning').map(q => q.kind)).toEqual(Array(4).fill('choice'));
 });
 test('보기로 풀기가 꺼져도 단계 순서는 그대로', async () => {
   await start(false);

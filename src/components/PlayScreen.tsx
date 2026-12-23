@@ -11,7 +11,7 @@ import { usePlaySession } from '../state/usePlaySession';
 import { useRevealAnswer } from '../ui/keyboard';
 import { C, paperCard, R, T } from '../ui/theme';
 import { ChoiceAnswer, ChoiceReview, SpacingAnswer, SpacingReview, TypedAnswer } from './answers';
-import { stageOf, STAGE_SIZE } from '../core/stages';
+import { stageOf } from '../core/stages';
 import { Hearts, TimerBar } from './bits';
 import { QuizFeedback } from './QuizFeedback';
 import { spacingGaps } from '../core/grading';
@@ -157,7 +157,7 @@ export function PlayScreen({
       <Text style={s.progress}>{Math.min(round.index + (phase === 'question' ? 1 : 0), questions.length)} / {questions.length}</Text>
       <Text style={s.progress}>예상 낱알 {round.grains}</Text>
     </View>
-    {mode === 'stages' && <Text style={[s.stage, qIndex % STAGE_SIZE === 0 && phase === 'question' && s.stageNew]}>{stageOf(qIndex)}단계 · {TYPE_LABELS[q.type]}</Text>}
+    {mode === 'stages' && <Text style={[s.stage, (qIndex === 0 || stageOf(qIndex, questions.length) !== stageOf(qIndex - 1, questions.length)) && phase === 'question' && s.stageNew]}>{stageOf(qIndex, questions.length)}단계 · {TYPE_LABELS[q.type]}</Text>}
     {session.policy.timed && phase === 'question' && !session.paused && <><TimerBar ratio={Math.max(0, 1 - session.questionElapsedMs / timeLimitMs(q))} remainingSeconds={Math.ceil(Math.max(0,timeLimitMs(q)-session.questionElapsedMs)/1000)} /><Text accessibilityLiveRegion="none" style={s.time}>{Math.ceil(Math.max(0, timeLimitMs(q) - session.questionElapsedMs) / 1000)}초 남음</Text></>}
     {onExit && <Pressable accessibilityRole="button" onPress={exit} style={s.small}><Text style={s.link}>잠시 멈추기</Text></Pressable>}
     {saveStatus === 'error' && <View accessibilityRole="alert" style={s.notice}><Text>저장하지 못했어요</Text><Pressable accessibilityRole="button" onPress={() => {

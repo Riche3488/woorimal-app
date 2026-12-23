@@ -65,7 +65,7 @@ export function policyFor(mode: RoundMode, opts: {
 } = {}): RoundPolicy {
   const study = mode === 'review' || mode === 'practice' || mode === 'starred';
   return {
-    // 기본 게임은 하트 없이 10문제를 다 푼다. 단계 겨루기는 3번 틀리면 끝.
+    // 기본 게임은 하트 없이 끝까지 다 푼다. 단계 겨루기는 3번 틀리면 끝.
     hearts: mode === 'challenge' ? 5 : mode === 'stages' ? 3 : null,
     timed: !study && mode !== 'quick',
     retry: study,

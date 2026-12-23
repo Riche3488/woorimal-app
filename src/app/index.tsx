@@ -14,7 +14,8 @@ import { barnFor, barnStage, currentStreak, levelFor, localDay } from '../core/g
 import { homeTodayAction } from '../core/home-today';
 import { emptyProgress } from '../core/progress';
 import { pickQuickRound } from '../core/quick-play';
-import { stagesPlayable } from '../core/stages';
+import { BASIC_ROUND_SIZE } from '../core/round';
+import { STAGE_LABEL, stagesPlayable } from '../core/stages';
 import { useGame } from '../state/GameProvider';
 import { enterUp } from '../ui/motion';
 import { useOpenScreen } from '../ui/navigation';
@@ -107,9 +108,9 @@ export default function Home() {
 
       <View style={s.games}>
         <PressableScale onPress={startGame} haptic={haptic} style={[s.game, s.gameDark]} accessibilityRole="button"
-          accessibilityLabel={`기본 게임 · ${gameSession ? '이어 하기' : '10문제 · 끝까지'}`}>
+          accessibilityLabel={`기본 게임 · ${gameSession ? '이어 하기' : `${BASIC_ROUND_SIZE}문제 · 끝까지`}`}>
           <Text style={[s.gameText, { color: C.grainLight }]} maxFontSizeMultiplier={1.4}>기본 게임</Text>
-          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{gameSession ? '이어 하기' : '10문제 · 끝까지'}</Text>
+          <Text style={[s.gameSub, { color: '#D9CBB4' }]}>{gameSession ? '이어 하기' : `${BASIC_ROUND_SIZE}문제 · 끝까지`}</Text>
         </PressableScale>
         {/* 주제 퍼즐이 없어도 조합 퍼즐을 만들 수 있으므로 항상 표시한다. */}
         <PressableScale onPress={() => open('/puzzles')} haptic={haptic} style={[s.game, s.gameLight]} accessibilityRole="button">
@@ -117,9 +118,9 @@ export default function Home() {
           <Text style={s.gameSub}>낱말을 이어요</Text>
         </PressableScale>
         {stagesAvailable && <PressableScale onPress={startStages} haptic={haptic} style={[s.game, s.gameStage]} accessibilityRole="button"
-          accessibilityLabel={`단계 겨루기 · ${stageSession ? '이어 하기' : '5단계 10문제 · 3번 틀리면 끝'}`}>
+          accessibilityLabel={`단계 겨루기 · ${stageSession ? '이어 하기' : STAGE_LABEL}`}>
           <Text style={[s.gameText, { color: C.paper }]} maxFontSizeMultiplier={1.4}>단계 겨루기</Text>
-          <Text style={[s.gameSub, { color: '#F6DCCB' }]}>{stageSession ? '이어 하기' : '5단계 10문제 · 3번 틀리면 끝'}</Text>
+          <Text style={[s.gameSub, { color: '#F6DCCB' }]}>{stageSession ? '이어 하기' : STAGE_LABEL}</Text>
         </PressableScale>}
       </View>
 

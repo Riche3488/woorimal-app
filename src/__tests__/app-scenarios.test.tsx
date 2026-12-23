@@ -83,14 +83,14 @@ test('기본 게임을 모두 맞히면 결과·낱알이 저장되고, 앱을 �
   await waitForHome();
   expect((await storedSave()).totalGrains).toBe(saved.totalGrains);
   // 진행 중인 판이 없으니 이어 하기가 아니라 새 판, 그리고 최근 결과를 다시 볼 수 있다.
-  expect(screen.getByText('10문제 · 끝까지')).toBeTruthy();
+  expect(screen.getByText('5문제 · 끝까지')).toBeTruthy();
   // 껐다 켠 뒤에도 최근 결과(정답 수 포함)를 그대로 다시 볼 수 있다.
   await press('최근 결과 보기');
   await screen.findByText('한 판 끝!');
   expect(screen.getByText(`${saved.lastOutcome!.session.round.results.length} / ${saved.lastOutcome!.session.round.results.length}`)).toBeTruthy();
 });
 
-test('기본 게임은 다 틀려도 10문제를 끝까지 풀고, 틀린 문제를 담으면 오답노트에 보인다', async () => {
+test('기본 게임은 다 틀려도 5문제를 끝까지 풀고, 틀린 문제를 담으면 오답노트에 보인다', async () => {
   await testMode();
   await openApp();
   await waitForHome();
@@ -98,7 +98,7 @@ test('기본 게임은 다 틀려도 10문제를 끝까지 풀고, 틀린 문제
   await playRound([false]);
   await screen.findByText('한 판 끝!');
   const saved = await storedSave();
-  expect(saved.lastOutcome?.session.round.results).toHaveLength(10);
+  expect(saved.lastOutcome?.session.round.results).toHaveLength(5);
   await press(/^틀린 문제 보기/);
   const stars = await screen.findAllByRole('button', { name: '담기' });
   expect(stars.length).toBeGreaterThan(0);
@@ -161,7 +161,7 @@ test('진행 중인 판을 홈에서 끝내면 이어 하기가 사라지고 낱
   expect(screen.getByText('이어 하기')).toBeTruthy();
   pick('이 판 끝내기');
   await press('진행 중인 판 끝내기');
-  await screen.findByText('10문제 · 끝까지');
+  await screen.findByText('5문제 · 끝까지');
   const saved = await storedSave();
   expect(saved.activeSession).toBeFalsy();
   expect(saved.totalGrains).toBe(0);

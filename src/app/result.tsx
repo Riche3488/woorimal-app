@@ -143,10 +143,10 @@ export default function Result() {
   return <SafeAreaView style={s.screen}>
       <ScrollView contentContainerStyle={s.content}>
         <Animated.Text entering={enterUp(0)} style={s.heading}>
-          {stages ? stages.cleared ? '5단계 완주!' : `${stages.reached}단계에서 멈췄어요` : lastMode === 'challenge' ? `오늘의 문제 #${challengeNumber(context.day)}` : lastRound.hearts === 0 ? '하트를 다 썼어요' : lastMode === 'review' ? '복습 끝!' : lastMode === 'practice' && lastPracticeType ? `${TYPE_LABELS[lastPracticeType]} 연습 끝!` : '한 판 끝!'}
+          {stages ? stages.cleared ? `${stages.total}단계 완주!` : `${stages.reached}단계에서 멈췄어요` : lastMode === 'challenge' ? `오늘의 문제 #${challengeNumber(context.day)}` : lastRound.hearts === 0 ? '하트를 다 썼어요' : lastMode === 'review' ? '복습 끝!' : lastMode === 'practice' && lastPracticeType ? `${TYPE_LABELS[lastPracticeType]} 연습 끝!` : '한 판 끝!'}
         </Animated.Text>
         {stages && <View style={s.share}>
-            <Text style={s.marks} accessibilityLabel={stages.marks.map((m, i) => `${i + 1}단계 ${m.map(ok => ok ? '○' : '✕').join('')}`).join(', ')}>{stages.marks.map((m, i) => `${i + 1} ${m.map(ok => ok ? '○' : '✕').join('')}`).join('  ')}</Text>
+            <Text style={[s.marks, s.stageMarks]} accessibilityLabel={stages.marks.map((m, i) => `${i + 1}단계 ${m.map(ok => ok ? '○' : '✕').join('')}`).join(', ')}>{stages.marks.map((m, i) => `${i ? i % 5 ? '  ' : '\n' : ''}${i + 1}\u00a0${m.map(ok => ok ? '○' : '✕').join('')}`).join('')}</Text>
           </View>}
         {lastMode === 'challenge' && <View style={s.share}>
             <Text style={s.marks} accessibilityLabel="오늘의 문제 결과">{marksToEmoji(save.challengeHistory[context.day] ?? save.challenge.marks)}</Text>
@@ -298,6 +298,13 @@ const s = StyleSheet.create({
   marks: {
     fontSize: 30,
     letterSpacing: 4
+  },
+  // 15단계를 다섯 단계씩 세 줄로 보인다.
+  stageMarks: {
+    fontSize: 16,
+    lineHeight: 26,
+    letterSpacing: 1,
+    textAlign: 'center'
   },
   shareBtn: {
     backgroundColor: C.grain,

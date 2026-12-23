@@ -45,7 +45,7 @@ test('default_is_quick_five', () => {
 });
 
 test('quick_unavailable_falls_back_to_normal', () => {
-  const normal = { title: '한 판 시작', sub: '10문제 · 끝까지', params: { mode: 'normal' } };
+  const normal = { title: '한 판 시작', sub: '5문제 · 끝까지', params: { mode: 'normal' } };
   expect(homeTodayAction(defaultSave(), pack, day, false)).toEqual(normal);
   expect(homeTodayAction(withGoalDone(defaultSave()), pack, day, false)).toEqual(normal);
 });

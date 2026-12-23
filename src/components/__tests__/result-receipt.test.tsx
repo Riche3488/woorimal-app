@@ -110,28 +110,33 @@ test('later_card_earnings_do_not_change_a_completed_quiz_growth_receipt', async 
 });
 
 describe('단계 겨루기 결과', () => {
-  const qs: AppQuestion[] = Array.from({ length: 10 }, (_, i) => ({ key: `meaning:${i}`, type: 'meaning', kind: 'typed', prompt: 'p', answer: `답${i}`, explain: '', source: 'original', easy: true }));
-  const play = (pattern: boolean[]) => {
+  const make = (n: number): AppQuestion[] => Array.from({ length: n }, (_, i) => ({ key: `meaning:${i}`, type: 'meaning', kind: 'typed', prompt: 'p', answer: `답${i}`, explain: '', source: 'original', easy: true }));
+  const play = (qs: AppQuestion[], pattern: boolean[]) => {
     let s = createSession(qs, { mode: 'stages', day: '2026-12-13', packVersion: 'p', rulesVersion: '1' }, 1000, 'st', policyFor('stages'));
     pattern.forEach((ok, i) => { s = reduceSession(reduceSession(s, { kind: 'answer', input: ok ? `답${i}` : '틀림', answeredAt: 1000 }), { kind: 'next' }); });
     return s.round;
   };
-  const show = async (pattern: boolean[]) => {
+  const show = async (pattern: boolean[], size = 20) => {
+    const qs = make(size);
     mockGame = {
-      save: defaultSave(), previousSave: null, lastRound: play(pattern), lastMode: 'stages', lastPracticeType: null, today: '2026-12-13',
+      save: defaultSave(), previousSave: null, lastRound: play(qs, pattern), lastMode: 'stages', lastPracticeType: null, today: '2026-12-13',
       counts: { due: 0, review: 0, mastered: 0, starred: 0 },
       pack: { schema: 1, version: 'p', generatedAt: '', counts: {}, questions: qs }, toggleStar: jest.fn()
     } as unknown as Game;
     await render(<Result />);
   };
   test('탈락하면 멈춘 단계와 단계별 ○✕를 보인다', async () => {
-    await show([true, true, true, false, false, false]);
-    expect(screen.getByText('3단계에서 멈췄어요')).toBeTruthy();
-    expect(screen.getByLabelText('1단계 ○○, 2단계 ○✕, 3단계 ✕✕')).toBeTruthy();
+    await show([true, true, true, false, true, false, false]);
+    expect(screen.getByText('6단계에서 멈췄어요')).toBeTruthy();
+    expect(screen.getByLabelText('1단계 ○, 2단계 ○, 3단계 ○, 4단계 ✕, 5단계 ○, 6단계 ✕✕')).toBeTruthy();
     expect(screen.getByText('다시 도전')).toBeTruthy();
   });
-  test('2번만 틀리고 10문제를 다 풀면 완주', async () => {
-    await show([true, true, false, true, true, true, false, true, true, true]);
+  test('2번만 틀리고 20문제를 다 풀면 완주', async () => {
+    await show(Array.from({ length: 20 }, (_, i) => i !== 3 && i !== 9));
+    expect(screen.getByText('15단계 완주!')).toBeTruthy();
+  });
+  test('예전 10문제 판은 5단계로 보인다', async () => {
+    await show([true, true, false, true, true, true, false, true, true, true], 10);
     expect(screen.getByText('5단계 완주!')).toBeTruthy();
   });
 });

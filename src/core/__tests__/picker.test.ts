@@ -1,5 +1,5 @@
 import { emptyProgress, recordResults, typeAccuracy, toggleStar } from '../progress';
-import { pickRound, pickReviewRound, pickStarredRound, pickTypeRound, EASY_FIRST_TRIES } from '../picker';
+import { pickRound, pickReviewRound, pickStarredRound, pickTypeRound } from '../picker';
 import type { RoundResult } from '../round';
 import type { AppQuestion, QuestionType } from '../types';
 
@@ -20,28 +20,30 @@ const seeded = (seed = 1) => () => { seed = (seed * 16807) % 2147483647; return 
 const DAY = 86_400_000;
 const NOW = 100 * DAY;
 
-test('EASY_FIRST_TRIES는 20', () => expect(EASY_FIRST_TRIES).toBe(20));
-
 describe('pickRound', () => {
-  test('새 사용자: 10개, 모두 쉬운 문제, 키 중복 없음, 두 유형 이상', () => {
-    const picked = pickRound(bank(), emptyProgress(), { rng: seeded(), now: NOW });
-    expect(picked).toHaveLength(10);
-    expect(picked.every(x => x.easy)).toBe(true);
-    expect(new Set(picked.map(x => x.key)).size).toBe(10);
-    expect(new Set(picked.map(x => x.type)).size).toBeGreaterThan(1);
+  test('5개, 많이 풀어도 쉬운 문제만, 키 중복 없음, 두 유형 이상', () => {
+    const veteran = { ...emptyProgress(), triesByType: { meaning: 200, spelling: 200, chosung: 200 } };
+    for (const p of [emptyProgress(), veteran]) for (let s = 1; s < 20; s++) {
+      const picked = pickRound(bank(), p, { rng: seeded(s), now: NOW });
+      expect(picked).toHaveLength(5);
+      expect(picked.every(x => x.easy)).toBe(true);
+      expect(new Set(picked.map(x => x.key)).size).toBe(5);
+      expect(new Set(picked.map(x => x.type)).size).toBeGreaterThan(1);
+    }
   });
-  test('그 유형을 20번 이상 풀었으면 어려운 문제도 낸다', () => {
-    const p = { ...emptyProgress(), triesByType: { meaning: 20, spelling: 20, chosung: 20 } };
-    const seen = new Set<boolean>();
-    for (let s = 1; s < 20; s++) pickRound(bank(), p, { rng: seeded(s), now: NOW }).forEach(x => seen.add(x.easy));
-    expect(seen.has(false)).toBe(true);
+  test('쉬운 문제가 없는 유형은 있는 문제로 낸다', () => {
+    const hard = bank().filter(x => x.type === 'meaning' && !x.easy);
+    expect(pickRound(hard, emptyProgress(), { rng: seeded(), now: NOW })).toHaveLength(5);
   });
-  test('하루 이상 지난 틀린 문제는 최대 2개, 1시간 전 틀린 문제는 넣지 않는다', () => {
-    let p = recordResults(emptyProgress(), ['meaning:7', 'meaning:8', 'meaning:9'].map(k => result(k, false)), NOW - 2 * DAY);
-    p = recordResults(p, [result('spelling:9', false)], NOW - 3_600_000);
-    const picked = pickRound(bank(), p, { rng: seeded(), now: NOW }).map(x => x.key);
-    expect(picked.filter(k => ['meaning:7', 'meaning:8', 'meaning:9'].includes(k))).toHaveLength(2);
-    expect(picked).not.toContain('spelling:9');
+  test('하루 이상 지난 틀린 문제는 최대 1개, 1시간 전 틀린 문제와 어려운 문제는 넣지 않는다', () => {
+    let p = recordResults(emptyProgress(), ['meaning:1', 'meaning:2', 'meaning:9'].map(k => result(k, false)), NOW - 2 * DAY);
+    p = recordResults(p, [result('spelling:1', false)], NOW - 3_600_000);
+    for (let s = 1; s < 10; s++) {
+      const picked = pickRound(bank(), p, { rng: seeded(s), now: NOW }).map(x => x.key);
+      expect(picked.filter(k => ['meaning:1', 'meaning:2'].includes(k))).toHaveLength(1);
+      expect(picked).not.toContain('meaning:9');
+      expect(picked).not.toContain('spelling:1');
+    }
   });
   test('아직 안 푼 문제를 최근 푼 문제보다 먼저 낸다', () => {
     const solved = bank().filter(x => x.easy && x.type === 'meaning').map(x => result(x.key, true));
@@ -96,13 +98,13 @@ describe('공부 판', () => {
     for (const k of ['meaning:3', 'meaning:4', 'broadcast:gone']) p = toggleStar(p, k);
     expect(pickStarredRound(bank(), p, { rng: seeded(), now: NOW }).map(x => x.key)).toEqual(['meaning:4', 'meaning:3']);
   });
-  test('pickTypeRound: 그 유형만 10개, 복습 날 된 노트 문제 포함, 어려운 문제도 나온다', () => {
-    const p = recordResults(emptyProgress(), [result('spelling:8', false)], NOW - 2 * DAY);
-    const picked = pickTypeRound(bank(), p, 'spelling', { rng: seeded(), now: NOW });
-    expect(picked).toHaveLength(10);
-    expect(picked.every(x => x.type === 'spelling')).toBe(true);
-    expect(picked.map(x => x.key)).toContain('spelling:8');
-    expect(picked.some(x => !x.easy)).toBe(true);
+  test('pickTypeRound: 그 유형의 쉬운 문제만 5개, 복습 날 된 노트 문제 포함', () => {
+    const many = [...bank(), ...Array.from({ length: 10 }, (_, i) => q('spelling', 20 + i, true))];
+    const p = recordResults(emptyProgress(), [result('spelling:3', false)], NOW - 2 * DAY);
+    const picked = pickTypeRound(many, p, 'spelling', { rng: seeded(), now: NOW });
+    expect(picked).toHaveLength(5);
+    expect(picked.every(x => x.type === 'spelling' && x.easy)).toBe(true);
+    expect(picked.map(x => x.key)).toContain('spelling:3');
   });
   test('pickTypeRound: 안 푼 문제를 오래전에 푼 문제보다 먼저', () => {
     const solved = bank().filter(x => x.type === 'meaning' && x.key !== 'meaning:0' && x.key !== 'meaning:1').map(x => result(x.key, true));
@@ -112,7 +114,7 @@ describe('공부 판', () => {
   });
   test('pickTypeRound: 그 유형 문제가 모자라면 있는 만큼', () => {
     expect(pickTypeRound(bank(), emptyProgress(), 'spacing', { rng: seeded(), now: NOW })).toEqual([]);
-    expect(pickTypeRound(bank(), emptyProgress(), 'meaning', { rng: seeded(), now: NOW, count: 20 })).toHaveLength(10);
+    expect(pickTypeRound(bank(), emptyProgress(), 'meaning', { rng: seeded(), now: NOW, count: 20 })).toHaveLength(5);
   });
 });
 
@@ -133,7 +135,7 @@ describe('한 판에 같은 정답 낱말은 한 번만', () => {
   const answers = (list: AppQuestion[]) => list.map(x => x.answer.replace(/s/g, ''));
   test('pickRound', () => {
     for (let s = 1; s < 10; s++) {
-      const picked = pickRound(twins(), emptyProgress(), { rng: seeded(s), now: NOW });
+      const picked = pickRound(twins(), emptyProgress(), { rng: seeded(s), now: NOW, count: 10 });
       expect(picked).toHaveLength(8);
       expect(new Set(answers(picked)).size).toBe(picked.length);
     }

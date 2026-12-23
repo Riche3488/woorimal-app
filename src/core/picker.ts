@@ -1,12 +1,11 @@
-// 출제: 처음 보는 유형은 쉬운 문제부터, 복습 날이 된 오답노트 문제는 다시, 안 푼 문제를 먼저.
+// 출제: 기본 문제는 쉬운 문제만, 복습 날이 된 오답노트 문제는 다시, 안 푼 문제를 먼저.
 import { normalizeAnswer } from './grading';
 import { localDay } from './growth';
 import { notebook, type Progress } from './progress';
-import { ROUND_SIZE } from './round';
+import { BASIC_ROUND_SIZE, ROUND_SIZE } from './round';
 import type { AppQuestion, QuestionType } from './types';
 
-export const EASY_FIRST_TRIES = 20;
-const MAX_DUE_IN_ROUND = 2;
+const MAX_DUE_IN_ROUND = 1;
 
 type Opts = { count?: number; rng?: Rng; now: number };
 
@@ -17,6 +16,12 @@ const BASIC_SPACING_MAX = 60; // 음절
 const sentenceCount = (text: string) => text.trim().split(/[.?!]+\s+/).length;
 export const basicQuestions = (questions: AppQuestion[]): AppQuestion[] =>
   questions.filter(q => q.kind !== 'spacing' || (sentenceCount(q.answer) === 1 && (q.syllables?.length ?? 0) <= BASIC_SPACING_MAX));
+
+// 기본 문제는 쉬운 문제만 낸다(2026-12-23 운영자 결정). 쉬운 문제가 없는 유형은 있는 문제를 그대로 쓴다.
+export function easyQuestions(questions: AppQuestion[]): AppQuestion[] {
+  const types = new Set(questions.filter(q => q.easy).map(q => q.type));
+  return questions.filter(q => q.easy || !types.has(q.type));
+}
 
 function shuffle<T>(list: T[], rng: Rng): T[] {
   const out = [...list];
@@ -65,10 +70,11 @@ function roundRobin(queues: AppQuestion[][], count: number, taken: Set<string>):
 }
 
 export function pickRound(
-  questions: AppQuestion[],
+  all: AppQuestion[],
   p: Progress,
-  { count = ROUND_SIZE, rng = Math.random, now }: { count?: number; rng?: Rng; now: number },
+  { count = BASIC_ROUND_SIZE, rng = Math.random, now }: Opts,
 ): AppQuestion[] {
+  const questions = easyQuestions(all);
   const answers = new Set<string>();
   const due = distinctAnswers(dueQuestions(questions, p, now), MAX_DUE_IN_ROUND, answers);
   const taken = new Set(due.map(q => q.key));
@@ -82,9 +88,7 @@ export function pickRound(
   }
   const unseen: AppQuestion[][] = [];
   const seen: AppQuestion[][] = [];
-  for (const [type, list] of shuffle([...byType.entries()], rng)) {
-    const easy = list.filter(q => q.easy);
-    const pool = (p.triesByType[type] ?? 0) < EASY_FIRST_TRIES && easy.length ? easy : list;
+  for (const pool of shuffle([...byType.values()], rng)) {
     unseen.push(shuffle(pool.filter(q => !p.stats[q.key]?.seen), rng));
     seen.push(pool.filter(q => p.stats[q.key]?.seen).sort((a, b) => p.stats[a.key].lastAt - p.stats[b.key].lastAt));
   }
@@ -115,9 +119,9 @@ export function pickStarredRound(questions: AppQuestion[], p: Progress, { count 
   return distinctAnswers(notebook(p, questions, 'starred', localDay(new Date(now))), count).map(q => withShuffledChoices(q, rng));
 }
 
-// 유형 연습: 그 유형만. 복습 날이 된 노트 문제 → 안 푼 문제 → 오래전에 푼 문제. 쉬운 문제 우선은 쓰지 않는다.
-export function pickTypeRound(questions: AppQuestion[], p: Progress, type: QuestionType, { count = ROUND_SIZE, rng = Math.random, now }: Opts): AppQuestion[] {
-  const pool = questions.filter(q => q.type === type);
+// 유형 연습: 그 유형만. 복습 날이 된 노트 문제 → 안 푼 문제 → 오래전에 푼 문제.
+export function pickTypeRound(questions: AppQuestion[], p: Progress, type: QuestionType, { count = BASIC_ROUND_SIZE, rng = Math.random, now }: Opts): AppQuestion[] {
+  const pool = easyQuestions(questions.filter(q => q.type === type));
   const due = dueQuestions(pool, p, now);
   const taken = new Set(due.map(q => q.key));
   const rest = pool.filter(q => !taken.has(q.key));

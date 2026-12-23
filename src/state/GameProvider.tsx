@@ -21,7 +21,7 @@ import { localDay } from '../core/growth';
 import { basicQuestions, pickReviewRound, pickRound, pickStarredRound, pickTypeRound } from '../core/picker';
 import { notebookCounts, reviewDueDays } from '../core/progress';
 import { reminderPlans, type ReminderSettings } from '../core/reminder';
-import type { Round, RoundResult } from '../core/round';
+import { BASIC_ROUND_SIZE, type Round, type RoundResult } from '../core/round';
 import type { AppPack, QuestionType } from '../core/types';
 import { loadPack, refreshPack } from '../data/pack-store';
 import { replaceOwnedReminders } from '../data/reminder';
@@ -311,7 +311,7 @@ export function GameProvider({
       }) : adaptive ? pickAdaptiveRound(basic, latest.progress, {
         now,
         rng: Math.random,
-        count: opts.count ?? 10,
+        count: opts.count ?? BASIC_ROUND_SIZE,
         choiceMode: latest.settings.choiceMode
       }) : pickRound(basic, latest.progress, opts);
       if (mode === 'challenge' && (latest.challenge.day === localDay(new Date(now)) || latest.challengeHistory[localDay(new Date(now))])) throw new Error('오늘의 문제는 이미 풀었어요.');

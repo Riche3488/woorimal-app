@@ -2,7 +2,8 @@
 import { grade, gapsToSentence, normalizeAnswer } from './grading';
 import { timeLimitMs } from './timing';
 import type { AnswerInput, AppQuestion } from './types';
-export const ROUND_SIZE = 10;
+export const ROUND_SIZE = 10; // 복습·담은 문제 판의 최대 문제 수
+export const BASIC_ROUND_SIZE = 5; // 기본 게임·유형 연습
 export const START_HEARTS = 3;
 export type RoundResult = {
   key: string;
