@@ -42,7 +42,8 @@
       ],
       "expo-video",
       "expo-notifications",
-      "./plugins/with-optional-portrait"
+      "./plugins/with-optional-portrait",
+      "./plugins/with-shrink-resources"
     ],
     "experiments": {
       "typedRoutes": true,
