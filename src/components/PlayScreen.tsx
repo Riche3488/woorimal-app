@@ -10,12 +10,12 @@ import type { AnswerInput, AppQuestion } from '../core/types';
 import { usePlaySession } from '../state/usePlaySession';
 import { useRevealAnswer } from '../ui/keyboard';
 import { C, paperCard, R, T } from '../ui/theme';
-import { ChoiceAnswer, ChoiceReview, SpacingAnswer, TypedAnswer } from './answers';
+import { ChoiceAnswer, ChoiceReview, SpacingAnswer, SpacingReview, TypedAnswer } from './answers';
 import { stageOf, STAGE_SIZE } from '../core/stages';
 import { Hearts, TimerBar } from './bits';
 import { QuizFeedback } from './QuizFeedback';
 import { spacingGaps } from '../core/grading';
-import { spacingFeedback } from '../core/spacing-feedback';
+import { compareSpacing, spacingFeedback } from '../core/spacing-feedback';
 import { recordExperienceEvent } from '../data/experience-events';
 type Props = {
   questions: AppQuestion[];
@@ -79,7 +79,8 @@ export function PlayScreen({
   const q = round.questions[qIndex];
   const mode = session.context.mode;
   const last = round.results.at(-1);
-  const wrongPositions = q?.kind === 'spacing' && last && phase !== 'question' ? spacingFeedback(spacingGaps(last.userAnswer).gaps, q.answers ?? [q.answer]).wrongIndices : [];
+  const wrongPositions = q?.kind === 'spacing' && last && phase === 'retry' ? spacingFeedback(spacingGaps(last.userAnswer).gaps, q.answers ?? [q.answer]).wrongIndices : [];
+  const comparison = q?.kind === 'spacing' && last && !last.correct && (phase === 'feedback' || phase === 'ready-to-finish') ? compareSpacing(last.userAnswer, q.answers ?? [q.answer]) : null;
   useEffect(() => {
     if (round.results.length > lastHaptic.current) {
       lastHaptic.current = round.results.length;
@@ -205,7 +206,8 @@ export function PlayScreen({
         })}><Text style={s.link}>{phase === 'retry' ? '정답 보기' : '모르겠어요'}</Text></Pressable>
       </View>}
       {(phase === 'feedback' || phase === 'ready-to-finish') && last && q.kind === 'choice' && !last.correct && <ChoiceReview choices={q.choices ?? []} answer={q.answer} picked={last.timedOut || last.gaveUp ? null : last.userAnswer} />}
-      {(phase === 'feedback' || phase === 'ready-to-finish') && last && <QuizFeedback key={q.key} question={q} result={last} retryCorrect={session.retryCorrect} disabled={saveStatus !== 'saved' || phase === 'ready-to-finish'} onNext={() => dispatch({
+      {comparison && last && <SpacingReview userAnswer={last.userAnswer} comparison={comparison} />}
+      {(phase === 'feedback' || phase === 'ready-to-finish') && last && <QuizFeedback key={q.key} hideAnswer={comparison?.text === q.answer} question={q} result={last} retryCorrect={session.retryCorrect} disabled={saveStatus !== 'saved' || phase === 'ready-to-finish'} onNext={() => dispatch({
         kind: 'next'
       })} onExpand={() => {
         cancel();

@@ -13,6 +13,7 @@ export function QuizFeedback({
   onReport,
   starred = false,
   disabled = false,
+  hideAnswer = false,
   retryCorrect
 }: {
   question: AppQuestion;
@@ -23,6 +24,7 @@ export function QuizFeedback({
   onReport?(): void;
   starred?: boolean;
   disabled?: boolean;
+  hideAnswer?: boolean; // 위 비교 칸에 정답이 이미 보일 때
   retryCorrect?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -54,7 +56,7 @@ export function QuizFeedback({
           fontSize: 26
         }}>{starred ? '★' : '☆'}</Text></Pressable>}
     </View>
-    {!r.correct && <Text style={{
+    {!r.correct && !hideAnswer && <Text style={{
       fontSize: 18,
       fontWeight: '700',
       color: C.ink

@@ -5,6 +5,7 @@ import { C, elevation, R, T } from '../ui/theme';
 import { undoGaps } from '../core/input-history';
 import { normalizeAnswer } from '../core/grading';
 import { markDifferences, type ChoicePart } from '../core/choice-diff';
+import type { compareSpacing } from '../core/spacing-feedback';
 
 // 보기가 거의 같은 문장이면 서로 다른 말에 밑줄을 긋는다.
 function ChoiceLabel({ text, parts }: { text: string; parts?: ChoicePart[] }) {
@@ -48,6 +49,22 @@ export function ChoiceReview({
             <Text style={[s.choiceText, isAnswer && { color: C.good, fontWeight: '800' }, isPicked && { color: C.bad, fontWeight: '800' }]}>{isAnswer ? '✓ ' : isPicked ? '✕ ' : ''}<ChoiceLabel text={c} parts={marked?.[i]} /></Text>
           </View>;
     })}
+    </View>;
+}
+// 띄어쓰기를 틀린 뒤 내 답과 정답을 위아래로 견주어 보여 준다. 다른 자리만 색과 밑줄로 표시한다.
+export function SpacingReview({ userAnswer, comparison }: {
+  userAnswer: string;
+  comparison: NonNullable<ReturnType<typeof compareSpacing>>;
+}) {
+  const row = (label: string, sentence: string, parts: ChoicePart[], box: object, color: string) =>
+    <View accessible accessibilityLabel={`${label}: ${sentence}`} style={[s.compare, box]}>
+      <Text style={[s.compareLabel, { color }]}>{label}</Text>
+      <Text style={s.compareText}>{parts.map((p, i) => p.differs ? <Text key={i} style={[s.differs, { color }]}>{p.text}</Text> : p.text)}</Text>
+    </View>;
+  return <View style={s.choices}>
+      {row('내 답', userAnswer, comparison.mine, s.reviewBad, C.bad)}
+      {row('정답', comparison.text, comparison.answer, s.reviewGood, C.good)}
+      <Text style={s.compareNote}>색으로 표시한 곳이 서로 다른 자리예요. ∨는 띄운 자리입니다.</Text>
     </View>;
 }
 export function TypedAnswer({
@@ -249,6 +266,26 @@ const s = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 18,
     ...elevation(1)
+  },
+  compare: {
+    borderWidth: 1.5,
+    borderRadius: R.button,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    gap: 6
+  },
+  compareLabel: {
+    fontSize: 14,
+    fontWeight: '800'
+  },
+  compareText: {
+    fontSize: 20,
+    lineHeight: 32,
+    color: C.ink
+  },
+  compareNote: {
+    fontSize: 13,
+    color: C.sub
   },
   choiceText: {
     fontSize: 17,

@@ -278,3 +278,29 @@ describe('단계 겨루기 화면', () => {
     expect(screen.getByText('기본 게임')).toBeTruthy();
   });
 });
+const spacingQ: AppQuestion = {
+  key: 'spacing:1',
+  type: 'spacing',
+  kind: 'spacing',
+  prompt: '바르게 띄어 쓰세요',
+  answer: '가 나다',
+  answers: ['가 나다'],
+  syllables: ['가', '나', '다'],
+  explain: '',
+  source: 'original',
+  easy: true
+};
+test('띄어쓰기를 틀리면 내 답과 정답을 나란히 보여 준다', async () => {
+  await render(<PlayScreen questions={[spacingQ, originalChoice]} onFinish={jest.fn()} />);
+  await fireEvent.press(screen.getByLabelText('2번째 글자 뒤 띄우기'));
+  await fireEvent.press(screen.getByText('확인'));
+  expect(screen.getByLabelText('내 답: 가나 다')).toBeTruthy();
+  expect(screen.getByLabelText('정답: 가 나다')).toBeTruthy();
+  expect(screen.queryByText('정답: 가 나다')).toBeNull(); // 아래 칸에 정답을 되풀이하지 않는다
+});
+test('띄어쓰기에서 모르겠어요를 누르면 비교 없이 정답만 보여 준다', async () => {
+  await render(<PlayScreen questions={[spacingQ, originalChoice]} onFinish={jest.fn()} />);
+  await fireEvent.press(screen.getByText('모르겠어요'));
+  expect(screen.queryByLabelText(/^내 답/)).toBeNull();
+  expect(screen.getByText('정답: 가 나다')).toBeTruthy();
+});
