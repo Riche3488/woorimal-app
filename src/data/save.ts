@@ -13,7 +13,7 @@ import type { SessionOutcome } from '../core/session-commit';
 import { applyActivity, type ActivityState, type Discovery, type LearningActivity } from '../core/activity';
 import { creditReward, type RewardLedger } from '../core/rewards';
 import { normalizeAnswer } from '../core/grading';
-import { boardProgress, boardSig, emptyCrossword, isComplete } from '../core/crossword';
+import { boardProgress, boardSig, isComplete } from '../core/crossword';
 import { readLearningState } from './save-activity';
 import { normalizeRecentAttempts } from '../core/progress';
 import type { DecorationState } from '../core/decorations';

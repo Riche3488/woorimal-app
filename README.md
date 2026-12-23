@@ -3,15 +3,14 @@
 웹사이트 [우리말 곳간](https://woorimal-contest.co.kr)의 문제로 만든 숏폼 퀴즈 앱. 한 판 10문제, 문제마다 제한 시간, 하트 3개, 맞힐수록 낱알이 쌓여 다람쥐와 곳간이 자란다. 계정 없이 기기에 기록하고, 인터넷 없이도 풀 수 있다.
 
 - 설계: [docs/superpowers/specs/2026-11-19-woorimal-app-design.md](docs/superpowers/specs/2026-11-19-woorimal-app-design.md)
-- 1차 구현 계획: [docs/superpowers/plans/2026-11-19-woorimal-app.md](docs/superpowers/plans/2026-11-19-woorimal-app.md)
 - (홈에서 뺌, 2026-12-07) 오늘의 문제(날짜 시드로 모두에게 같은 5문제, 하루 한 번, 🟩🟥⏰ 결과 공유): [docs/superpowers/specs/2026-11-19-daily-challenge.md](docs/superpowers/specs/2026-11-19-daily-challenge.md)
 - 공부 기능('모르겠어요'=오답 처리, 오답노트(복습할 문제·⭐ 담은 문제·외운 문제), 간격 복습 1→3→7일·세 번 맞히면 외움, 기록 화면에서 유형별 연습): [docs/superpowers/specs/2026-11-19-study-notebook.md](docs/superpowers/specs/2026-11-19-study-notebook.md)
 - 계속하게 만드는 장치(하루 목표 3판·도토리 연속 기록 보호권·결과 화면 다음 목표 안내·틀리면 해설 읽고 넘기기): [docs/superpowers/specs/2026-11-19-retention-1.md](docs/superpowers/specs/2026-11-19-retention-1.md)
 - 알림 권유·다시 부르는 알림·Play 리뷰 요청(2026-12-16): [docs/superpowers/specs/2026-12-16-reminder-offer-review-design.md](docs/superpowers/specs/2026-12-16-reminder-offer-review-design.md)
 - 운영 계획(비공개 테스트 관찰·의견 응답 기준·콘텐츠 운영·운영 리듬): [docs/2026-12-01-operations-plan.md](docs/2026-12-01-operations-plan.md)
 - 서비스 고도화 계획(출시 마무리 → 콘텐츠 깊이 → 학습 경험 넓히기 → 원칙 너머 결정, 단계별 넘어가는 조건): [docs/2026-12-06-service-roadmap.md](docs/2026-12-06-service-roadmap.md)
-- 가로세로 퍼즐 늘리기(2026-12-10, 36판·조합 퍼즐 어려움 단계·웹 판 만들기 도구 `crossword-from-pack.mjs`·`crossword-resize.mjs`·쉬운 낱말 목록 `config/crossword-too-easy.txt`): [docs/superpowers/specs/2026-12-10-crossword-more-design.md](docs/superpowers/specs/2026-12-10-crossword-more-design.md), 계획 [docs/superpowers/plans/2026-12-10-crossword-more.md](docs/superpowers/plans/2026-12-10-crossword-more.md)
-- 디자인(한지 디오라마): 가이드 [docs/design/art-direction.md](docs/design/art-direction.md), 자산 목록·크레딧 [docs/design/assets.md](docs/design/assets.md), 전후 비교 [docs/design/README.md](docs/design/README.md)
+- 가로세로 퍼즐 늘리기(2026-12-10, 36판·조합 퍼즐 어려움 단계·웹 판 만들기 도구 `crossword-from-pack.mjs`·`crossword-resize.mjs`·쉬운 낱말 목록 `config/crossword-too-easy.txt`): [docs/superpowers/specs/2026-12-10-crossword-more-design.md](docs/superpowers/specs/2026-12-10-crossword-more-design.md)
+- 디자인(한지 디오라마): 가이드 [docs/design/art-direction.md](docs/design/art-direction.md), 자산 목록·크레딧 [docs/design/assets.md](docs/design/assets.md)
 
 ## 구조
 

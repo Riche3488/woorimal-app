@@ -49,11 +49,6 @@ export function grainsFor(correct: boolean, remainingRatio: number, streakAfter:
   const mult = streakAfter >= 5 ? 2 : streakAfter >= 3 ? 1.5 : 1;
   return Math.round((10 + Math.round(10 * remainingRatio)) * mult);
 }
-export function remainingMs(round: Round, now: number): number {
-  const q = round.questions[round.index];
-  if (!q) return 0;
-  return Math.max(0, timeLimitMs(q) - (now - round.startedAt));
-}
 export function isOver(round: Round): boolean {
   return round.hearts === 0 || round.index >= round.questions.length;
 }

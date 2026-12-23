@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { loadSave, writeSave, finishCard, saveCrossword, addMadeCrossword, defaultSave, toggleStarSave, MADE_KEEP, SAVE_KEY } from '../save';
+import { loadSave, writeSave, finishCard, saveCrossword, addMadeCrossword, defaultSave, MADE_KEEP, SAVE_KEY } from '../save';
 import type { AppQuestion } from '../../core/types';
 import { loadSaveResult } from '../save';
 import { finishCrosswordEntry } from '../save';

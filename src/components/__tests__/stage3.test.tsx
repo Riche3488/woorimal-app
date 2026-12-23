@@ -1,5 +1,5 @@
 // 곳간 꾸미기·낱말 도감·학습 알림 설정 화면.
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Alert, Linking } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import Collection from '../../app/collection';

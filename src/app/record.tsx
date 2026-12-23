@@ -14,7 +14,7 @@ import Animated from 'react-native-reanimated';
 import { ART } from '../../assets/art';
 import { enterUp } from '../ui/motion';
 import { useOpenScreen } from '../ui/navigation';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, paperCard, T } from '../ui/theme';
 export default function Record() {
   const openScreen = useOpenScreen();
   const {

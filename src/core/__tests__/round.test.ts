@@ -1,5 +1,5 @@
 import { timeLimitMs } from '../timing';
-import { startRound, answer, timeout, giveUp, beginQuestion, remainingMs, isOver, grainsFor, canSubmit, ROUND_SIZE, START_HEARTS } from '../round';
+import { startRound, answer, timeout, giveUp, beginQuestion, isOver, grainsFor, canSubmit, ROUND_SIZE, START_HEARTS } from '../round';
 import type { AppQuestion } from '../types';
 
 const typed = (n: number): AppQuestion => ({
@@ -81,11 +81,6 @@ describe('진행', () => {
     expect(r.startedAt).toBe(T0 + 5000);
     expect(r.results[0].elapsedMs).toBe(5000);
   });
-  test('remainingMs는 음수가 아니다', () => {
-    const r = startRound(ten(), T0);
-    expect(remainingMs(r, T0 + 5000)).toBe(15000);
-    expect(remainingMs(r, T0 + 99999)).toBe(0);
-  });
 });
 
 test('grainsFor: 기본 10 + 빠르기 보너스, 연속 3·5 배수', () => {
@@ -107,7 +102,6 @@ test('beginQuestion: 해설을 보여 준 뒤 다음 문제의 시작 시각을 
   r = answer(r, '답0', T0 + 1000);
   r = beginQuestion(r, T0 + 2200);
   expect(r.startedAt).toBe(T0 + 2200);
-  expect(remainingMs(r, T0 + 2200)).toBe(20000);
 });
 
 test('startRound에 하트 수를 줄 수 있다(오늘의 문제는 끝까지 푼다)', () => {

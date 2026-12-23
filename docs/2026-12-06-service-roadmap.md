@@ -2,7 +2,7 @@
 
 작성일: 2026-12-06 · 코드 기준: `eb12e6c`(1.0.0(10) 비공개 테스트) · 내장 묶음: `0ee1f7576d54`(6,227문제)
 
-[운영 계획](2026-12-01-operations-plan.md)이 "어떻게 돌릴까"라면, 이 문서는 "무엇을 어떤 순서로 키울까"를 정한다. 흩어진 제안([콘텐츠 확장 방안](2026-11-20-content-expansion-ideas.md), [주간 도전](superpowers/specs/weekly-challenge-sharing.md), [탐험 지도](superpowers/specs/player-adventure-map.md), [광고 점검](2026-11-20-play-store-release.md))을 한 줄로 세우고, 단계마다 넘어가는 조건을 둔다.
+[운영 계획](2026-12-01-operations-plan.md)이 "어떻게 돌릴까"라면, 이 문서는 "무엇을 어떤 순서로 키울까"를 정한다. 흩어진 제안(콘텐츠 확장 방안, [주간 도전](superpowers/specs/weekly-challenge-sharing.md), [탐험 지도](superpowers/specs/player-adventure-map.md), [광고 점검](2026-11-20-play-store-release.md))을 한 줄로 세우고, 단계마다 넘어가는 조건을 둔다.
 
 ## 1. 지금 위치 (2026-12-06)
 

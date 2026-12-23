@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 import { PlayScreen } from '../PlayScreen';
 import { createSession, policyFor, type SessionSnapshot } from '../../core/session';

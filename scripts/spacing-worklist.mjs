@@ -222,7 +222,6 @@ export function applyReviewed(rows, sources){
 // ── 명령 ──
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BATCH_DIR = path.join(ROOT, 'docs/content/spacing-batches');
-const PILOT = path.join(ROOT, 'docs/content/spacing-review-pilot.json');
 
 function readJson(file){ return JSON.parse(fs.readFileSync(file, 'utf8')); }
 // 웹 원본의 모양(들여쓰기 1칸, 줄바꿈 문자, 끝 줄바꿈)을 지켜 diff를 해설 줄로만 남긴다.
@@ -253,7 +252,6 @@ function main(argv){
     if(batchFiles().length && !rest.includes('--force')) throw new Error(`이미 묶음이 있다(${BATCH_DIR}). 작업 중인 해설을 덮지 않으려고 멈춘다. 다시 만들려면 --force`);
     const src = webSources(web);
     const drafts = new Map();
-    if(fs.existsSync(PILOT)) for(const it of readJson(PILOT).items ?? []) drafts.set(it.key, it);
     for(const [k, r] of carryOver(batchFiles().flatMap(f => readJson(path.join(BATCH_DIR, f)).items))) drafts.set(k, r);
     const meta = new Map(batchFiles().map(f => { const b = readJson(path.join(BATCH_DIR, f)); return [b.batch, b]; }));
     const assign = new Map([...meta.values()].flatMap(b => b.items.map(r => [r.key, b.batch])));

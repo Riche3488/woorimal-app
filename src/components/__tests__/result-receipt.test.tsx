@@ -33,7 +33,6 @@ jest.mock('react-native-safe-area-context', () => ({
   }) => children
 }));
 jest.mock('../art', () => {
-  const React = require('react');
   const {
     View
   } = require('react-native');

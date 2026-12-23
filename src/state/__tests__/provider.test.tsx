@@ -3,7 +3,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Text } from 'react-native';
 import { GameProvider, useGame, type Game } from '../GameProvider';
 import { reduceSession } from '../../core/session';
-import type { AppPack } from '../../core/types';
 import type { RoundResult } from '../../core/round';
 import { defaultSave, loadSave, SAVE_KEY } from '../../data/save';
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
