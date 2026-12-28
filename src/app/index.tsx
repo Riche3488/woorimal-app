@@ -19,7 +19,7 @@ import { STAGE_LABEL, stagesPlayable } from '../core/stages';
 import { useGame } from '../state/GameProvider';
 import { enterUp } from '../ui/motion';
 import { useOpenScreen } from '../ui/navigation';
-import { C, elevation, paperCard, R, T } from '../ui/theme';
+import { C, elevation, pageColumn, paperCard, R, T } from '../ui/theme';
 
 export default function Home() {
   const game = useGame();
@@ -145,7 +145,7 @@ export default function Home() {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
   scroll: { flex: 1 },
-  content: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 18, paddingBottom: 24 },
+  content: { ...pageColumn, paddingHorizontal: 18, paddingBottom: 24 },
   header: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center', paddingTop: 8, paddingBottom: 14 },
   title: { ...T.title, fontSize: 24 },
   links: { flexDirection: 'row', gap: 8 },

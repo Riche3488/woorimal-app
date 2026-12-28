@@ -14,7 +14,7 @@ import Animated from 'react-native-reanimated';
 import { ART } from '../../assets/art';
 import { enterUp } from '../ui/motion';
 import { useOpenScreen } from '../ui/navigation';
-import { C, paperCard, T } from '../ui/theme';
+import { C, pageColumn, paperCard, T } from '../ui/theme';
 export default function Record() {
   const openScreen = useOpenScreen();
   const {
@@ -105,6 +105,7 @@ const s = StyleSheet.create({
     backgroundColor: C.bg
   },
   header: {
+    ...pageColumn,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -122,6 +123,7 @@ const s = StyleSheet.create({
     fontSize: 20
   },
   content: {
+    ...pageColumn,
     padding: 20,
     gap: 12
   },

@@ -2,13 +2,14 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL, STORE_REVIEW_URL } from '../core/app-info';
+import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL, reportDeleteMailto, STORE_REVIEW_URL } from '../core/app-info';
 import { CREDIT_LINES } from '../core/labels';
 import { hourLabel, REMINDER_HOURS } from '../core/reminder';
 import { APP_VERSION, TEST_MODE_OK } from '../data/build';
 import { requestReminderPermission } from '../data/reminder';
+import { getReportUid } from '../data/report';
 import { useGame } from '../state/GameProvider';
-import { C, paperCard, T } from '../ui/theme';
+import { C, pageColumn, paperCard, T } from '../ui/theme';
 import { DiagnosticsSettings } from '../components/DiagnosticsSettings';
 
 // 묶음 정보 줄을 이만큼 연달아 누르면 테스트 모드 스위치가 나타난다(개발·preview 빌드만, src/data/build.ts).
@@ -40,6 +41,15 @@ export default function Settings() {
     os: Platform.OS === 'android' ? `Android API ${Platform.Version}` : `${Platform.OS} ${Platform.Version}`
   })).catch(() => Alert.alert('메일 앱을 열 수 없어요', `${FEEDBACK_EMAIL}로 보내 주세요.`));
   const openPrivacy = () => Linking.openURL(PRIVACY_URL).catch(() => Alert.alert('개인정보처리방침을 열 수 없어요', '인터넷 연결을 확인해 주세요.'));
+  const requestReportDelete = async () => {
+    const reportUid = await getReportUid();
+    if (!reportUid) {
+      Alert.alert('보낸 제보가 없어요', '이 기기에서 서버로 보낸 문제 제보가 없어요.');
+      return;
+    }
+    Linking.openURL(reportDeleteMailto({ appVersion: APP_VERSION, reportUid }))
+      .catch(() => Alert.alert('메일 앱을 열 수 없어요', `${FEEDBACK_EMAIL}로 제보 익명 번호(${reportUid})를 보내 삭제를 요청해 주세요.`));
+  };
   const openStoreReview = () => Linking.openURL(STORE_REVIEW_URL).catch(() => Alert.alert('Play 스토어를 열 수 없어요', '인터넷 연결을 확인해 주세요.'));
   const confirmReset = () => Alert.alert('기록 초기화', '낱알·레벨·문제 기록을 모두 지웁니다.', [{
     text: '취소',
@@ -166,6 +176,12 @@ export default function Settings() {
           <Text style={s.label}>개인정보처리방침</Text>
           <Text style={s.chevron}>›</Text>
         </Pressable>
+        <Pressable style={s.row} onPress={() => { void requestReportDelete(); }} accessibilityRole="link" accessibilityHint="메일 앱으로 제보 기록 삭제를 요청합니다">
+          <View style={{
+          flex: 1
+        }}><Text style={s.label}>제보 기록 삭제 요청</Text><Text style={s.desc}>보낸 문제 제보와 익명 번호 삭제를 메일로 요청해요</Text></View>
+          <Text style={s.chevron}>›</Text>
+        </Pressable>
         <Pressable style={s.info} onPress={() => setTaps(t => t + 1)}>
           <Text style={s.infoText}>앱 {APP_VERSION} · 문제 {pack.questions.length.toLocaleString()}개 · 묶음 {pack.version}</Text>
           {CREDIT_LINES.map(line => <Text key={line} style={s.infoText}>{line}</Text>)}
@@ -179,6 +195,7 @@ const s = StyleSheet.create({
     backgroundColor: C.bg
   },
   header: {
+    ...pageColumn,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -196,6 +213,7 @@ const s = StyleSheet.create({
     fontSize: 20
   },
   content: {
+    ...pageColumn,
     padding: 20,
     gap: 12
   },

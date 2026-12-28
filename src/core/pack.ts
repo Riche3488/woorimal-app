@@ -75,8 +75,9 @@ export function parsePack(raw: unknown): AppPack | null {
 }
 
 // 내려받아 둔 묶음이 내장 묶음보다 오래됐으면(앱 업데이트로 내장이 새로워진 경우) 내장을 쓴다.
+// 캐시 묶음의 형식 검사는 읽는 쪽(loadPack)에서 한 번만 마친 뒤 넘긴다.
 export function choosePack(bundled: AppPack, cached: AppPack | null): AppPack {
-  return cached && parsePack(cached) && cached.generatedAt >= bundled.generatedAt ? cached : bundled;
+  return cached && cached.generatedAt >= bundled.generatedAt ? cached : bundled;
 }
 
 // 형식 검사를 통과한 원격 묶음을 실제로 쓸지: 지금 것보다 새것이고, 문제 수가 갑자기 크게 줄지 않았을 때만.

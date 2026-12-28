@@ -9,7 +9,7 @@ import { timeLimitMs } from '../core/timing';
 import type { AnswerInput, AppQuestion } from '../core/types';
 import { usePlaySession } from '../state/usePlaySession';
 import { useRevealAnswer } from '../ui/keyboard';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, pageColumn, paperCard, R, T } from '../ui/theme';
 import { ChoiceAnswer, ChoiceReview, SpacingAnswer, SpacingReview, TypedAnswer } from './answers';
 import { stageOf } from '../core/stages';
 import { Hearts, TimerBar } from './bits';
@@ -231,9 +231,11 @@ export function PlayScreen({
 }
 const s = StyleSheet.create({
   area: {
-    flex: 1
+    flex: 1,
+    backgroundColor: C.bg
   },
   screen: {
+    ...pageColumn,
     flex: 1,
     backgroundColor: C.bg,
     padding: 18

@@ -30,3 +30,15 @@ export function feedbackMailto(info: { appVersion: string; packVersion: string; 
   // URLSearchParams는 공백을 +로 적는데, 메일 앱 일부는 +를 그대로 보인다. encodeURIComponent로 %20을 쓴다.
   return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+// 설정의 '제보 기록 삭제 요청'. Play 데이터 보안 양식의 삭제 요청 수단과 맞추고 운영자가 문서를 특정할 익명 번호를 채운다.
+export function reportDeleteMailto(info: { appVersion: string; reportUid: string }): string {
+  const subject = `[우리말 곳간 ${info.appVersion}] 제보 기록 삭제 요청`;
+  const body = [
+    '서버에 저장된 문제 제보와 도배 방지용 익명 번호 삭제를 요청합니다.',
+    '',
+    '---',
+    `앱 ${info.appVersion} · 제보 익명 번호 ${info.reportUid}`,
+  ].join('\n');
+  return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

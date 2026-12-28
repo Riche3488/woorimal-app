@@ -90,7 +90,7 @@ function Grain({ x, y, r, d, run }: { x: number; y: number; r: number; d: number
     opacity: t.value === 0 ? 0 : 1 - t.value,
     transform: [{ translateX: x * t.value }, { translateY: y * t.value }, { rotate: `${r * t.value}deg` }, { scale: 0.6 + t.value * 0.5 }],
   }));
-  return <Animated.Image source={ART.grain} style={[s.grain, st]} />;
+  return <Animated.View style={[s.grain, st]}><Image source={ART.grain} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} /></Animated.View>;
 }
 
 export function GrainBurst({ trigger }: { trigger: number }) {

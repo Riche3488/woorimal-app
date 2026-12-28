@@ -1,7 +1,7 @@
 // 오답노트: 복습할 문제(간격 복습) · ⭐ 담은 문제 · 외운 문제. 눌러서 정답·내 답·해설 펼치기.
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { dayDiff, localDay } from '../core/growth';
 import { TYPE_LABELS } from '../core/labels';
@@ -13,7 +13,7 @@ import Animated from 'react-native-reanimated';
 import { ART } from '../../assets/art';
 import { enterUp } from '../ui/motion';
 import { useOpenScreen } from '../ui/navigation';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, pageColumn, paperCard, R, T } from '../ui/theme';
 const EMPTY: Record<NotebookFilter, string> = {
   review: '틀린 문제가 여기에 모여요',
   starred: '문제를 풀다가 ⭐를 눌러 담아 보세요',
@@ -52,6 +52,7 @@ export default function Notebook() {
     on: counts.starred > 0
   } : null;
   return <SafeAreaView style={s.screen}>
+      <View style={s.column}>
       <View style={s.header}>
         <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button"><Text style={s.back}>‹ 뒤로</Text></Pressable>
         <Text style={s.title}>오답노트</Text>
@@ -85,13 +86,11 @@ export default function Notebook() {
     }) => [s.play, !play.on && s.disabled, pressed && s.pressed]} accessibilityRole="button">
           <Text style={s.playText}>{play.label}</Text>
         </Pressable>}
-      <ScrollView contentContainerStyle={s.list}>
-        {list.length === 0 && <Animated.View entering={enterUp(0)} style={s.emptyBox}>
+      <FlatList data={list} keyExtractor={q => q.key} extraData={{ open, stats: save.progress.stats }} initialNumToRender={12} maxToRenderPerBatch={12} windowSize={5} contentContainerStyle={s.list} ListEmptyComponent={<Animated.View entering={enterUp(0)} style={s.emptyBox}>
             <Image source={ART.squirrel.think} style={s.emptyArt} contentFit="contain" accessible={false} />
             <Text style={s.empty}>{EMPTY[tab]}</Text>
-          </Animated.View>}
-        {list.map(q => <Row key={q.key} q={q} stat={save.progress.stats[q.key]} today={today} open={open === q.key} onPress={() => setOpen(open === q.key ? null : q.key)} onStar={() => toggleStar(q.key)} />)}
-      </ScrollView>
+          </Animated.View>} renderItem={({ item: q }) => <Row q={q} stat={save.progress.stats[q.key]} today={today} open={open === q.key} onPress={() => setOpen(open === q.key ? null : q.key)} onStar={() => toggleStar(q.key)} />} />
+      </View>
     </SafeAreaView>;
 }
 function Row({
@@ -129,6 +128,10 @@ const s = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: C.bg
+  },
+  column: {
+    ...pageColumn,
+    flex: 1
   },
   header: {
     flexDirection: 'row',

@@ -1,5 +1,6 @@
 // 곳간 꾸미기·낱말 도감·학습 알림 설정 화면.
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Alert, Linking } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import Collection from '../../app/collection';
@@ -8,6 +9,7 @@ import Settings from '../../app/settings';
 import { localDay } from '../../core/growth';
 import { emptyProgress, notebookCounts, type Progress } from '../../core/progress';
 import type { AppPack, AppQuestion } from '../../core/types';
+import { REPORT_UID_KEY } from '../../data/report';
 import { defaultSave, type SaveData } from '../../data/save';
 import { GameContextProvider, type Game } from '../../state/GameProvider';
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
@@ -156,5 +158,27 @@ describe('의견 보내기', () => {
     expect(alert).toHaveBeenCalledWith('메일 앱을 열 수 없어요', expect.stringContaining('woorimal3488@gmail.com'));
     open.mockRestore();
     alert.mockRestore();
+  });
+});
+
+describe('제보 기록 삭제 요청', () => {
+  beforeEach(() => AsyncStorage.clear());
+
+  test('제보한 적이 없으면 서버에 보낸 기록이 없다고 알린다', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    await show(<Settings />, game({}));
+    await fireEvent.press(screen.getByText('제보 기록 삭제 요청'));
+    await waitFor(() => expect(alert).toHaveBeenCalledWith('보낸 제보가 없어요', expect.stringContaining('보낸 문제 제보가 없어요')));
+    alert.mockRestore();
+  });
+
+  test('제보한 적이 있으면 익명 번호를 채운 삭제 요청 메일을 연다', async () => {
+    await AsyncStorage.setItem(REPORT_UID_KEY, 'anon-uid-99');
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await show(<Settings />, game({}));
+    await fireEvent.press(screen.getByText('제보 기록 삭제 요청'));
+    await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+    expect(decodeURIComponent(open.mock.calls[0][0])).toContain('anon-uid-99');
+    open.mockRestore();
   });
 });

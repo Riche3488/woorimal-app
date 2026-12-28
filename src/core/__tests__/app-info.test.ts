@@ -1,4 +1,4 @@
-import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL, testModeAllowed } from '../app-info';
+import { FEEDBACK_EMAIL, feedbackMailto, PRIVACY_URL, reportDeleteMailto, testModeAllowed } from '../app-info';
 
 test('PRIVACY_URL: 웹에 둔 앱 전용 개인정보처리방침', () => {
   expect(PRIVACY_URL).toBe('https://woorimal-contest.co.kr/app/privacy.html');
@@ -32,5 +32,16 @@ describe('feedbackMailto: 설정의 의견 보내기', () => {
   test('공백을 +가 아닌 %20으로 적는다(메일 앱이 +를 그대로 보이는 일 방지)', () => {
     expect(url).not.toContain('+');
     expect(url).toContain('%20');
+  });
+});
+
+describe('reportDeleteMailto: 제보 기록 삭제 요청', () => {
+  test('운영자가 서버 문서를 찾을 수 있도록 제목과 본문에 제보 익명 번호를 채운다', () => {
+    const url = reportDeleteMailto({ appVersion: '1.0.4', reportUid: 'uid-abc-123' });
+    expect(url.startsWith(`mailto:${FEEDBACK_EMAIL}?`)).toBe(true);
+    expect(url).not.toContain('+');
+    const decoded = decodeURIComponent(url);
+    expect(decoded).toContain('[우리말 곳간 1.0.4] 제보 기록 삭제 요청');
+    expect(decoded).toContain('uid-abc-123');
   });
 });

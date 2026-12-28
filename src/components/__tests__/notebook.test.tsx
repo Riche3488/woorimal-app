@@ -27,11 +27,11 @@ const res = (n: number, correct: boolean, extra: Partial<RoundResult> = {}): Rou
   userAnswer: '엉뚱한 답', elapsedMs: 1000, grains: 0, ...extra,
 });
 
-function game(progress: Progress, toggleStarFn = jest.fn()): Game {
+function game(progress: Progress, toggleStarFn = jest.fn(), qs: AppQuestion[] = questions): Game {
   const save = { ...defaultSave(), progress };
   return {
-    pack: { questions } as unknown as AppPack, save,
-    counts: notebookCounts(progress, questions, localDay(new Date())),
+    pack: { questions: qs } as unknown as AppPack, save,
+    counts: notebookCounts(progress, qs, localDay(new Date())),
     lastRound: null, lastMode: 'normal', previousSave: null, lastPracticeType: null,
     toggleStar: toggleStarFn, answerCard: jest.fn(), updateCrossword: jest.fn(), makePuzzle: jest.fn(), updateSettings: jest.fn(), resetRecords: jest.fn(),
   };
@@ -99,4 +99,15 @@ test('행의 별을 누르면 toggleStar(key)', async () => {
   await show(sample(), fn);
   await fireEvent.press(screen.getAllByLabelText('담기')[0]);
   expect(fn).toHaveBeenCalledWith('meaning:1');
+});
+
+test('문제가 많아도 첫 화면에 필요한 행만 먼저 그린다(ANR 방지 가상화)', async () => {
+  const many = Array.from({ length: 120 }, (_, i) => q(i + 1));
+  let p = emptyProgress();
+  for (const item of many) p = toggleStar(p, item.key);
+  await render(<GameContextProvider value={game(p, jest.fn(), many)}><Notebook /></GameContextProvider>);
+  await fireEvent.press(screen.getByText('⭐ 담은 문제 120'));
+  const rendered = screen.getAllByText(/^문제\d+$/);
+  expect(rendered.length).toBeGreaterThan(0);
+  expect(rendered.length).toBeLessThan(40);
 });

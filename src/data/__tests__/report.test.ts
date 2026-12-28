@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { REPORT_AUTH_KEY, sendReport } from '../report';
+import { getReportUid, REPORT_AUTH_KEY, REPORT_UID_KEY, sendReport } from '../report';
 
 const input = { kind: 'data' as const, message: '정답이 틀렸어요', target: '[앱] meaning:1 · 정답 가' };
 const NOW = Date.UTC(2026, 11, 22, 3);
@@ -35,6 +35,7 @@ test('처음 보낼 때 익명 식별자를 만들고, 제보와 제한 문서�
   expect(limit.update.fields).toEqual({ day: { integerValue: String(DAY) }, count: { integerValue: '1' } });
   expect(limit.updateTransforms).toEqual([{ fieldPath: 'lastAt', setToServerValue: 'REQUEST_TIME' }]);
   expect(await AsyncStorage.getItem(REPORT_AUTH_KEY)).toBe('R1');
+  expect(await AsyncStorage.getItem(REPORT_UID_KEY)).toBe('u1');
 });
 
 test('다음부터는 같은 식별자를 다시 쓴다', async () => {
@@ -49,6 +50,7 @@ test('저장한 식별자가 서버에서 지워졌으면(400) 새로 만든다'
   await AsyncStorage.setItem(REPORT_AUTH_KEY, 'OLD');
   await sendReport(input, server({ securetoken: { status: 400 }, ...signUp, 'reportLimits/u1': { status: 404 }, 'documents:commit': {} }));
   expect(await AsyncStorage.getItem(REPORT_AUTH_KEY)).toBe('R1');
+  expect(await AsyncStorage.getItem(REPORT_UID_KEY)).toBe('u1');
 });
 
 test('30초 안에 다시 보내거나 하루 10건을 넘으면 쓰지 않고 이유를 알린다', async () => {
@@ -60,4 +62,15 @@ test('30초 안에 다시 보내거나 하루 10건을 넘으면 쓰지 않고 �
 test('연결이 안 되면 offline, 서버가 거절하면 failed', async () => {
   await expect(sendReport(input, async () => { throw new TypeError('Network request failed'); })).rejects.toMatchObject({ code: 'offline' });
   await expect(sendReport(input, server({ ...signUp, 'reportLimits/u1': { status: 404 }, 'documents:commit': { status: 403 } }))).rejects.toMatchObject({ code: 'failed' });
+});
+
+test('getReportUid: 제보한 적이 없으면 null, 있으면 저장된 uid를 돌려주고 옛 저장만 있으면 토큰으로 복구한다', async () => {
+  await expect(getReportUid()).resolves.toBeNull();
+  await AsyncStorage.setItem(REPORT_UID_KEY, 'u-saved');
+  await expect(getReportUid()).resolves.toBe('u-saved');
+
+  await AsyncStorage.clear();
+  await AsyncStorage.setItem(REPORT_AUTH_KEY, 'R1');
+  await expect(getReportUid(server({ securetoken: { body: { id_token: 'ID2', refresh_token: 'R2', user_id: 'u-legacy' } } }))).resolves.toBe('u-legacy');
+  expect(await AsyncStorage.getItem(REPORT_UID_KEY)).toBe('u-legacy');
 });

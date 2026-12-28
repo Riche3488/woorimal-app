@@ -7,7 +7,7 @@ import { addToLayout, decorationPosition, normalizePosition, removeFromLayout, t
 import { DECORATIONS, SLOTS, type DecorationId } from '../core/decorations';
 import { barnStage, levelFor } from '../core/growth';
 import { useGame } from '../state/GameProvider';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, pageColumn, paperCard, R, T } from '../ui/theme';
 import { BarnDecorations } from './BarnDecorations';
 import { HeroScene } from './art';
 
@@ -62,7 +62,7 @@ export function BarnEditor({ onClose }: { onClose(): void }) {
     }
   };
 
-  return <Modal visible animationType="slide" onRequestClose={close}>
+  return <Modal visible statusBarTranslucent animationType="slide" onRequestClose={close}>
     <SafeAreaView style={s.screen}>
       <View style={s.header}>
         <Pressable accessibilityRole="button" accessibilityLabel="취소" disabled={saving} onPress={close} style={s.button}><Text style={s.secondary}>취소</Text></Pressable>
@@ -125,10 +125,10 @@ export function BarnEditor({ onClose }: { onClose(): void }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 8 },
+  header: { ...pageColumn, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 8 },
   title: { ...T.title, fontSize: 22 },
   count: { ...T.num, fontSize: 18, minWidth: 48, textAlign: 'center' },
-  content: { padding: 16, gap: 14, width: '100%', maxWidth: 560, alignSelf: 'center' },
+  content: { ...pageColumn, padding: 16, gap: 14 },
   help: { ...T.caption, lineHeight: 20, textAlign: 'center' },
   sceneFrame: { width: '100%', maxWidth: 420, alignSelf: 'center' },
   scene: { width: '100%', aspectRatio: 1, overflow: 'hidden', borderRadius: 24, backgroundColor: C.grainSoft, borderWidth: 1, borderColor: C.line },
@@ -148,7 +148,7 @@ const s = StyleSheet.create({
   thumb: { width: 64, height: 64 },
   propName: { color: C.ink, fontSize: 12, fontWeight: '700', textAlign: 'center' },
   propStatus: { color: C.sub, fontSize: 11 },
-  footer: { paddingHorizontal: 18, paddingVertical: 12, borderTopWidth: 1, borderColor: C.line },
+  footer: { ...pageColumn, paddingHorizontal: 18, paddingVertical: 12, borderTopWidth: 1, borderColor: C.line },
   save: { minHeight: 50, borderRadius: R.button, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   saveText: { color: C.grainLight, fontSize: 17, fontWeight: '700' },
 });

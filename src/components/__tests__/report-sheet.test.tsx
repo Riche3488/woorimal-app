@@ -60,3 +60,12 @@ test('연락처로 보이는 글은 한 번 더 묻고 나서 보낸다', async 
   expect(send).toHaveBeenCalledTimes(1);
   alert.mockRestore();
 });
+
+test('전송 안내에 도배 방지용 익명 번호 고지가 있고 개인정보처리방침을 열 수 있다', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await show();
+  expect(screen.getByText(/도배 방지용 익명 번호/)).toBeTruthy();
+  await fireEvent.press(screen.getByText('개인정보처리방침 보기'));
+  expect(open).toHaveBeenCalledWith('https://woorimal-contest.co.kr/app/privacy.html');
+  open.mockRestore();
+});

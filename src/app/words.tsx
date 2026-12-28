@@ -5,7 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatPercent, wordProgress } from '../core/collection';
 import { useGame } from '../state/GameProvider';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, pageColumn, paperCard, R, T } from '../ui/theme';
 
 function Meter({ label, n, total, help }: { label: string; n: number; total: number; help: string }) {
   const pct = formatPercent(n, total);
@@ -36,10 +36,10 @@ export default function Words() {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
+  header: { ...pageColumn, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
   back: { fontSize: 16, color: C.sub, fontWeight: '700', minWidth: 48 },
   title: { ...T.title, fontSize: 20 },
-  content: { padding: 18, gap: 14, paddingBottom: 40 },
+  content: { ...pageColumn, padding: 18, gap: 14, paddingBottom: 40 },
   card: { ...paperCard, alignItems: 'center', gap: 8, paddingVertical: 22, paddingHorizontal: 18 },
   label: { fontSize: 15, color: C.sub, fontWeight: '700' },
   pct: { ...T.num, fontSize: 44, color: C.grainDeep },

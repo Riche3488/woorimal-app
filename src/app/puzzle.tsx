@@ -12,7 +12,7 @@ import { localDay } from '../core/growth';
 import { normalizeAnswer } from '../core/grading';
 import { useGame } from '../state/GameProvider';
 import { useRevealAnswer } from '../ui/keyboard';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, pageColumn, paperCard, R, T } from '../ui/theme';
 const GUTTER = 18;
 export default function Puzzle() {
   const {
@@ -243,6 +243,7 @@ const s = StyleSheet.create({
     backgroundColor: C.bg
   },
   header: {
+    ...pageColumn,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -279,6 +280,7 @@ const s = StyleSheet.create({
     marginTop: 40
   },
   content: {
+    ...pageColumn,
     paddingHorizontal: GUTTER,
     paddingBottom: 40,
     gap: 14,

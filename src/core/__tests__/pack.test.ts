@@ -1,5 +1,6 @@
+import * as packModule from '../pack';
 import { parsePack, choosePack, acceptUpdate, APP_PACK_COMPAT } from '../pack';
-import { refreshPack, type PackCache } from '../../data/pack-store';
+import { loadPack, refreshPack, type PackCache } from '../../data/pack-store';
 import type { AppPack } from '../types';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -83,6 +84,35 @@ describe('choosePack', () => {
   test('앱 업데이트로 내장이 더 새것이면 내장', () => {
     const bundled = at('b', '2026-12-01T00:00:00.000Z'), cached = at('c', '2026-11-20T00:00:00.000Z');
     expect(choosePack(bundled, cached)).toBe(bundled);
+  });
+});
+
+describe('loadPack 콜드 스타트 최적화', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  test('캐시가 없거나 내장보다 오래됐으면 런타임 전수 검사(parsePack)를 돌리지 않고 내장 묶음을 쓴다', async () => {
+    const spy = jest.spyOn(packModule, 'parsePack');
+    const noCache: PackCache = { read: async () => null, write: async () => {} };
+    const loaded1 = await loadPack(noCache);
+    expect(loaded1.questions.length).toBeGreaterThan(0);
+    expect(spy).not.toHaveBeenCalled();
+
+    const oldCache: PackCache = {
+      read: async () => JSON.stringify(at('old', '2020-01-01T00:00:00.000Z')),
+      write: async () => {},
+    };
+    const loaded2 = await loadPack(oldCache);
+    expect(loaded2.version).toBe(loaded1.version);
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test('내장보다 새로운 캐시가 있으면 parsePack을 한 번만 실행해 검증한 뒤 쓴다', async () => {
+    const spy = jest.spyOn(packModule, 'parsePack');
+    const fresh = at('fresh', '2099-01-01T00:00:00.000Z');
+    const freshCache: PackCache = { read: async () => JSON.stringify(fresh), write: async () => {} };
+    const loaded = await loadPack(freshCache);
+    expect(loaded).toEqual(fresh);
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -176,6 +206,17 @@ describe('refreshPack', () => {
     await expect(refreshPack(makePack(), fetchFn, cache)).resolves.toEqual(next);
     expect(JSON.parse(cache.saved!)).toEqual(next);
     expect(fetchFn.mock.calls[1][0]).toBe('https://woorimal-contest.co.kr/app/pack.json');
+  });
+  test('응답이 시간 제한을 넘기면 요청을 중단(abort)하고 null을 돌려준다', async () => {
+    const cache = memoryCache();
+    let capturedSignal: AbortSignal | undefined;
+    const hangingFetch = jest.fn((_url: string, init?: RequestInit) => {
+      capturedSignal = init?.signal ?? undefined;
+      return new Promise<Response>(() => {});
+    });
+    await expect(refreshPack(makePack(), hangingFetch, cache, 25)).resolves.toBeNull();
+    expect(capturedSignal?.aborted).toBe(true);
+    expect(cache.saved).toBeNull();
   });
 });
 

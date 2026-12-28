@@ -8,7 +8,7 @@ import { boardProgress, CROSSWORD_LEVELS as LEVEL_LABELS, isComplete } from '../
 import { canMakeCrossword, type MadeLevel } from '../core/crossword-make';
 import type { AppCrossword } from '../core/types';
 import { useGame } from '../state/GameProvider';
-import { C, paperCard, R, T } from '../ui/theme';
+import { C, pageColumn, paperCard, R, T } from '../ui/theme';
 
 const LEVEL_ORDER = { easy: 0, normal: 1, hard: 2 } as const;
 
@@ -78,10 +78,10 @@ export default function Puzzles() {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
+  header: { ...pageColumn, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
   back: { fontSize: 16, color: C.sub, fontWeight: '700', minWidth: 48 },
   title: { ...T.title, fontSize: 20 },
-  content: { padding: 18, gap: 10, paddingBottom: 40 },
+  content: { ...pageColumn, padding: 18, gap: 10, paddingBottom: 40 },
   help: { fontSize: 13, color: C.faint, marginBottom: 4 },
   section: { ...T.heading, fontSize: 15, marginTop: 8 },
   makeRow: { flexDirection: 'row', gap: 10 },

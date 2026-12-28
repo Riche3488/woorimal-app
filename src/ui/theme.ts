@@ -53,3 +53,11 @@ export const paperCard: ViewStyle = {
   borderColor: C.line,
   ...elevation(1),
 };
+
+// 폴더블·태블릿·가로 화면(Android 16 대형 화면)에서도 카드가 지나치게 퍼지지 않도록 읽기 좋은 폭으로 모은다.
+export const PAGE_MAX_WIDTH = 560;
+export const pageColumn: ViewStyle = {
+  width: '100%',
+  maxWidth: PAGE_MAX_WIDTH,
+  alignSelf: 'center',
+};

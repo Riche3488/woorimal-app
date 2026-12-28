@@ -9,7 +9,7 @@ import type { AppQuestion, QuestionType } from '../core/types';
 import { TEST_MODE_OK } from '../data/build';
 import { useGame } from '../state/GameProvider';
 import { goHome } from '../ui/navigation';
-import { C } from '../ui/theme';
+import { C, pageColumn } from '../ui/theme';
 // 오늘의 문제(challenge)는 새로 시작하지 않는다. 예전에 시작한 판은 mode=resume으로 이어 한다.
 const MODES = ['normal', 'review', 'starred', 'practice', 'quick', 'stages'];
 export default function Play() {
@@ -50,6 +50,7 @@ export default function Play() {
     {session && accepted ? <PlayScreen key={session.id} questions={session.round.questions} initialSession={session} onCheckpoint={s => game.sessions!.checkpoint(s)} onFinish={async () => {
       await game.sessions!.finish(session.id);
     }} onExit={home} focused={focused} haptics={game.save.settings.haptics} testMode={TEST_MODE_OK && game.save.settings.testMode} showHearts={session.context.mode !== 'challenge'} starred={key => !!game.save.progress.stats[key]?.starred} onToggleStar={game.toggleStar} onReport={setReporting} /> : <View style={{
+      ...pageColumn,
       flex: 1,
       padding: 24,
       justifyContent: 'center',

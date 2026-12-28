@@ -22,6 +22,8 @@
       "package": "kr.co.woorimalcontest.app",
       "permissions": ["android.permission.POST_NOTIFICATIONS"],
       "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "com.google.android.c2dm.permission.RECEIVE",
         "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
@@ -41,7 +43,14 @@
         }
       ],
       "expo-video",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#B5562B",
+          "defaultChannel": "reminder"
+        }
+      ],
       "./plugins/with-optional-portrait",
       "./plugins/with-shrink-resources"
     ],

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DecorationAlbum } from '../components/DecorationAlbum';
-import { C, T } from '../ui/theme';
+import { C, pageColumn, T } from '../ui/theme';
 
 export default function Collection() {
   return <SafeAreaView style={s.screen}>
@@ -20,8 +20,8 @@ export default function Collection() {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
+  header: { ...pageColumn, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12 },
   back: { fontSize: 16, color: C.sub, fontWeight: '700', minWidth: 48 },
   title: { ...T.title, fontSize: 20 },
-  content: { padding: 18, gap: 14, paddingBottom: 40 },
+  content: { ...pageColumn, padding: 18, gap: 14, paddingBottom: 40 },
 });

@@ -51,6 +51,7 @@ assets/art/src/
 .mcp.json
 
 # 빌드 결과물(서명된 출시 파일)
+/build/
 *.aab
 *.apk
 

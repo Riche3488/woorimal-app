@@ -26,7 +26,7 @@ import { Image } from 'expo-image';
 import { ART } from '../../assets/art';
 import { DUR, EASE, enterUp } from '../ui/motion';
 import { goHome } from '../ui/navigation';
-import { C, elevation, paperCard, R, T } from '../ui/theme';
+import { C, elevation, pageColumn, paperCard, R, T } from '../ui/theme';
 export default function Result() {
   const game = useGame();
   const {
@@ -212,7 +212,7 @@ export default function Result() {
           </View>)}
       </ScrollView>
 
-      {prompt === 'reminder' && <ReminderOffer updateSettings={updateSettings} />}
+      {prompt === 'reminder' && <View style={s.bottomCol}><ReminderOffer updateSettings={updateSettings} /></View>}
       {prompt !== 'reminder' && nudges.length > 0 && <View style={s.nudges}>
           {nudges.map(t => <Text key={t} style={s.nudge}>{t}</Text>)}
         </View>}
@@ -283,8 +283,12 @@ const s = StyleSheet.create({
     backgroundColor: C.bg
   },
   content: {
+    ...pageColumn,
     padding: 20,
     gap: 18
+  },
+  bottomCol: {
+    ...pageColumn
   },
   heading: {
     ...T.display,
@@ -352,6 +356,7 @@ const s = StyleSheet.create({
   },
   levelCard: {
     width: '100%',
+    maxWidth: 360,
     aspectRatio: 1.25,
     borderRadius: 26,
     overflow: 'hidden',
@@ -459,6 +464,7 @@ const s = StyleSheet.create({
     lineHeight: 19
   },
   nudges: {
+    ...pageColumn,
     paddingHorizontal: 20,
     paddingTop: 8,
     gap: 2
@@ -470,6 +476,7 @@ const s = StyleSheet.create({
     textAlign: 'center'
   },
   actions: {
+    ...pageColumn,
     flexDirection: 'row',
     gap: 10,
     padding: 20,

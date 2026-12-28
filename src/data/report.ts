@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { nextReportLimit, type ReportInput, type ReportLimit } from '../core/report';
 
 export const REPORT_AUTH_KEY = 'woorimal.report.auth.v1';
+export const REPORT_UID_KEY = 'woorimal.report.uid.v1';
 // 웹 사이트에도 공개된 클라이언트 설정값이다(비밀 아님). 권한은 Firestore 규칙이 지킨다.
 const API_KEY = 'AIzaSyAN1Irut0heKuufOLrLVyaxnV16XSwvgYk';
 const DOCS = 'projects/woorimal-5c39c/databases/(default)/documents';
@@ -44,6 +45,7 @@ async function signIn(fetchFn: FetchFn): Promise<{ uid: string; idToken: string 
     if (res.ok) {
       const d = await res.json();
       await AsyncStorage.setItem(REPORT_AUTH_KEY, d.refresh_token).catch(() => {});
+      await AsyncStorage.setItem(REPORT_UID_KEY, d.user_id).catch(() => {});
       return { uid: d.user_id, idToken: d.id_token };
     }
     // 400은 식별자가 서버에서 지워졌거나 못 쓰게 된 것이다. 그때만 새로 만든다.
@@ -53,7 +55,33 @@ async function signIn(fetchFn: FetchFn): Promise<{ uid: string; idToken: string 
   if (!res.ok) throw new ReportError('failed');
   const d = await res.json();
   await AsyncStorage.setItem(REPORT_AUTH_KEY, d.refreshToken).catch(() => {});
+  await AsyncStorage.setItem(REPORT_UID_KEY, d.localId).catch(() => {});
   return { uid: d.localId, idToken: d.idToken };
+}
+
+// 기기에서 제보를 보낸 적이 있으면 그 익명 번호를 돌려준다(삭제 요청 메일에 채워 운영자가 문서를 찾게 한다).
+export async function getReportUid(fetchFn: FetchFn = fetch): Promise<string | null> {
+  const uid = await AsyncStorage.getItem(REPORT_UID_KEY).catch(() => null);
+  if (uid) return uid;
+  const saved = await AsyncStorage.getItem(REPORT_AUTH_KEY).catch(() => null);
+  if (!saved) return null;
+  try {
+    const res = await request(fetchFn, `https://securetoken.googleapis.com/v1/token?key=${API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(saved)}`,
+    });
+    if (!res.ok) return null;
+    const d = await res.json();
+    if (typeof d.refresh_token === 'string') await AsyncStorage.setItem(REPORT_AUTH_KEY, d.refresh_token).catch(() => {});
+    if (typeof d.user_id === 'string') {
+      await AsyncStorage.setItem(REPORT_UID_KEY, d.user_id).catch(() => {});
+      return d.user_id;
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 const ID_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
