@@ -76,7 +76,7 @@ npx.cmd eas-cli build -p android --profile preview      # 설치용 APK
 npx.cmd eas-cli build -p android --profile production   # Play 스토어용 AAB
 ```
 
-`versionCode`는 EAS 서버가 관리한다(`appVersionSource: remote`, production 빌드마다 자동 증가). 사용자에게 보이는 버전은 `app.json`의 `version`을 올린다. 출시 점검과 할 일: [docs/2026-11-20-play-store-release.md](docs/2026-11-20-play-store-release.md)
+`versionCode`는 EAS 서버가 관리한다(`appVersionSource: remote`, production 빌드마다 자동 증가). 사용자에게 보이는 버전은 `app.json`의 `version`을 올린다. 출시 점검과 할 일: [docs/2026-11-20-play-store-release.md](docs/2026-11-20-play-store-release.md), 새 버전 배포 시 정책·콘솔 점검표: [docs/release-policy-checklist.md](docs/release-policy-checklist.md)
 
 패키지 이름 `kr.co.woorimalcontest.app`. 아이콘·스플래시는 다람쥐 캐릭터(만든 방법: `docs/design/assets.md`).
 
