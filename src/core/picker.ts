@@ -72,7 +72,7 @@ function roundRobin(queues: AppQuestion[][], count: number, taken: Set<string>):
 export function pickRound(
   all: AppQuestion[],
   p: Progress,
-  { count = BASIC_ROUND_SIZE, rng = Math.random, now }: Opts,
+  { count = BASIC_ROUND_SIZE, rng = Math.random, now, preferExplained = false }: Opts & { preferExplained?: boolean },
 ): AppQuestion[] {
   const questions = easyQuestions(all);
   const answers = new Set<string>();
@@ -91,6 +91,13 @@ export function pickRound(
   for (const pool of shuffle([...byType.values()], rng)) {
     unseen.push(shuffle(pool.filter(q => !p.stats[q.key]?.seen), rng));
     seen.push(pool.filter(q => p.stats[q.key]?.seen).sort((a, b) => p.stats[a.key].lastAt - p.stats[b.key].lastAt));
+  }
+  if (preferExplained) {
+    // 유형 순환과 처음 푸는 문제 우선은 유지하고, 같은 대기열 안에서 해설을 먼저 본다.
+    const explanationRank = (q: AppQuestion) => q.explain.trim() ? 0 : 1;
+    for (const queue of [...unseen, ...seen]) {
+      queue.sort((a, b) => explanationRank(a) - explanationRank(b));
+    }
   }
   const need = count - due.length;
   const fresh = roundRobin(unseen, need, answers);

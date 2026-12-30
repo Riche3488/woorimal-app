@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import * as StoreReview from 'expo-store-review';
+import { router } from 'expo-router';
+import { Share } from 'react-native';
 import Result from '../../app/result';
 import { createSession, policyFor, reduceSession } from '../../core/session';
 import { checkpointSession, commitSession } from '../../core/session-commit';
@@ -34,13 +36,13 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 jest.mock('../art', () => {
   const {
-    View
+    Pressable, View
   } = require('react-native');
   return {
     Pop: ({
       children
     }: any) => children,
-    PressableScale: View,
+    PressableScale: Pressable,
     LevelUpScene: View
   };
 });
@@ -138,6 +140,20 @@ describe('단계 겨루기 결과', () => {
   test('예전 10문제 판은 5단계로 보인다', async () => {
     await show([true, true, false, true, true, true, false, true, true, true], 10);
     expect(screen.getByText('5단계 완주!')).toBeTruthy();
+  });
+  test('결과 공유는 정답 수와 단계별 결과, Play 스토어 주소를 보내고 다시 도전할 수 있다', async () => {
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+    try {
+      await show([true, true, true, false, true, false, false]);
+      await fireEvent.press(screen.getByRole('button', { name: '결과 공유' }));
+      expect(share).toHaveBeenCalledWith({
+        message: '우리말 곳간 단계 겨루기\n15단계 중 6단계에서 멈췄어요 · 정답 4/7\n1\u00a0○  2\u00a0○  3\u00a0○  4\u00a0✕  5\u00a0○\n6\u00a0✕✕\nhttps://play.google.com/store/apps/details?id=kr.co.woorimalcontest.app',
+      });
+      await fireEvent.press(screen.getByRole('button', { name: '다시 도전' }));
+      expect(router.replace).toHaveBeenCalledWith({ pathname: '/play', params: { mode: 'stages' } });
+    } finally {
+      share.mockRestore();
+    }
   });
 });
 

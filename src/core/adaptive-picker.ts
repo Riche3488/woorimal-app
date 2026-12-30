@@ -8,12 +8,14 @@ export function pickAdaptiveRound(bank: AppQuestion[], p: Progress, opts: {
   rng: () => number;
   count: number;
   choiceMode: boolean;
+  preferExplained?: boolean;
 }): AppQuestion[] {
   const {
       now,
       rng,
       count,
-      choiceMode
+      choiceMode,
+      preferExplained
     } = opts,
     available = choiceAvailability(bank);
   const today = localDay(new Date(now));
@@ -26,7 +28,8 @@ export function pickAdaptiveRound(bank: AppQuestion[], p: Progress, opts: {
     return pickRound(gentle.length ? gentle : pool, p, {
       now,
       rng,
-      count
+      count,
+      preferExplained
     }).map(q => choiceMode ? asChoice(q, bank, rng) : q);
   }
   const latency = (q: AppQuestion) => {
@@ -56,7 +59,8 @@ export function pickAdaptiveRound(bank: AppQuestion[], p: Progress, opts: {
     const qs = pickRound(pool.filter(q => !taken.has(answerId(q))), p, {
       now,
       rng,
-      count: n
+      count: n,
+      preferExplained
     });
     for (const q of qs) {
       taken.add(answerId(q));

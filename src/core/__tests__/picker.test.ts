@@ -51,6 +51,37 @@ describe('pickRound', () => {
     const picked = pickRound(bank(), p, { rng: seeded(), now: NOW });
     expect(picked.filter(x => x.type === 'meaning' && x.easy)).toHaveLength(0);
   });
+  test('해설 우선이면 유형을 돌며 실제 해설이 있는 쉬운 문제를 고른다', () => {
+    const blank = { ...q('meaning', 1, true), explain: ' \n ' };
+    const explained = [q('meaning', 2, true), q('meaning', 3, true), q('spelling', 1, true)]
+      .map(question => ({ ...question, explain: '해설' }));
+    const hard = { ...q('meaning', 4, false), explain: '해설' };
+    const picked = pickRound([blank, ...explained, hard], emptyProgress(), {
+      count: 2, rng: () => 0.99, now: NOW, preferExplained: true,
+    });
+    expect(picked.map(x => x.key)).toEqual(['meaning:2', 'spelling:1']);
+  });
+  test('해설이 부족하면 복습할 문제와 안 푼 문제를 포함해 중복 정답 없이 채운다', () => {
+    const due = q('meaning', 1, true);
+    const seen = { ...q('meaning', 2, true), explain: '해설' };
+    const fresh = { ...q('meaning', 3, true), explain: '해설' };
+    const twin = { ...q('chosung', 1, true), answer: fresh.answer };
+    const blank = q('spelling', 1, true);
+    let p = recordResults(emptyProgress(), [result(due.key, false)], NOW - 2 * DAY);
+    p = recordResults(p, [result(seen.key, true)], NOW - DAY);
+    const picked = pickRound([due, seen, fresh, twin, blank], p, {
+      count: 3, rng: () => 0.99, now: NOW, preferExplained: true,
+    });
+    expect(picked.map(x => x.key)).toEqual([due.key, fresh.key, blank.key]);
+  });
+  test('해설이 없는 유형도 그 유형의 차례에 낸다', () => {
+    const explained = [1, 2, 3].map(n => ({ ...q('meaning', n, true), explain: '해설' }));
+    const blank = q('spelling', 1, true);
+    const picked = pickRound([...explained, blank], emptyProgress(), {
+      count: 2, rng: () => 0.99, now: NOW, preferExplained: true,
+    });
+    expect(picked.map(x => x.key)).toEqual(['meaning:1', blank.key]);
+  });
   test('보기 순서를 섞은 복사본을 돌려주고 원본은 바꾸지 않는다', () => {
     const b = bank();
     const picked = pickRound(b, emptyProgress(), { rng: seeded(3), now: NOW });

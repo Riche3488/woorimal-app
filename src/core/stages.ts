@@ -1,5 +1,6 @@
 // 단계 겨루기: 15단계 20문제. 첫소리 → 뜻 보고 낱말 → 맞춤법 → 속담 빈칸 → 띄어쓰기를 세 바퀴 돈다.
 // 판 엔진은 그대로 쓰고(하트 3 = 3번 틀리면 끝), 단계는 문제 번호로 계산한다.
+import { PLAY_STORE_URL } from './app-info';
 import { answerId, basicQuestions } from './picker';
 import type { Progress } from './progress';
 import type { AppQuestion, QuestionType } from './types';
@@ -69,6 +70,24 @@ export function stageSummary(results: { correct: boolean }[], total: number): St
     cleared: total > 0 && results.length === total && wrong < 3,
     marks
   };
+}
+
+export function stageMarksText(marks: StageSummary['marks']): string {
+  return marks.map((stage, i) => {
+    const separator = i === 0 ? '' : i % 5 === 0 ? '\n' : '  ';
+    return `${separator}${i + 1}\u00a0${stage.map(ok => ok ? '○' : '✕').join('')}`;
+  }).join('');
+}
+
+export function stageShareText({ reached, total, cleared, marks }: StageSummary): string {
+  const played = marks.flat();
+  const status = cleared ? `${total}단계 완주!` : `${total}단계 중 ${reached}단계에서 멈췄어요`;
+  return [
+    '우리말 곳간 단계 겨루기',
+    `${status} · 정답 ${played.filter(Boolean).length}/${played.length}`,
+    stageMarksText(marks),
+    PLAY_STORE_URL,
+  ].join('\n');
 }
 
 // 홈 카드용: 문제 순서·진행 기록과 상관없이 판을 시작할 수 있는가.

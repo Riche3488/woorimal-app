@@ -52,10 +52,10 @@ test('marksFor: 맞힘 o, 틀림 x, 시간 초과 t', () => {
 
 test('공유 글', () => {
   expect(shareText({ day: '2026-11-19', marks: 'ooxot', streak: 4 })).toBe(
-    '우리말 곳간 오늘의 문제 #1\n🟩🟩🟥🟩⏰ 3/5\n🔥 4일 연속\nhttps://woorimal-contest.co.kr',
+    '우리말 곳간 오늘의 문제 #1\n🟩🟩🟥🟩⏰ 3/5\n🔥 4일 연속\nhttps://play.google.com/store/apps/details?id=kr.co.woorimalcontest.app',
   );
   expect(shareText({ day: '2026-11-20', marks: 'ooooo', streak: 0 })).toBe(
-    '우리말 곳간 오늘의 문제 #2\n🟩🟩🟩🟩🟩 5/5\nhttps://woorimal-contest.co.kr',
+    '우리말 곳간 오늘의 문제 #2\n🟩🟩🟩🟩🟩 5/5\nhttps://play.google.com/store/apps/details?id=kr.co.woorimalcontest.app',
   );
 });
 

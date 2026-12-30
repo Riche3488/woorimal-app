@@ -312,8 +312,9 @@ export function GameProvider({
         now,
         rng: Math.random,
         count: opts.count ?? BASIC_ROUND_SIZE,
-        choiceMode: latest.settings.choiceMode
-      }) : pickRound(basic, latest.progress, opts);
+        choiceMode: latest.settings.choiceMode,
+        preferExplained: mode === 'normal'
+      }) : pickRound(basic, latest.progress, { ...opts, preferExplained: mode === 'normal' });
       if (mode === 'challenge' && (latest.challenge.day === localDay(new Date(now)) || latest.challengeHistory[localDay(new Date(now))])) throw new Error('오늘의 문제는 이미 풀었어요.');
       if (mode === 'quick' && qs.length < 3) qs = [];
       if (mode !== 'challenge' && mode !== 'quick' && !(adaptive && mode === 'normal')) qs = withChoiceMode(qs, p.questions, latest.settings.choiceMode);

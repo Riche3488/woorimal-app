@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LevelUpScene, Pop, PressableScale } from '../components/art';
 import { Barn, Float, GrainIcon, Squirrel, type SquirrelPose } from '../components/bits';
 import { challengeNumber, marksToEmoji, shareText } from '../core/challenge';
-import { stageSummary } from '../core/stages';
+import { stageMarksText, stageShareText, stageSummary } from '../core/stages';
 import { resultNudges, streakNudge, todayRounds } from '../core/goals';
 import { barnFor, currentStreak, levelFor, localDay } from '../core/growth';
 import { TYPE_LABELS } from '../core/labels';
@@ -124,18 +124,17 @@ export default function Result() {
     goalComplete: daily.complete,
     includeGoal: false
   });
-  const share = () => {
-    Share.share({
-      message: shareText({
-        day: context.day,
-        marks: save.challengeHistory[context.day] ?? save.challenge.marks,
-        streak: currentStreak(save.streak, today)
-      })
-    }).catch(() => {});
-  };
   const rate = total ? correct / total : 0;
   const pose: SquirrelPose = rate >= 0.8 ? 'cheer' : rate < 0.4 ? 'think' : 'idle';
   const stages = lastMode === 'stages' ? stageSummary(lastRound.results, lastRound.questions.length) : null;
+  const share = () => {
+    const message = stages ? stageShareText(stages) : shareText({
+      day: context.day,
+      marks: save.challengeHistory[context.day] ?? save.challenge.marks,
+      streak: currentStreak(save.streak, today)
+    });
+    void Share.share({ message }).catch(() => {});
+  };
   const wrong = lastRound.results.map((r, i) => ({
     r,
     q: lastRound.questions[i]
@@ -146,7 +145,10 @@ export default function Result() {
           {stages ? stages.cleared ? `${stages.total}단계 완주!` : `${stages.reached}단계에서 멈췄어요` : lastMode === 'challenge' ? `오늘의 문제 #${challengeNumber(context.day)}` : lastRound.hearts === 0 ? '하트를 다 썼어요' : lastMode === 'review' ? '복습 끝!' : lastMode === 'practice' && lastPracticeType ? `${TYPE_LABELS[lastPracticeType]} 연습 끝!` : '한 판 끝!'}
         </Animated.Text>
         {stages && <View style={s.share}>
-            <Text style={[s.marks, s.stageMarks]} accessibilityLabel={stages.marks.map((m, i) => `${i + 1}단계 ${m.map(ok => ok ? '○' : '✕').join('')}`).join(', ')}>{stages.marks.map((m, i) => `${i ? i % 5 ? '  ' : '\n' : ''}${i + 1}\u00a0${m.map(ok => ok ? '○' : '✕').join('')}`).join('')}</Text>
+            <Text style={[s.marks, s.stageMarks]} accessibilityLabel={stages.marks.map((m, i) => `${i + 1}단계 ${m.map(ok => ok ? '○' : '✕').join('')}`).join(', ')}>{stageMarksText(stages.marks)}</Text>
+            <PressableScale onPress={share} haptic={save.settings.haptics} style={s.shareBtn} accessibilityRole="button">
+              <Text style={s.shareText}>결과 공유</Text>
+            </PressableScale>
           </View>}
         {lastMode === 'challenge' && <View style={s.share}>
             <Text style={s.marks} accessibilityLabel="오늘의 문제 결과">{marksToEmoji(save.challengeHistory[context.day] ?? save.challenge.marks)}</Text>
@@ -311,17 +313,16 @@ const s = StyleSheet.create({
     textAlign: 'center'
   },
   shareBtn: {
-    backgroundColor: C.grain,
+    ...paperCard,
+    backgroundColor: C.grainSoft,
     borderRadius: R.button,
+    minHeight: 48,
+    justifyContent: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 28,
-    borderBottomWidth: 3,
-    borderBottomColor: C.grainDeep
+    paddingHorizontal: 24
   },
   shareText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '800'
+    ...T.heading
   },
   stats: {
     flexDirection: 'row',

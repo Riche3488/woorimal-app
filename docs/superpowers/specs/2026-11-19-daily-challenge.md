@@ -16,9 +16,9 @@
   우리말 곳간 오늘의 문제 #1
   🟩🟩🟥🟩⏰ 3/5
   🔥 4일 연속
-  https://woorimal-contest.co.kr
+  https://play.google.com/store/apps/details?id=kr.co.woorimalcontest.app
   ```
-  연속 기록이 0이면 그 줄은 뺀다. 공유는 React Native 기본 `Share`(의존성 추가 없음). 공유 주소는 스토어 출시 뒤 바꿀 예정.
+  연속 기록이 0이면 그 줄은 뺀다. 공유는 React Native 기본 `Share`를 쓰고, 링크는 Google Play의 앱 상세로 연결한다.
 
 ## 저장
 - `challenge: { day: string | null, marks: string }`. 끝까지 푼 판만 기록한다. 중간에 나가면 다시 풀 수 있다(의도한 동작: 실수로 나간 사람을 막지 않는다).

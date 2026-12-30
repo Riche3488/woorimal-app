@@ -1,4 +1,5 @@
 // 오늘의 문제: 날짜만으로 모든 사용자에게 같은 5문제를 낸다(서버 없음). 개인 기록은 쓰지 않는다.
+import { PLAY_STORE_URL } from './app-info';
 import { normalizeAnswer } from './grading';
 import { dayDiff } from './growth';
 import type { RoundResult } from './round';
@@ -6,7 +7,6 @@ import type { AppQuestion } from './types';
 
 export const CHALLENGE_SIZE = 5;
 export const CHALLENGE_EPOCH = '2026-11-19';
-export const SHARE_URL = 'https://woorimal-contest.co.kr';
 
 export type ChallengeRecord = { day: string | null; marks: string };
 
@@ -92,6 +92,6 @@ export function shareText({ day, marks, streak }: { day: string; marks: string; 
     `우리말 곳간 오늘의 문제 #${challengeNumber(day)}`,
     `${marksToEmoji(marks)} ${markScore(marks)}/${marks.length}`,
     ...(streak > 0 ? [`🔥 ${streak}일 연속`] : []),
-    SHARE_URL,
+    PLAY_STORE_URL,
   ].join('\n');
 }
